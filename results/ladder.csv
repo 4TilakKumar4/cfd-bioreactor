@@ -1,0 +1,17 @@
+date,rung,case,quantity,value,unit,reference,error_pct,mesh,n_cells,iterations,avg_window,rpm,note
+2026-11-13,rung1_toyMixer,cases/rung1_toyMixer/meshStudy/n30,Np,3.3651,-,,,30 cells across,30600,3000,2701-3000,300.0,"Mz -4.492770e-04 N m (std 0.000 %), D 0.032 m; simpleFoam k-eps MRF; 4 zero-thickness flat blades; square 60x60x68 mm; avg last 10% of 3000 its"
+2026-11-13,rung1_toyMixer,cases/rung1_toyMixer,Np,3.4729,-,,,40 cells across,73600,3000,2701-3000,300.0,"Mz -4.636651e-04 N m (std 0.000 %), D 0.032 m; change vs previous mesh 3.20 %; simpleFoam k-eps MRF; 4 zero-thickness flat blades; square 60x60x68 mm; avg last 10% of 3000 its"
+2026-11-13,rung1_toyMixer,cases/rung1_toyMixer/meshStudy/n60,Np,3.6658,-,,,60 cells across,244800,3000,2701-3000,300.0,"Mz -4.894180e-04 N m (std 0.001 %), D 0.032 m; change vs previous mesh 5.55 %; simpleFoam k-eps MRF; 4 zero-thickness flat blades; square 60x60x68 mm; avg last 10% of 3000 its"
+2026-11-13,rung2_ambrBladeless1p,cases/rung2_ambrBladeless1p,mean_magU,0.0136508,m/s,0.41,-96.67,,72192,6000,,300,"volume-weighted, latest time 6000; tip = omega x 0.013 m; bladeless MRF; |U| max is a single cell at the MRF stair-step edge"
+2026-11-13,rung2_ambrBladeless1p,cases/rung2_ambrBladeless1p,max_magU,0.229422,m/s,0.41,-44.04,,72192,6000,,300,"volume-weighted, latest time 6000; tip = omega x 0.013 m; bladeless MRF; |U| max is a single cell at the MRF stair-step edge"
+2026-11-13,rung2_ambrBladeless1p,cases/rung2_ambrBladeless1p,mean_epsilon,0.0480074,m^2/s^3,,,,72192,6000,,300,"volume-weighted, latest time 6000; tip = omega x 0.013 m; bladeless MRF; |U| max is a single cell at the MRF stair-step edge"
+2026-11-13,rung2_ambrBladeless1p,cases/rung2_ambrBladeless1p,P_eps,0.00959462,W,,,,72192,6000,,300,rho 1000.0; no blades: all dissipation is MRF-driven
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,Np_impellerLower,0.844408,-,1.34,-36.98,blade level 2,201038,3000,2401-3000,300,Mz -3.99191e-05 N m; drift +0.000 %; D 0.026 m; 300 rpm base
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,Np_impellerUpper,0.778745,-,1.34,-41.88,blade level 2,201038,3000,2401-3000,300,Mz -3.68149e-05 N m; drift +0.000 %; D 0.026 m; 300 rpm base
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,Np_total,1.62315,-,,,blade level 2,201038,3000,2401-3000,300,sum of 2 impellers; wall 12.8 min; 300 rpm base
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,mean_magU,0.0606694,m/s,0.41,-85.20,,201038,3000,,300,"volume-weighted, latest time 3000; tip = omega x 0.013 m; blade level 2"
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,max_magU,0.416359,m/s,0.41,1.55,,201038,3000,,300,"volume-weighted, latest time 3000; tip = omega x 0.013 m; blade level 2"
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,mean_epsilon,0.0303156,m^2/s^3,,,,201038,3000,,300,"volume-weighted, latest time 3000; tip = omega x 0.013 m; blade level 2"
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,P_eps,0.00605267,W,,,,201038,3000,,300,rho 1000.0; ratio > 1: MRF zones add energy (see rung 2)
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,P_shaft,0.00241068,W,,,,201038,3000,,300,2 impellers; ratio > 1: MRF zones add energy (see rung 2)
+2026-11-13,rung3_ambrBlades1p,cases/rung3_ambrBlades1p,P_eps_over_P_shaft,2.51078,-,1,151.08,,201038,3000,,300,energy balance; last 20% torque; ratio > 1: MRF zones add energy (see rung 2)

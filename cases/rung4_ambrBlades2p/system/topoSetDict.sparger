@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 4: re-orient the sparge-outlet faceZone after snappyHexMesh.
+//
+// The reference case relies on "owner = the cell BELOW the outlet" for every outlet face (blockMesh
+// ordering), so createBaffles puts the master side (below) on `walls` and the slave side (above) on
+// `sparger`, outward normal -z. snappyHexMesh refines and renumbers the cells there (the outlet is inside
+// the level-1 MRF refinement), which broke that for 4 of the 16 faces: their sparger side would face +z.
+//
+// setsToFaceZone orients every face so its owner side is in the given cellSet (flipMap), and createBaffles
+// puts the master patch on that side. With the cellSet = the cells just BELOW the outlet plane, every face
+// gets: below -> walls (tube end), above -> sparger (outward normal -z, gas enters upward), whatever the
+// cell numbering. Runs after system/topoSetDict (which makes the faceSet spargerFaces) and before
+// createBaffles.
+
+actions
+(
+    {
+        name    belowSpargerCells;      // cells under the outlet plane z = 10.16 mm, near the axis
+        type    cellSet;
+        action  new;
+        source  boxToCell;
+        box     (-0.005 -0.005 0) (0.005 0.005 0.01016);
+    }
+    {
+        name    spargerFacesZone;
+        type    faceZoneSet;
+        action  new;
+        source  setsToFaceZone;
+        faceSet spargerFaces;
+        cellSet belowSpargerCells;
+    }
+);
+
+// ************************************************************************* //

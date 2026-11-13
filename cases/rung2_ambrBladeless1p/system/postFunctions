@@ -1,0 +1,34 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      postFunctions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Post-processing only (rung 2 was solved before cases/common/functions existed):
+//   openfoam -c 'simpleFoam -postProcess -latestTime -dict system/postFunctions'
+// Rung 2 has no impeller patches, so the two forces objects are removed after the include; the
+// impeller variables are still defined because the include expands them when it is read.
+
+impellerLowerPatches ("none");
+impellerUpperPatches ("none");
+impellerLowerZ       0.017;     // bladeless MRF zones centred on the impeller planes
+impellerUpperZ       0.047;
+rhoInf               1000;
+
+functions
+{
+    #include "../../common/functions"
+    #remove (impellerLowerForces impellerUpperForces)
+}
+
+// ************************************************************************* //

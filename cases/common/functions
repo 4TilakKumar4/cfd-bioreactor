@@ -1,0 +1,154 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// Shared function objects for the single-phase (simpleFoam) rungs.
+//
+// Use: inside system/controlDict, after defining the variables below at the TOP level:
+//
+//     impellerLowerPatches ("impellerLower.*");   // patch names / regexes of each impeller
+//     impellerUpperPatches ("impellerUpper.*");
+//     impellerLowerZ       0.017;                 // impeller mid-planes (m), for the sampling planes
+//     impellerUpperZ       0.047;
+//     rhoInf               1000;                  // kg/m^3: forces in N, moments in N m
+//
+//     functions
+//     {
+//         #include "../../common/functions"      // path relative to system/
+//     }
+//
+// Every type and keyword below was checked against a v2606 tutorial:
+//   solverInfo    incompressible/.../overInterDyMFoam/simpleRotor (fields)
+//   mag           incompressible/simpleFoam/airFoil2D (field)
+//   forces        multiphase/potentialFreeSurfaceDyMFoam/oscillatingBox (patches, rho rhoInf, rhoInf, CofR)
+//   volFieldValue incompressible/pisoFoam/RAS/cavity/system/FOs (fields, operation, regionType);
+//                 operation volAverage / max: 3 / 2 tutorials
+//   yPlus         incompressible/simpleFoam/bump2D (writeFields, writeControl)
+//   surfaces      pimpleFoam/LES/vortexShed (surfaceFormat, fields, interpolationScheme, surfaces),
+//                 simpleFoam/motorBike/system/cuttingPlane (cuttingPlane: point, normal, interpolate);
+//                 surfaceFormat vtk: 30 tutorials
+// Names `residuals`, `tankAverage`, `tankMax`, `impeller*Forces` match the rung 2/3 outputs written before
+// this file existed, so postProcessing/ stays continuous.
+
+// Initial residual of each equation per iteration
+residuals
+{
+    type            solverInfo;
+    libs            (utilityFunctionObjects);
+    fields          (U p k epsilon);
+}
+
+// |U| as a field "mag(U)": used by tankAverage/tankMax and the sampled surfaces (must come first)
+magU
+{
+    type            mag;
+    libs            (fieldFunctionObjects);
+    field           U;
+    executeControl  timeStep;
+    writeControl    writeTime;
+}
+
+// Impeller torque -> power number (scripts/post/np_from_torque.py). Moment about the shaft (z) axis
+// through the origin. simpleFoam has kinematic p, so rho rhoInf scales to N and N m.
+impellerLowerForces
+{
+    type            forces;
+    libs            (forces);
+    patches         $impellerLowerPatches;
+    rho             rhoInf;
+    rhoInf          $rhoInf;
+    CofR            (0 0 0);
+    writeControl    timeStep;
+    writeInterval   1;
+    log             false;
+}
+impellerUpperForces
+{
+    type            forces;
+    libs            (forces);
+    patches         $impellerUpperPatches;
+    rho             rhoInf;
+    rhoInf          $rhoInf;
+    CofR            (0 0 0);
+    writeControl    timeStep;
+    writeInterval   1;
+    log             false;
+}
+
+// Tank volume average and maximum of |U| and epsilon, every 10 iterations
+tankAverage
+{
+    type            volFieldValue;
+    libs            (fieldFunctionObjects);
+    fields          (mag(U) epsilon);
+    operation       volAverage;
+    regionType      all;
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+tankMax
+{
+    type            volFieldValue;
+    libs            (fieldFunctionObjects);
+    fields          (mag(U) epsilon);
+    operation       max;
+    regionType      all;
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+
+// Wall y+ on every wall patch (min/max/average in postProcessing/yPlus; field written at write times)
+yPlus
+{
+    type            yPlus;
+    libs            (fieldFunctionObjects);
+    writeFields     yes;
+    writeControl    writeTime;
+}
+
+// Planes for scripts/post/slices.py and ParaView, VTK, at write times.
+// The y = 0 plane is offset by 10 um: y = 0 is a mesh plane (O-grid axis) and holds the x-baffles, and a
+// cutting plane lying exactly on mesh faces gives degenerate output.
+surfaces
+{
+    type            surfaces;
+    libs            (sampling);
+    writeControl    writeTime;
+    surfaceFormat   vtk;
+    fields          (U mag(U) p k epsilon);
+    interpolationScheme cellPoint;
+
+    surfaces
+    {
+        yNormal
+        {
+            type        cuttingPlane;
+            point       (0 1e-5 0);
+            normal      (0 1 0);
+            interpolate true;
+        }
+        impellerLowerPlane
+        {
+            type        cuttingPlane;
+            point       (0 0 $impellerLowerZ);
+            normal      (0 0 1);
+            interpolate true;
+        }
+        impellerUpperPlane
+        {
+            type        cuttingPlane;
+            point       (0 0 $impellerUpperZ);
+            normal      (0 0 1);
+            interpolate true;
+        }
+    }
+}
+
+// ************************************************************************* //

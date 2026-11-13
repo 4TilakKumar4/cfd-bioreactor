@@ -1,0 +1,17 @@
+liquid height H         = 67.52 mm  (frustum volume 200.00 mL)
+surface width           = 62.81 mm; top-impeller submergence 20.5 mm
+sparge outlet           = z 10.16 mm, square side 2.136 mm, area 4.564e-06 m^2 (2.5 mm tube: 4.909e-06)
+axial cells             = 7 + 40; cells = 72,192
+impellerLower: z0 = 17.0 mm, blades z = 15.16-18.84 mm, hub z = 14.40-19.60 mm, hub r = 2.5 mm, blade centreline tip r = 12.87 mm, swept r = 13.00 mm
+impellerUpper: z0 = 47.0 mm, blades z = 45.16-48.84 mm, hub z = 44.40-49.60 mm, hub r = 2.5 mm, blade centreline tip r = 12.87 mm, swept r = 13.00 mm
+D = 26.0 mm, W = 5.20 mm along the blade, pitch 45 deg, 3 blades, pumping down for omega > 0 about +z
+wrote 4 STL files to constant/triSurface
+Running blockMesh on /Users/saros/research/cfd-bioreactor/cases/rung3_ambrBlades1p/meshStudy/L3
+Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/cases/rung3_ambrBlades1p/meshStudy/L3
+Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/cases/rung3_ambrBlades1p/meshStudy/L3
+Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung3_ambrBlades1p/meshStudy/L3
+Running createBaffles on /Users/saros/research/cfd-bioreactor/cases/rung3_ambrBlades1p/meshStudy/L3
+Running checkMesh on /Users/saros/research/cfd-bioreactor/cases/rung3_ambrBlades1p/meshStudy/L3
+real 54.50
+user 52.60
+sys 0.96

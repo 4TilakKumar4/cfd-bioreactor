@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      MRFProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Impeller region (cellZone "rotor", r = 19 mm, z = 9-25 mm; see make_mesh.py) solved in the rotating
+// frame. The blade patch `impeller` lies inside the zone and is NOT in nonRotatingPatches, so MRF gives it
+// the rotating-wall velocity omega x r: these are real, meshed (zero-thickness) blades.
+rotor
+{
+    cellZone            rotor;
+    active              yes;
+    nonRotatingPatches  ();
+    origin              (0 0 0);
+    axis                (0 0 1);
+    omega               31.415927;      // 300 rpm = 2*pi*5 rad/s
+}
+
+// ************************************************************************* //

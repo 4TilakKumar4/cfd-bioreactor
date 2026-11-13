@@ -1,0 +1,113 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 4: transient two-phase Euler-Euler (reactingTwoPhaseEulerFoam, basicTwoPhaseSystem) with the rung-3
+// meshed PBTs. Time control as the reference case (adjustable step, Co <= 0.5).
+// endTime 0.05 = TIMING TEST: wall time per simulated second is read from log.reactingTwoPhaseEulerFoam.
+
+application     reactingTwoPhaseEulerFoam;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         0.05;
+
+deltaT          1e-4;           // first step; then adjusted to maxCo (blade-region cells ~0.27 mm)
+writeControl    adjustable;
+writeInterval   0.05;
+purgeWrite      0;
+
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable yes;
+
+adjustTimeStep  yes;
+maxCo           0.5;
+maxDeltaT       1;
+
+// Impeller torque. DISABLED: the forces object needs a single-phase viscosity model (it looks up
+// turbulenceProperties / thermophysicalProperties / transportProperties), but this solver registers
+// them per phase (*.water, *.air), so it stops with "No valid model for viscous stress calculation".
+// Kept here so the per-impeller setup carries over once a two-phase torque method is chosen (README).
+_forces
+{
+    type            forces;
+    libs            (forces);
+    enabled         false;
+    U               U.water;
+    p               p;              // absolute pressure in Pa -> used as is (no rho scaling)
+    rho             rhoInf;
+    rhoInf          1027;
+    CofR            (0 0 0);
+    writeControl    timeStep;
+    writeInterval   1;
+    log             false;
+}
+
+functions
+{
+    impellerLowerForces { $_forces; patches ("impellerLower.*"); }
+    impellerUpperForces { $_forces; patches ("impellerUpper.*"); }
+
+    // Gas holdup, liquid dissipation, liquid speed (volume averages)
+    monitor
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   10;
+        writeFields     false;
+        log             true;
+        regionType      all;
+        operation       volAverage;
+        fields          (alpha.air epsilon.water);
+    }
+
+    // Gas IN through the sparger (negative = inflow): target -1.6667e-7 m^3/s = 10 mL/min (reference gate G2)
+    spargerGas
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   10;
+        writeFields     false;
+        log             true;
+        regionType      patch;
+        name            sparger;
+        operation       sum;
+        fields          (alphaPhi.air);
+    }
+
+    // Gas OUT through the top (positive = outflow)
+    outletGas
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   10;
+        writeFields     false;
+        log             true;
+        regionType      patch;
+        name            freeSurface;
+        operation       sum;
+        fields          (alphaPhi.air);
+    }
+}
+
+// ************************************************************************* //

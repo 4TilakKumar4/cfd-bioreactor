@@ -1,0 +1,5 @@
+#!/bin/sh
+# Remove everything Allmesh/Allrun generate. Keeps 0.orig/, constant/*Properties, the hand-written system/ dicts.
+cd "${0%/*}" || exit 1
+rm -rf 0 [1-9]* constant/polyMesh constant/extendedFeatureEdgeMesh constant/triSurface/*.stl \
+       constant/triSurface/*.eMesh postProcessing log.* system/blockMeshDict system/topoSetDict

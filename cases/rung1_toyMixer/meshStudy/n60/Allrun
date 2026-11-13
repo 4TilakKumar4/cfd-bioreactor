@@ -1,0 +1,12 @@
+#!/bin/sh
+# rung1_toyMixer: generate mesh -> blades + MRF zone -> check -> solve.
+#   openfoam ./Allrun [cellsAcross]        (default 40)
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?run via: openfoam ./Allrun}/bin/tools/RunFunctions"
+python3 make_mesh.py --cells "${1:-40}" || exit 1
+runApplication blockMesh
+runApplication topoSet
+runApplication createBaffles -overwrite
+runApplication checkMesh
+rm -rf 0 && cp -r 0.orig 0
+runApplication simpleFoam

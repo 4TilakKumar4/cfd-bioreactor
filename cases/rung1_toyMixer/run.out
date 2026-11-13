@@ -1,0 +1,7 @@
+cells across = 40  (h = 1.500 mm), x/y spans [9, 11, 11, 9], z spans [8, 7, 31], total cells 73,600
+expected blade faces = 308 (each becomes 2 impeller faces)
+Running blockMesh on /Users/saros/research/cfd-bioreactor/cases/rung1_toyMixer
+Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung1_toyMixer
+Running createBaffles on /Users/saros/research/cfd-bioreactor/cases/rung1_toyMixer
+Running checkMesh on /Users/saros/research/cfd-bioreactor/cases/rung1_toyMixer
+Running simpleFoam on /Users/saros/research/cfd-bioreactor/cases/rung1_toyMixer

@@ -1,0 +1,82 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Steady RANS; "time" = iteration. Runs the full endTime (no residualControl stop) so N_p can be
+// averaged over the last 10 % of iterations (postprocess_np.py).
+application     simpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         3000;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      2;              // keep only the 2 newest result folders
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    // Torque on the blades -> power number. Moment about the shaft axis through the origin.
+    // simpleFoam is incompressible (kinematic p), so rho rhoInf scales p to Pa: forces in N, moments in N m.
+    impellerForces
+    {
+        type            forces;
+        libs            (forces);
+        patches         ("impeller.*");
+        rho             rhoInf;
+        rhoInf          1000;           // kg/m^3 (water); N_p is independent of it (M_z scales with rhoInf)
+        CofR            (0 0 0);
+        executeControl  timeStep;
+        executeInterval 1;
+        writeControl    timeStep;
+        writeInterval   1;
+        log             false;
+    }
+
+    residuals
+    {
+        type            solverInfo;
+        libs            (utilityFunctionObjects);
+        fields          (U p k epsilon);
+    }
+
+    magU
+    {
+        type            mag;
+        libs            (fieldFunctionObjects);
+        field           U;
+        writeControl    writeTime;
+    }
+    tankAverage
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   10;
+        writeFields     false;
+        log             false;
+        regionType      all;
+        operation       volAverage;
+        fields          (mag(U) k epsilon);
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,147 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// MESH STUDY: blade/hub surface + feature level 1 (base case = level 2).
+// RUNG 3: cut the two 3-blade 45 deg PBT impellers into the rung-2 background mesh (blockMesh from
+// make_target_mesh.py).
+//   * blades: open zero-thickness surfaces -> faceZone + faceType baffle: both blade faces become walls
+//     (patches impeller<Lower|Upper>_blades and ..._blades_slave);
+//   * hubs: closed cylinders -> the cells inside are removed (patches impeller<Lower|Upper>_hub);
+//   * refinement: level 1 inside the two MRF cylinders, level 2 at the blade and hub surfaces
+//     (background cells ~1.07 x 1.07 x 1.43 mm -> ~0.27 x 0.27 x 0.36 mm at the blades);
+//   * no boundary layers (wall functions, as in rungs 1-2).
+// The tank baffles and the closed sparge-outlet plate are added AFTER this step (topoSet + createBaffles),
+// on faces snappy does not move (r >= 25 mm, and the z = 10.16 mm plane far from the hub).
+
+castellatedMesh true;
+snap            true;
+addLayers       false;
+
+geometry
+{
+    impellerLower_blades.stl    { type triSurfaceMesh; name impellerLower_blades; }
+    impellerLower_hub.stl       { type triSurfaceMesh; name impellerLower_hub; }
+    impellerUpper_blades.stl    { type triSurfaceMesh; name impellerUpper_blades; }
+    impellerUpper_hub.stl       { type triSurfaceMesh; name impellerUpper_hub; }
+
+    // refinement regions = the MRF cylinders (r = 16 mm)
+    rotorRegionLower { type searchableCylinder; point1 (0 0 0.009); point2 (0 0 0.025); radius 0.016; }
+    rotorRegionUpper { type searchableCylinder; point1 (0 0 0.039); point2 (0 0 0.055); radius 0.016; }
+}
+
+castellatedMeshControls
+{
+    maxLocalCells       2000000;
+    maxGlobalCells      5000000;
+    minRefinementCells  0;
+    maxLoadUnbalance    0.10;
+    nCellsBetweenLevels 3;
+
+    features
+    (
+        { file "impellerLower_blades.eMesh";  level 1; }
+        { file "impellerLower_hub.eMesh";     level 1; }
+        { file "impellerUpper_blades.eMesh";  level 1; }
+        { file "impellerUpper_hub.eMesh";     level 1; }
+    );
+
+    refinementSurfaces
+    {
+        impellerLower_blades
+        {
+            level       (1 1);
+            patchInfo   { type wall; inGroups (impellerLower rotatingWalls); }
+            faceZone    impellerLower_blades;
+            faceType    baffle;
+        }
+        impellerLower_hub
+        {
+            level       (1 1);
+            patchInfo   { type wall; inGroups (impellerLower rotatingWalls); }
+        }
+        impellerUpper_blades
+        {
+            level       (1 1);
+            patchInfo   { type wall; inGroups (impellerUpper rotatingWalls); }
+            faceZone    impellerUpper_blades;
+            faceType    baffle;
+        }
+        impellerUpper_hub
+        {
+            level       (1 1);
+            patchInfo   { type wall; inGroups (impellerUpper rotatingWalls); }
+        }
+    }
+
+    resolveFeatureAngle 30;
+
+    refinementRegions
+    {
+        rotorRegionLower { mode inside; levels ((1e15 1)); }
+        rotorRegionUpper { mode inside; levels ((1e15 1)); }
+    }
+
+    // A point in the liquid: between the impeller zones, off every mesh plane and baffle (m).
+    locationInMesh      (0.0201 0.00317 0.0331);
+
+    // Blade faceZones are free-standing (they bound no cellZone): must be allowed.
+    allowFreeStandingZoneFaces true;
+}
+
+snapControls
+{
+    nSmoothPatch            3;
+    tolerance               2.0;
+    nSolveIter              50;
+    nRelaxIter              5;
+    nFeatureSnapIter        10;
+    implicitFeatureSnap     false;
+    explicitFeatureSnap     true;
+    multiRegionFeatureSnap  false;
+}
+
+addLayersControls       // not used (addLayers false) but read by snappyHexMesh
+{
+    relativeSizes               true;
+    layers                      {}
+    expansionRatio              1.2;
+    finalLayerThickness         0.3;
+    minThickness                0.1;
+    nGrow                       0;
+    featureAngle                60;
+    nRelaxIter                  3;
+    nSmoothSurfaceNormals       1;
+    nSmoothNormals              3;
+    nSmoothThickness            10;
+    maxFaceThicknessRatio       0.5;
+    maxThicknessToMedialRatio   0.3;
+    minMedialAxisAngle          90;
+    nBufferCellsNoExtrude       0;
+    nLayerIter                  50;
+}
+
+meshQualityControls
+{
+    #includeEtc "caseDicts/meshQualityDict"
+    nSmoothScale    4;
+    errorReduction  0.75;
+}
+
+writeFlags      (scalarLevels);
+
+mergeTolerance  1e-6;
+
+// ************************************************************************* //

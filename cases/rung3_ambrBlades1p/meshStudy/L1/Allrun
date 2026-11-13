@@ -1,0 +1,7 @@
+#!/bin/sh
+# RUNG 3 (single phase, simpleFoam, meshed PBTs): mesh (Allmesh) then solve. Run with:
+#   openfoam ./Allrun      (from this folder; the path must not contain spaces)
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -d constant/polyMesh ] || ./Allmesh || exit 1
+runApplication $(getApplication)          # = simpleFoam (from controlDict)

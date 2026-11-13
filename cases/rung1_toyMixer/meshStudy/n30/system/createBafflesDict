@@ -1,0 +1,36 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createBafflesDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Turn the blade faces (faceZone bladeFacesZone, from topoSetDict) into zero-thickness walls.
+// Both sides go on the patch `impeller`, so the forces function object integrates both blade faces.
+internalFacesOnly   true;
+fields              false;
+
+baffles
+{
+    blades
+    {
+        type        faceZone;
+        zoneName    bladeFacesZone;
+        patches
+        {
+            master  { name impeller; type wall; }
+            slave   { name impeller; type wall; }
+        }
+    }
+}
+
+// ************************************************************************* //

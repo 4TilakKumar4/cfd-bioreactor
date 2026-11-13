@@ -1,0 +1,70 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeatureExtractDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Sharp edges of the impeller STLs (constant/triSurface, from scripts/make_pbt_stl.py) -> .eMesh files
+// that snappyHexMesh snaps to, so blade edges and hub rims stay crisp.
+// Blades are open surfaces: their outer edges are "open edges" and are kept as features.
+
+impellerLower_blades.stl
+{
+    extractionMethod    extractFromSurface;
+    includedAngle       150;
+    subsetFeatures
+    {
+        openEdges           yes;
+        nonManifoldEdges    yes;
+    }
+    writeObj            no;
+}
+
+impellerLower_hub.stl
+{
+    extractionMethod    extractFromSurface;
+    includedAngle       150;
+    subsetFeatures
+    {
+        openEdges           yes;
+        nonManifoldEdges    yes;
+    }
+    writeObj            no;
+}
+
+impellerUpper_blades.stl
+{
+    extractionMethod    extractFromSurface;
+    includedAngle       150;
+    subsetFeatures
+    {
+        openEdges           yes;
+        nonManifoldEdges    yes;
+    }
+    writeObj            no;
+}
+
+impellerUpper_hub.stl
+{
+    extractionMethod    extractFromSurface;
+    includedAngle       150;
+    subsetFeatures
+    {
+        openEdges           yes;
+        nonManifoldEdges    yes;
+    }
+    writeObj            no;
+}
+
+
+// ************************************************************************* //
