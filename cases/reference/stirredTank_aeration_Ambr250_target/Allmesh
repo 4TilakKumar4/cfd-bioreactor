@@ -1,0 +1,15 @@
+#!/bin/sh
+# Ambr250 TARGET mesh (KLA_PLAN.md Phase 1): generated tapered O-grid -> baffles + sparge outlet
+# -> MRF zones -> checkMesh. Run from the space-free symlink:  cd ~/cfd/<case> && openfoam ./Allmesh
+cd "${0%/*}" || exit 1
+case "$PWD" in
+  *\ *) echo "ERROR: path contains a space; use ~/cfd/$(basename "$PWD")"; exit 1 ;;
+esac
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+python3 make_target_mesh.py || exit 1
+rm -rf 0                       # createBaffles -overwrite would rewrite field files; keep sources in 0.orig
+runApplication blockMesh
+runApplication topoSet -dict system/topoSetDict
+runApplication createBaffles -overwrite
+runApplication checkMesh -allGeometry
+cp -r 0.orig 0                 # initial conditions (source) -> 0

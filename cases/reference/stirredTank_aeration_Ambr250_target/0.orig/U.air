@@ -1,0 +1,50 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volVectorField;
+    object      U.air;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 1 -1 0 0 0 0];
+
+internalField   uniform (0 0 0);
+
+boundaryField
+{
+    sparger
+    {
+        // Ambr250 TARGET (KLA_PLAN.md Phase 1, section 5.2 baseline): sparge-tube outlet, an
+        // internal 2.14 mm square (A = 4.564e-6 m^2) on the axis at z = 10.16 mm, facing up.
+        // Gas volume flux = alpha.air * U * A (alpha.air = 0.5 at this inlet), so for Xu's
+        // calibration point Q = 10 mL/min = 1.6667e-7 m^3/s:
+        //   U = Q / (0.5 * A) = 1.6667e-7 / (0.5 * 4.564e-6) = 0.07304 m/s.
+        // For 20 mL/min use 0.14608. Gate G2 checks the flux from the spargerGas monitor.
+        type               fixedValue;
+        value              uniform (0 0 0.07304);
+    }
+
+    freeSurface
+    {
+        type               pressureInletOutletVelocity;
+        phi                phi.air;
+        value              $internalField;
+    }
+
+    walls
+    {
+        type               fixedValue;
+        value              uniform (0 0 0);
+    }
+}
+
+
+// ************************************************************************* //

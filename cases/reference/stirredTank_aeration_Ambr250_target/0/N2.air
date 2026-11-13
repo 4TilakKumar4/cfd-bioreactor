@@ -1,0 +1,47 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | gas-phase N2 mass fraction (inert)              |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      N2.air;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// Gas-phase N2 (inert carrier). Air = 79 mol% N2 = 76.7 wt%. Keep sparger value
+// = 1 - O2.air so the inlet gas mass fractions sum to 1.
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0.767;
+
+boundaryField
+{
+    sparger
+    {
+        type            fixedValue;
+        value           uniform 0.767;
+    }
+
+    freeSurface
+    {
+        type            inletOutlet;
+        phi             phi.air;
+        inletValue      uniform 0.767;
+        value           uniform 0.767;
+    }
+
+    walls
+    {
+        type            zeroGradient;
+    }
+}
+
+
+// ************************************************************************* //

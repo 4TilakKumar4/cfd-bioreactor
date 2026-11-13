@@ -1,0 +1,91 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Flat-bottomed cylindrical tank, filled with liquid up to H.
+//   D = 60 mm (Ambr250 base width), H = 67.5 mm  ->  V = pi R^2 H ~ 190 mL
+//
+// O-GRID: a circle cannot be meshed with one hex block, so the cross-section is
+// a square core block plus 4 outer blocks whose outer edges are bent into arcs.
+//
+//   top view (z up out of the page):
+//
+//          7 ---------------- 6        outer ring  (4-7) at 45 deg, on the circle
+//          | \     +y       / |
+//          |  3 ---------- 2  |        core square (0-3)
+//          |-x|   core     |+x|
+//          |  0 ---------- 1  |
+//          | /     -y       \ |
+//          4 ---------------- 5        (straight lines here become arcs below)
+//
+// Vertices 8-15 are the same 8 points at the top (z = H).
+
+scale   0.001;          // all coordinates below are in mm
+
+R   30;                 // tank radius
+H   67.5;               // liquid height
+c   12.728;             // half-side of core square = 0.6 * R / sqrt(2)
+o   21.213;             // outer corner             = R / sqrt(2)
+
+vertices
+(
+    (-$c -$c 0)   ( $c -$c 0)   ( $c  $c 0)   (-$c  $c 0)       // 0-3   core,  bottom
+    (-$o -$o 0)   ( $o -$o 0)   ( $o  $o 0)   (-$o  $o 0)       // 4-7   outer, bottom
+    (-$c -$c $H)  ( $c -$c $H)  ( $c  $c $H)  (-$c  $c $H)      // 8-11  core,  top
+    (-$o -$o $H)  ( $o -$o $H)  ( $o  $o $H)  (-$o  $o $H)      // 12-15 outer, top
+);
+
+// hex (8 corner vertices) (cells in local x y z) grading
+// Neighbouring blocks must agree on cell counts along shared edges:
+// 20 cells along every core-square edge, 10 cells radially in the outer ring, 40 cells in height.
+blocks
+(
+    hex (0 1 2 3 8 9 10 11)    (20 20 40) simpleGrading (1 1 1)    // core
+    hex (1 5 6 2 9 13 14 10)   (10 20 40) simpleGrading (1 1 1)    // +x
+    hex (0 4 5 1 8 12 13 9)    (10 20 40) simpleGrading (1 1 1)    // -y
+    hex (3 2 6 7 11 10 14 15)  (20 10 40) simpleGrading (1 1 1)    // +y
+    hex (0 3 7 4 8 11 15 12)   (20 10 40) simpleGrading (1 1 1)    // -x
+);
+
+// Bend the 8 outer edges into circular arcs: "arc start end (a point on the arc)".
+edges
+(
+    arc  4  5 (0 -$R 0)     arc  5  6 ($R 0 0)      arc  6  7 (0 $R 0)      arc  7  4 (-$R 0 0)
+    arc 12 13 (0 -$R $H)    arc 13 14 ($R 0 $H)     arc 14 15 (0 $R $H)     arc 15 12 (-$R 0 $H)
+);
+
+// Name the outside faces. Every boundary face must belong to exactly one patch.
+boundary
+(
+    walls                   // vessel side wall + floor: solid, no-slip
+    {
+        type wall;
+        faces
+        (
+            (4 5 13 12)  (5 6 14 13)  (6 7 15 14)  (7 4 12 15)          // side wall (4 arcs)
+            (0 3 2 1)  (1 2 6 5)  (0 1 5 4)  (3 7 6 2)  (0 4 7 3)       // floor (5 blocks)
+        );
+    }
+    top                     // flat liquid surface: nothing crosses it, no friction
+    {
+        type symmetry;
+        faces
+        (
+            (8 9 10 11)  (9 13 14 10)  (8 12 13 9)  (11 10 14 15)  (8 11 15 12)
+        );
+    }
+);
+
+// ************************************************************************* //

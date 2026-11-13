@@ -1,0 +1,34 @@
+============================================================
+ kLa (GAS-LIQUID O2 TRANSFER) REPORT  -  stirredTank_aeration_Ambr250_target
+============================================================
+ kL model = higbie   C = 1.1284
+ nu = 1.000e-06 m^2/s   D_O2 = 3.050e-09 m^2/s   Sc = 328
+ bubble diameter  : local d.air (population balance)  (<d_used> = 2.997 mm)
+ cells analysed   : 72,192
+
+ GAS HOLDUP  alpha_g
+ ------------------------------------------------------------
+   volume-average : 1.6382e-04
+   maximum        : 1.2799e-01
+
+ INGREDIENTS (volume-averaged)
+ ------------------------------------------------------------
+   liquid-film kL  = 8.1126e-04 m/s        (~ eps^1/4)
+   interfacial a   = 3.2795e-01 1/m         (= 6 alpha_g / d)
+
+ VOLUMETRIC COEFFICIENT  kLa = kL * a
+ ------------------------------------------------------------
+   volume-average : 2.4930e-04 1/s  = 0.897 1/h
+   95th percentile: 1.9245e-03 1/s  = 6.928 1/h
+   MAXIMUM        : 1.9991e-01 1/s  = 719.686 1/h
+                                       <- local peak (sparger + impeller)
+
+ INTERPRETATION
+ ------------------------------------------------------------
+ kLa is highest where gas holdup AND turbulence overlap: the sparged
+ plume swept through the high-epsilon impeller region. As with shear, the
+ tank-average kLa hides that spatial structure -- a lumped kLa cannot tell
+ you WHERE oxygen actually enters the liquid. Xing 2024 (Eq. 5) uses this
+ same kLa = kL*a physics (kL ~ eps^1/4, a = 6 alpha_g/d32); with --preset
+ xing this script reproduces that closure (Higbie kL, D_O2 @37C, d32=2.7mm).
+============================================================

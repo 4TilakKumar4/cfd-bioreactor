@@ -1,0 +1,53 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | dissolved-O2 mass fraction (the DO field)       |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      O2.water;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// THE DISSOLVED-OXYGEN FIELD. Mass fraction of O2 in the liquid. Starts at 0
+// (deoxygenated) so the run shows O2 ENTERING the liquid -- and so a 0-D
+// gassing-out (dC/dt = kLa(C*-C)) begins from C=0. Saturation C* ~ 6.9 mg/L
+// (air, 37C) corresponds to mass fraction ~ 6.7e-6. Report DO = O2.water * rho
+// [kg/m^3] -> mg/L, or O2.water / C*_massfrac * 100 -> % air-saturation.
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    sparger
+    {
+        type            zeroGradient;
+    }
+
+    freeSurface
+    {
+        // KLA_PLAN.md Phase 0 fix (2026-10-19): was inletOutlet with inletValue 0. Where the
+        // liquid flux through the top is zero or inward, that acts as a fixed O2 = 0 boundary, so
+        // turbulent diffusion carried dissolved O2 out of the top: an artificial sink that grew with
+        // epsilon (-3 /h kLa-equivalent at t=8, -28 /h by t=13). Test restart: solver kLa went from
+        // -2.94 to +0.145 /h, matching the Frossling bubble term (0.137 /h). zeroGradient means no
+        // O2 exchange through the free surface; real surface aeration is added explicitly in
+        // KLA_PLAN.md Phase 4. See KLA_PLAN.md section 9.2.
+        type            zeroGradient;
+    }
+
+    walls
+    {
+        type            zeroGradient;
+    }
+}
+
+
+// ************************************************************************* //

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Remove everything Allrun generates (mesh, results, logs). Keeps 0.orig/, constant/*Properties, system/.
+cd "${0%/*}" || exit 1
+rm -rf 0 [1-9]* constant/polyMesh postProcessing log.*

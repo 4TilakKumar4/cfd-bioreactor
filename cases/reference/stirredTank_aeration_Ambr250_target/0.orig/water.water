@@ -1,0 +1,46 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | liquid solvent mass fraction (inert)            |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      water.water;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// Liquid solvent (inert). Water = essentially all of the liquid (dissolved O2
+// is ~1e-5 by mass), so this starts at 1 and stays ~1.
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 1;
+
+boundaryField
+{
+    sparger
+    {
+        type            zeroGradient;
+    }
+
+    freeSurface
+    {
+        type            inletOutlet;
+        phi             phi.water;
+        inletValue      uniform 1;
+        value           uniform 1;
+    }
+
+    walls
+    {
+        type            zeroGradient;
+    }
+}
+
+
+// ************************************************************************* //

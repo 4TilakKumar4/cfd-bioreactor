@@ -1,0 +1,11 @@
+#!/bin/sh
+# Single-phase stirred tank: mesh -> impeller zone -> mesh check -> initial fields -> solve.
+# Run with:  openfoam ./Allrun      (re-run from scratch: ./Allclean first)
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via: openfoam ./Allrun}/bin/tools/RunFunctions"
+
+runApplication blockMesh            # system/blockMeshDict  -> constant/polyMesh
+runApplication topoSet              # system/topoSetDict    -> cellZone "rotor"
+runApplication checkMesh            # quality report        -> log.checkMesh
+rm -rf 0 && cp -r 0.orig 0          # fresh initial conditions
+runApplication simpleFoam           # solve                 -> 200/, 400/, ... and log.simpleFoam

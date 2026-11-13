@@ -1,0 +1,79 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | GAS phase thermo: multicomponent O2 + N2        |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties.air;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// RUNG 5b: the gas is now a multicomponent mixture (O2 + N2) so O2 can be
+// resolved as a distinct species and its inlet fraction VARIED (air = 21 mol%
+// O2 = 23.3 wt%; enrich by raising O2.air at the sparger up to 1.0 = pure O2).
+// N2 is the inert carrier. eConst/Cv + sensibleInternalEnergy match the verified
+// reactingTwoPhaseEulerFoam dissolving tutorial.
+
+thermoType
+{
+    type            heRhoThermo;
+    mixture         multiComponentMixture;
+    transport       const;
+    thermo          eConst;
+    equationOfState perfectGas;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+species
+(
+    O2
+    N2
+);
+
+inertSpecie N2;
+
+"(mixture|O2)"
+{
+    specie
+    {
+        molWeight   31.999;
+    }
+    thermodynamics
+    {
+        Hf          0;
+        Cv          659;        // O2, ~Cp 917 - R/W
+    }
+    transport
+    {
+        mu          2.04e-05;
+        Pr          0.7;
+    }
+}
+
+N2
+{
+    specie
+    {
+        molWeight   28.013;
+    }
+    thermodynamics
+    {
+        Hf          0;
+        Cv          743;        // N2, ~Cp 1040 - R/W
+    }
+    transport
+    {
+        mu          1.78e-05;
+        Pr          0.7;
+    }
+}
+
+
+// ************************************************************************* //

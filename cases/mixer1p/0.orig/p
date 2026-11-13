@@ -1,0 +1,37 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      p;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Pressure. simpleFoam is incompressible, so this is KINEMATIC pressure p/rho (m^2/s^2),
+// relative to the reference set in fvSolution (pRefCell/pRefValue). Gravity is not
+// included: in a single-phase liquid it only adds a hydrostatic part that does not move the flow.
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    walls
+    {
+        type            zeroGradient;   // standard partner of a fixed (no-slip) velocity
+    }
+    top
+    {
+        type            symmetry;
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,64 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// simpleFoam = steady-state, incompressible, single-phase, turbulent (RANS).
+// "Time" in a steady run is just the iteration counter: deltaT 1 -> one iteration per step.
+
+application     simpleFoam;
+
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         2000;           // max iterations (stops earlier if residualControl is met)
+deltaT          1;
+
+writeControl    timeStep;
+writeInterval   200;            // save the fields every 200 iterations
+purgeWrite      0;              // keep every saved folder
+
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;         // edits to these files are picked up while running
+
+// Monitors written to postProcessing/ while the solver runs.
+functions
+{
+    // Initial residual of each equation per iteration -> plot to judge convergence.
+    residuals
+    {
+        type            solverInfo;
+        libs            (utilityFunctionObjects);
+        fields          (U p k epsilon);
+    }
+
+    // Tank-average turbulence. When these stop changing, the flow is converged.
+    // (The average of U itself is ~0: the swirl cancels out around the axis.)
+    tankAverage
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        regionType      all;
+        operation       volAverage;
+        fields          (k epsilon);
+        writeFields     false;
+        log             true;
+    }
+}
+
+// ************************************************************************* //

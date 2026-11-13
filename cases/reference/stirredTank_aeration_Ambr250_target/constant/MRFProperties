@@ -1,0 +1,54 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Stirred-tank teaching case : constant/MRFProperties  (Ambr250 pattern)      |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      MRFProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// TWO MRF zones -- one per top-entry PBT impeller -- both spinning on the
+// single shaft (same axis, same omega). Each zone name must be carved by
+// system/topoSetDict BEFORE the solver runs.
+//
+// Rotation rate from the user-supplied process chart (14-day Ambr250 run):
+// stir speed holds at 300 rpm for t < ~3.5 d, then steps to 400 rpm for the
+// rest of the run. This case builds the EARLIER/baseline regime (300 rpm),
+// which also keeps the sparger gas at plain ambient air (see 0/O2.air) --
+// the two simplest, most directly comparable-to-existing-cases choices to
+// verify first. The 400 rpm / O2-enriched regime is documented in the
+// README as the natural next variant, not yet built.
+//
+//   300 rpm = 2*pi*(300/60) = 31.416 rad/s   (400 rpm = 41.888 rad/s)
+
+MRF1
+{
+    cellZone        rotatingZoneLower;
+    active          yes;
+    // KLA_PLAN target case: the sparge-tube outlet (z = 10.16 mm) lies inside the lower zone
+    // (z = 9-25 mm). MRF treats unlisted boundary faces in its zone as rotating walls and zeroes
+    // their flux, which shut the gas inlet. Both patches are stationary.
+    nonRotatingPatches (sparger walls);
+    origin      (0 0 0);
+    axis        (0 0 1);
+    omega       31.416;
+}
+
+MRF2
+{
+    cellZone        rotatingZoneUpper;
+    active          yes;
+    // KLA_PLAN target case: the sparge-tube outlet (z = 10.16 mm) lies inside the lower zone
+    // (z = 9-25 mm). MRF treats unlisted boundary faces in its zone as rotating walls and zeroes
+    // their flux, which shut the gas inlet. Both patches are stationary.
+    nonRotatingPatches (sparger walls);
+    origin      (0 0 0);
+    axis        (0 0 1);
+    omega       31.416;
+}
+
+// ************************************************************************* //

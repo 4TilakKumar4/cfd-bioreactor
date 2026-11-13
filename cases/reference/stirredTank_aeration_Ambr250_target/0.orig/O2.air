@@ -1,0 +1,52 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | gas-phase O2 mass fraction                      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      O2.air;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// Gas-phase O2 mass fraction. Air = 21 mol% O2 = 23.3 wt%. To model O2
+// ENRICHMENT, raise the sparger value toward 1.0 (pure O2); C* scales with it.
+//
+// This case builds the Ambr250 chart's DAY-0 regime (plain air, 0.233).
+// The chart's later peak-O2-demand regime (~day 7, air+O2 blend ~83.5 mol%
+// O2 -> ~0.853 mass fraction) is a documented, not-yet-built, alternate --
+// see ../README.md.
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0.233;
+
+boundaryField
+{
+    sparger
+    {
+        type            fixedValue;
+        value           uniform 0.233;   // <- inlet gas O2 fraction (0.233=air, 1.0=pure O2)
+    }
+
+    freeSurface
+    {
+        type            inletOutlet;
+        phi             phi.air;
+        inletValue      uniform 0.233;
+        value           uniform 0.233;
+    }
+
+    walls
+    {
+        type            zeroGradient;
+    }
+}
+
+
+// ************************************************************************* //

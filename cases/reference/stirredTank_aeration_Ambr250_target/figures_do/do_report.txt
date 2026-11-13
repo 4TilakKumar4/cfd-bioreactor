@@ -1,0 +1,39 @@
+============================================================
+ DISSOLVED-O2 (rung 5b) REPORT  -  stirredTank_aeration_Ambr250_target
+============================================================
+ Henry k = 0.026   gas O2 wt-frac = 0.233
+ saturation  Y*_O2 = 6.666e-06  ->  C* = 6.846 mg/L (air-sat, 37C)
+ cells analysed    = 72,192
+
+ DISSOLVED O2 FIELD  (item 1; O2.water at latest time)
+ ------------------------------------------------------------
+   volume-avg DO : 1.7427e-03 mg/L   (0.025 % air-sat)
+   maximum DO    : 2.8585e-03 mg/L   (0.042 % air-sat)
+   spatial COV   : 11.6 %   (gate G0 well-mixed check: < 5 %)
+   (transient snapshot: O2 entering near sparger/impeller; NOT yet saturated --
+    full rise is the 0-D curve below, tau = 1/kLa ~ hours.)
+
+ kLa CROSS-CHECK
+ ------------------------------------------------------------
+   SOLVER (gassing-out slope) : 3.833e-05 1/s = 0.138 1/h
+   post-hoc penetration/Higbie: 2.493e-04 1/s = 0.897 1/h
+   van 't Riet                : (not given)
+   -> solver Frossling transfer vs post-hoc penetration kLa: same kL~eps^1/4
+      film physics, DIFFERENT closure forms -- expect they differ at low holdup.
+
+ SOLVER kLa, INSTANTANEOUS FORM  (KLA_PLAN.md Phase 0)
+ ------------------------------------------------------------
+   kLa = (d<C>/dt)/(C* - <C>) over t = 6-8 s, 2 sub-windows
+   per sub-window [1/h]: 0.14, 0.14
+   mean               : 0.138 1/h   (spread 0.1 %)
+   gate G3 drift      : <alpha.air> +0.2 %, <epsilon.water> +5.5 %  -> FAIL (|drift| < 5 %; Phase 5 / calibration)
+   gate G3, Phase 2   : PASS (bladeless MRF: holdup drift < 5 % and kLa stable; epsilon reported only)
+   gate G0 stability  : PASS (spread < 10 %)
+   gate G0 well-mixed : <C>/C* = 0.022 % -> PASS (< 5 %, COV not required)
+   legacy early-slope : 0.065 1/h (first 40 % of the record; superseded)
+
+ 0-D GASSING-OUT  (item 2; dC/dt = kLa(C*-C), kLa=0.138 1/h)
+ ------------------------------------------------------------
+   C(t) = C*(1 - e^-kLa t);  time to 90% air-sat: 16.68 h
+   (this is the dynamic-method curve the lab measures; see do_gassing_out.png)
+============================================================

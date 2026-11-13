@@ -1,0 +1,90 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | LIQUID phase thermo: water + dissolved O2       |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      thermophysicalProperties.water;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// RUNG 5b: the liquid carries a dissolved-O2 species (the DO field). water is
+// the inert solvent; O2 is dilute (mass fraction ~1e-5 at saturation). Both
+// liquid species share water's perfectFluid EoS and transport, so the mixture
+// density/viscosity stay water's. The species diffusivity is set via the
+// Frossling/Henry Lewis number in phaseProperties: D_O2 = nu/(Pr*Le) with
+// Pr = 2.289 and Le = 143 -> D_O2 = 3.05e-9 m^2/s (O2 in water at 37C, Xing).
+
+thermoType
+{
+    type            heRhoThermo;
+    mixture         multiComponentMixture;
+    transport       const;
+    thermo          eConst;
+    equationOfState perfectFluid;
+    specie          specie;
+    energy          sensibleInternalEnergy;
+}
+
+species
+(
+    O2
+    water
+);
+
+inertSpecie water;
+
+"(mixture|water)"
+{
+    specie
+    {
+        molWeight   18.0153;
+    }
+    equationOfState
+    {
+        R           3000;
+        rho0        1027;
+    }
+    thermodynamics
+    {
+        Hf          0;
+        Cv          4195;
+    }
+    transport
+    {
+        mu          1.027e-03;      // nu = mu/rho0 = 1e-6 m^2/s
+        Pr          2.289;
+    }
+}
+
+O2
+{
+    specie
+    {
+        molWeight   31.999;
+    }
+    equationOfState
+    {
+        R           3000;
+        rho0        1027;           // dissolved O2 rides the water density
+    }
+    thermodynamics
+    {
+        Hf          0;
+        Cv          4195;
+    }
+    transport
+    {
+        mu          1.027e-03;
+        Pr          2.289;
+    }
+}
+
+
+// ************************************************************************* //

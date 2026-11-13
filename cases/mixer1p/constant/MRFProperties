@@ -1,0 +1,36 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      MRFProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// MRF = Multiple Reference Frame. Inside the "rotor" cellZone (from system/topoSetDict)
+// the equations are solved in a frame spinning with the impeller, which adds Coriolis and
+// centrifugal source terms. Nothing actually moves, so a steady solver can be used.
+//
+// There are no blades here: the zone just drives the liquid round like a spinning drum.
+// That is a crude impeller, good enough to learn the setup (meshed blades come later).
+
+rotor
+{
+    cellZone            rotor;
+    active              yes;
+
+    nonRotatingPatches  ();         // no boundary faces lie inside the zone
+
+    origin              (0 0 0);    // a point on the rotation axis (m)
+    axis                (0 0 1);    // shaft along +z
+    omega               31.416;     // rad/s;  300 rpm = 2*pi*300/60
+}
+
+// ************************************************************************* //

@@ -1,0 +1,10 @@
+#!/bin/sh
+# Ambr250 TARGET (KLA_PLAN.md): mesh (Allmesh) then solve. Run from the space-free symlink:
+#   cd ~/cfd/stirredTank_aeration_Ambr250_target && openfoam ./Allrun
+cd "${0%/*}" || exit 1
+case "$PWD" in
+  *\ *) echo "ERROR: path contains a space; use ~/cfd/$(basename "$PWD")"; exit 1 ;;
+esac
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -d constant/polyMesh ] || ./Allmesh
+runApplication $(getApplication)          # = reactingTwoPhaseEulerFoam (from controlDict)

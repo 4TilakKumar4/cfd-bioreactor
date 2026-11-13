@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      topoSetDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Mark the impeller region so constant/MRFProperties can make it rotate.
+// Same size and height as the lower impeller zone of the reference case:
+//   radius 16 mm (impeller D = 26 mm plus a margin), z = 9 - 25 mm (centred on 17 mm).
+//
+// Two steps: (1) pick the cells into a cellSet, (2) turn that set into a cellZone
+// (MRF works on zones, not sets).
+
+actions
+(
+    {
+        name    rotorCells;
+        type    cellSet;
+        action  new;
+        source  cylinderToCell;
+        point1  (0 0 0.009);        // axis start (m)
+        point2  (0 0 0.025);        // axis end   (m)
+        radius  0.016;
+    }
+    {
+        name    rotor;
+        type    cellZoneSet;
+        action  new;
+        source  setToCellZone;
+        set     rotorCells;
+    }
+);
+
+// ************************************************************************* //

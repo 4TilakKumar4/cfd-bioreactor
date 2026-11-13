@@ -1,0 +1,262 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | Stirred-tank teaching case (rung 5b / DO)       |
+|  \\    /   O peration     | two-phase + DISSOLVED-O2 transport (Henry)      |
+|   \\  /    A nd           |                                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      phaseProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// RUNG 5b -- dissolved-oxygen transport. This upgrades the rung-5a fixed-bubble
+// case from a NON-reacting basicTwoPhaseSystem to an
+// interfaceCompositionPhaseChangeTwoPhaseSystem so the solver TRANSPORTS a
+// dissolved-O2 field and drives it with interfacial mass transfer:
+//
+//   * both phases become multiComponentPhaseModel (they carry species):
+//       air   = O2 + N2   (inert N2; air baseline 21 mol% O2 = 23.3 wt%)
+//       water = O2 + water (inert water; O2 = the DISSOLVED oxygen)
+//   * interfaceComposition Henry sets the liquid-side equilibrium O2 fraction
+//       Yf = k * Y_O2(gas) * rho_gas/rho_liq        (Henry.C convention)
+//     with k = c_liq/c_gas = 0.026 (Ostwald solubility of O2 in water @37C)
+//     -> saturation DO C* ~ 6.9 mg/L in air (the Henry's-law C* of turb-model §2).
+//   * massTransfer Frossling gives the liquid film coefficient:
+//       Sh = 2 + 0.552 sqrt(Re) cbrt(Le*Pr),  Sc = Le*Pr,  D = nu/(Pr*Le).
+//     Le = 143 (with liquid Pr = 2.289) -> D_O2 = 3.05e-9 m^2/s (37C, Xing),
+//     Sc = 328 -- matching postprocess_kla.py --preset xing, so the SOLVER kLa
+//     can be cross-checked against the Tier-1 post-hoc kLa (same film physics).
+//
+// Water evaporation is intentionally OFF (no interfaceComposition for water):
+// negligible at 37C and it only adds coupling/instability. CO2 is handled 0-D
+// (Xing Eq. 11, xing_submodels.py), not here.
+//
+// k-epsilon (mixtureKEpsilon), MRF, drag/virtualMass and the bubble diameter
+// model carry over UNCHANGED from rung 5a.
+
+type            interfaceCompositionPhaseChangeTwoPhaseSystem;
+
+phases          (air water);
+
+air
+{
+    type            multiComponentPhaseModel;
+    diameterModel   isothermal;
+    isothermalCoeffs
+    {
+        d0              3e-3;
+        p0              1e5;
+    }
+    Sct             0.7;                // turbulent Schmidt (species turb. diffusion)
+
+    residualAlpha   1e-6;
+}
+
+water
+{
+    type            multiComponentPhaseModel;
+    diameterModel   constant;
+    constantCoeffs
+    {
+        d               1e-4;
+    }
+    Sct             0.7;
+
+    residualAlpha   1e-6;
+}
+
+blending
+{
+    default
+    {
+        type            linear;
+        minFullyContinuousAlpha.air 0.7;
+        minPartlyContinuousAlpha.air 0.5;
+        minFullyContinuousAlpha.water 0.7;
+        minPartlyContinuousAlpha.water 0.5;
+    }
+
+    heatTransfer
+    {
+        type            linear;
+        minFullyContinuousAlpha.air 1;
+        minPartlyContinuousAlpha.air 0;
+        minFullyContinuousAlpha.water 1;
+        minPartlyContinuousAlpha.water 0;
+    }
+
+    // KLA_PLAN.md Phase 0 fix (2026-10-19): was minFully 1 / minPartly 0, inherited from the
+    // bubbleColumnEvaporatingDissolving tutorial. That made the (water in air) term -- 0.1 mm water
+    // "droplets", spherical model -- active in every cell weighted by alpha.air, adding ~11 /h of
+    // spurious transfer (the real bubble Frossling term is ~0.14 /h here). Water is only dispersed
+    // where air is continuous, so the water-in-air branch now switches on only above alpha.air 0.5,
+    // which never occurs in this sparged liquid. See KLA_PLAN.md section 9.1.
+    massTransfer
+    {
+        type            linear;
+        minFullyContinuousAlpha.air 0.7;
+        minPartlyContinuousAlpha.air 0.5;
+        minFullyContinuousAlpha.water 1;
+        minPartlyContinuousAlpha.water 0;
+    }
+}
+
+surfaceTension
+(
+    (air and water)
+    {
+        type            constant;
+        sigma           0.07;
+    }
+);
+
+aspectRatio
+(
+    (air in water)
+    {
+        type            constant;
+        E0              1.0;
+    }
+
+    (water in air)
+    {
+        type            constant;
+        E0              1.0;
+    }
+);
+
+drag
+(
+    (air in water)
+    {
+        type            SchillerNaumann;
+        residualRe      1e-3;
+        swarmCorrection { type none; }
+    }
+
+    (water in air)
+    {
+        type            SchillerNaumann;
+        residualRe      1e-3;
+        swarmCorrection { type none; }
+    }
+);
+
+virtualMass
+(
+    (air in water)
+    {
+        type            constantCoefficient;
+        Cvm             0.5;
+    }
+
+    (water in air)
+    {
+        type            constantCoefficient;
+        Cvm             0.5;
+    }
+);
+
+// --- the mass-transfer physics (rung 5b) -----------------------------------
+// Only O2 has an interface composition, so only O2 crosses the interface.
+// (water in air): O2 dissolving from the gas into the liquid, Henry's law.
+interfaceComposition
+(
+    (water in air)
+    {
+        type            Henry;
+        species         (O2);
+        k               (0.026);        // c_liq/c_gas, O2 in water @37C
+        Le              143;            // -> D_O2 = nu/(Pr*Le) = 3.05e-9 m^2/s
+    }
+);
+
+// Per-phase heat transfer (required by the phase-change system).
+heatTransfer.air
+(
+    (air in water)
+    {
+        type            spherical;
+        residualAlpha   1e-4;
+    }
+
+    (water in air)
+    {
+        type            RanzMarshall;
+        residualAlpha   1e-4;
+    }
+);
+
+heatTransfer.water
+(
+    (air in water)
+    {
+        type            RanzMarshall;
+        residualAlpha   1e-4;
+    }
+
+    (water in air)
+    {
+        type            spherical;
+        residualAlpha   1e-4;
+    }
+);
+
+// Per-phase species mass transfer. Frossling (Sh = 2 + 0.552 Re^0.5 Sc^1/3)
+// carries the liquid-film coefficient; Le = 143 sets Sc = Le*Pr = 328.
+massTransfer.air
+(
+    (air in water)
+    {
+        type            spherical;
+        Le              143;
+    }
+
+    (water in air)
+    {
+        type            Frossling;
+        Le              143;
+    }
+);
+
+massTransfer.water
+(
+    (air in water)
+    {
+        type            Frossling;
+        Le              143;
+    }
+
+    (water in air)
+    {
+        type            spherical;
+        Le              143;
+    }
+);
+
+phaseTransfer
+(
+);
+
+lift
+(
+);
+
+wallLubrication
+(
+);
+
+turbulentDispersion
+(
+);
+
+// Minimum allowable pressure
+pMin            10000;
+
+
+// ************************************************************************* //

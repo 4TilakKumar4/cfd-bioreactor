@@ -1,0 +1,178 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+application     reactingTwoPhaseEulerFoam;
+
+startFrom       latestTime;
+
+startTime       0;
+
+stopAt          endTime;
+
+endTime         8;   // KLA_PLAN.md Phase 2 baseline run length; adjust per gate G5 (cost) and
+                     // gate G3 (steady holdup and epsilon before any kLa reading).
+
+deltaT          0.001;
+
+writeControl    adjustable;
+
+writeInterval   0.5;
+
+purgeWrite      0;
+
+writeFormat     ascii;
+
+writePrecision  6;
+
+writeCompression off;
+
+timeFormat      general;
+
+timePrecision   6;
+
+runTimeModifiable yes;
+
+adjustTimeStep  yes;
+
+maxCo           0.5;
+
+maxDeltaT       1;
+
+functions
+{
+    fieldAverage1
+    {
+        type            fieldAverage;
+        libs            (fieldFunctionObjects);
+        writeControl    writeTime;
+        fields
+        (
+            U.air
+            {
+                 mean        on;
+                 prime2Mean  off;
+                 base        time;
+            }
+
+            U.water
+            {
+                 mean        on;
+                 prime2Mean  off;
+                 base        time;
+            }
+
+            alpha.air
+            {
+                 mean        on;
+                 prime2Mean  off;
+                 base        time;
+            }
+
+            p
+            {
+                 mean        on;
+                 prime2Mean  off;
+                 base        time;
+            }
+
+            epsilon.water
+            {
+                 mean        on;
+                 prime2Mean  off;
+                 base        time;
+            }
+        );
+    }
+
+    // Live convergence monitor: volume-average gas holdup, liquid dissipation,
+    // and dissolved O2. Watch <alpha.air> plateau (quasi-steady flow) and
+    // <O2.water> begin to rise (O2 entering the liquid).
+    monitor
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   50;
+        writeFields     false;
+        log             true;
+        regionType      all;
+        operation       volAverage;
+        fields          (alpha.air epsilon.water O2.water);
+    }
+
+    // Outlet gas volumetric flow through the degassing top (quasi-steady
+    // check: outlet gas -> inlet gas). alphaPhi.air = alpha.air*phi.air [m^3/s].
+    outletGas
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   50;
+        writeFields     false;
+        log             true;
+        regionType      patch;
+        name            freeSurface;
+        operation       sum;
+        fields          (alphaPhi.air);
+    }
+
+    // O2 bookkeeping (KLA_PLAN.md Phase 0): liquid and dissolved O2 leaving through the top.
+    spargerGas          // gate G2: gas volume flux in = sum of alphaPhi.air on the sparger
+    {                   // (negative = inflow); target -1.6667e-7 m^3/s at 10 mL/min
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   50;
+        writeFields     false;
+        log             true;
+        regionType      patch;
+        name            sparger;
+        operation       sum;
+        fields          (alphaPhi.air);
+    }
+
+    outletLiquid
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   50;
+        writeFields     false;
+        log             true;
+        regionType      patch;
+        name            freeSurface;
+        operation       sum;
+        fields          (alphaPhi.water);
+    }
+
+    outletO2
+    {
+        type            surfaceFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   50;
+        writeFields     false;
+        log             true;
+        regionType      patch;
+        name            freeSurface;
+        operation       weightedSum;
+        weightField     alphaRhoPhi.water;
+        fields          (O2.water);
+    }
+}
+
+
+// ************************************************************************* //

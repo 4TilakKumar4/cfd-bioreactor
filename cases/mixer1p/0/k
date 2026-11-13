@@ -1,0 +1,38 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      k;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Turbulent kinetic energy k (m^2/s^2). Starting guess only; the solver replaces it.
+// Estimate: tip speed U_tip = omega*r = 31.4*0.013 ~ 0.4 m/s, 5 % turbulence intensity:
+//   k = 1.5*(0.05*U_tip)^2 ~ 6e-4
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 6e-4;
+
+boundaryField
+{
+    walls
+    {
+        type            kqRWallFunction;    // wall function: the mesh does not resolve the thin wall layer
+        value           $internalField;
+    }
+    top
+    {
+        type            symmetry;
+    }
+}
+
+// ************************************************************************* //
