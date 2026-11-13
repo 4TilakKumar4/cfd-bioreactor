@@ -1,0 +1,12 @@
+# OpenFOAM results and generated files
+processor*/
+postProcessing/
+constant/polyMesh/
+cases/**/[1-9]*/
+cases/**/0.[0-9]*/
+log.*
+*.foam
+*.OpenFOAM
+
+# macOS / editors
+.DS_Store

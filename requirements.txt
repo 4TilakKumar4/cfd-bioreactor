@@ -1,0 +1,8 @@
+# Python packages for the cfd-bioreactor helper scripts.
+# OpenFOAM (v2606) and ParaView are installed separately, not through pip.
+#
+# Install:  python3 -m pip install -r requirements.txt
+
+numpy>=2.3      # make_target_mesh.py, surface_kla.py, render_target_*.py
+scipy>=1.16     # surface_kla.py (least_squares fit of the surface-aeration term)
+pyvista>=0.44   # render_target_vessel.py, render_target_mesh.py (3-D renders)

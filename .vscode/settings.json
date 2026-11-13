@@ -1,0 +1,24 @@
+{
+  "terminal.integrated.profiles.osx": {
+    "OpenFOAM": {
+      "path": "/opt/homebrew/bin/openfoam"
+    }
+  },
+  "terminal.integrated.defaultProfile.osx": "OpenFOAM",
+
+  "files.associations": {
+    "**/system/*": "cpp",
+    "**/constant/*": "cpp",
+    "**/0/*": "cpp",
+    "**/0.orig/*": "cpp"
+  },
+
+  "files.exclude": {
+    "**/processor*": true
+  },
+  "search.exclude": {
+    "**/postProcessing": true,
+    "**/cases/**/[1-9]*": true,
+    "**/cases/**/0.[0-9]*": true
+  }
+}
