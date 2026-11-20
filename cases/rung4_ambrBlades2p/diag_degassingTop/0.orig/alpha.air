@@ -1,0 +1,50 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    object      alpha.air;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+dimensions      [0 0 0 0 0 0 0];
+
+internalField   uniform 0;
+
+boundaryField
+{
+    sparger
+    {
+        type            fixedValue;
+        value           uniform 0;   // PHASE 2: gas inlet CLOSED
+    }
+
+    freeSurface
+    {
+        type            inletOutlet;   // DIAGNOSTIC: air may leave, never enter
+        phi             phi.air;
+        inletValue      uniform 0;
+        value           uniform 0;
+    }
+
+    walls
+    {
+        type            zeroGradient;
+    }
+
+    // RUNG 4: blades and hubs of both impellers (rotating walls; MRF sets omega x r on U)
+    "impeller.*"
+    {
+        type            zeroGradient;
+    }
+}
+
+
+// ************************************************************************* //

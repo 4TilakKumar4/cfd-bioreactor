@@ -1,0 +1,9 @@
+#!/bin/sh
+# RUNG 4 in parallel: mesh if needed, decompose, solve on N ranks (system/decomposeParDict), reconstruct.
+#   openfoam ./Allrun.parallel
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -d constant/polyMesh ] || ./Allmesh || exit 1
+runApplication decomposePar -force
+runParallel $(getApplication)             # = reactingTwoPhaseEulerFoam -parallel, log.reactingTwoPhaseEulerFoam
+runApplication reconstructPar -latestTime

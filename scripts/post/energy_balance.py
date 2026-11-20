@@ -22,7 +22,8 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from foamio import append_ladder, ladder_row, latest_time, mrf_rpm, n_cells, read_dat, read_internal, rel  # noqa: E402
+from foamio import (append_ladder, column, ladder_row, latest_time, mrf_rpm, n_cells, read_dat_named,
+                    read_internal, rel)  # noqa: E402
 
 
 def main():
@@ -55,8 +56,8 @@ def main():
     if have:
         mz = []
         for fo in have:
-            m = read_dat(a.case, fo, "moment.dat")
-            mz.append(abs(m[int(len(m) * (1 - a.window)):, 3].mean()))
+            names, m = read_dat_named(a.case, fo, "moment.dat")
+            mz.append(abs(m[int(len(m) * (1 - a.window)):, column(names, "total_z")].mean()))
         p_shaft = 2 * math.pi * N * sum(mz)
         print(f"  P_shaft = 2 pi N sum|M_z| = {p_shaft*1e3:.4f} mW   ({' + '.join(f'{x:.4e}' for x in mz)} N m)")
         print(f"  P_eps / P_shaft = {p_eps/p_shaft:.3f}")

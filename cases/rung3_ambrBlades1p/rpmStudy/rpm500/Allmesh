@@ -1,0 +1,19 @@
+#!/bin/sh
+# RUNG 3 mesh: rung-2 background (tapered O-grid) -> PBT STLs -> snappyHexMesh (blades as baffles,
+# hubs removed) -> topoSet (tank baffles, sparge-outlet plate, MRF zones) -> createBaffles -> checkMesh.
+# Run with:  openfoam ./Allmesh      (path must not contain spaces)
+cd "${0%/*}" || exit 1
+case "$PWD" in
+  *\ *) echo "ERROR: path contains a space"; exit 1 ;;
+esac
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+python3 make_target_mesh.py || exit 1                                      # system/blockMeshDict, topoSetDict
+python3 ../../scripts/make_pbt_stl.py --out constant/triSurface || exit 1  # impeller STLs
+rm -rf 0                                # createBaffles -overwrite would rewrite field files; sources in 0.orig
+runApplication blockMesh
+runApplication surfaceFeatureExtract
+runApplication snappyHexMesh -overwrite
+runApplication topoSet -dict system/topoSetDict
+runApplication createBaffles -overwrite
+runApplication checkMesh -allGeometry
+rm -rf 0 && cp -r 0.orig 0    # snappy writes cellLevel/pointLevel into 0/: clear it first

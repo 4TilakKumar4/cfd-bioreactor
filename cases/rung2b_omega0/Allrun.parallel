@@ -1,0 +1,9 @@
+#!/bin/sh
+# Parallel run (5 MPI ranks = the 5 performance cores of the M3 Pro). Run with:
+#   openfoam ./Allrun.parallel
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -d constant/polyMesh ] || ./Allmesh
+runApplication decomposePar -force
+runParallel $(getApplication)
+runApplication reconstructPar -latestTime

@@ -1,0 +1,79 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2606                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    arch        "LSB;label=32;scalar=64";
+    class       polyBoundaryMesh;
+    location    "constant/polyMesh";
+    object      boundary;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+8
+(
+    walls
+    {
+        type            wall;
+        inGroups        1(wall);
+        nFaces          7232;
+        startFace       606886;
+    }
+    freeSurface
+    {
+        type            symmetryPlane;
+        inGroups        1(symmetryPlane);
+        nFaces          1536;
+        startFace       614118;
+    }
+    impellerLower_blades
+    {
+        type            wall;
+        inGroups        3(impellerLower rotatingWalls wall);
+        nFaces          3103;
+        startFace       615654;
+    }
+    impellerLower_blades_slave
+    {
+        type            wall;
+        inGroups        3(impellerLower rotatingWalls wall);
+        nFaces          3103;
+        startFace       618757;
+    }
+    impellerLower_hub
+    {
+        type            wall;
+        inGroups        3(impellerLower rotatingWalls wall);
+        nFaces          1366;
+        startFace       621860;
+    }
+    impellerUpper_blades
+    {
+        type            wall;
+        inGroups        3(impellerUpper rotatingWalls wall);
+        nFaces          3029;
+        startFace       623226;
+    }
+    impellerUpper_blades_slave
+    {
+        type            wall;
+        inGroups        3(impellerUpper rotatingWalls wall);
+        nFaces          3029;
+        startFace       626255;
+    }
+    impellerUpper_hub
+    {
+        type            wall;
+        inGroups        3(impellerUpper rotatingWalls wall);
+        nFaces          1283;
+        startFace       629284;
+    }
+)
+
+// ************************************************************************* //

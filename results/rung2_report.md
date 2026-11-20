@@ -67,8 +67,9 @@ These match the solver's own monitors (`tankAverage`, `tankMax`) to all printed 
 
 ## Files
 
-- Ladder rows: `mean_magU`, `max_magU` (against the 0.41 m/s tip speed), `mean_epsilon` and `P_eps`, in
-  `results/ladder.csv`.
+- Ladder rows in `results/ladder.csv`: `mean_magU`, `max_magU` (single-cell maximum), `mean_epsilon`,
+  `P_eps`, and the ratios `mean_magU_over_tip` / `max_magU_over_tip` (U_tip = 0.408 m/s).
+- Tip-normalised slice: `figures/rung2_ambrBladeless1p/slice_y0_tipnorm.png`.
 - Sampled planes (VTK) and y+: `system/postFunctions` includes `cases/common/functions` and removes the
   forces objects, since rung 2 has no impellers. They were run on the converged result with:
   ```sh

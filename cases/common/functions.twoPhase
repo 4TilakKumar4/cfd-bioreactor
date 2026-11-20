@@ -1,0 +1,326 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+// Two-phase (reactingTwoPhaseEulerFoam, phases air + water) version of ../common/functions.
+// Same object names where the meaning is the same (residuals, tankAverage, tankMax, impeller*Forces,
+// surfaces), so the rung 2/3 post-processing scripts read rung 4 unchanged.
+//
+// Use: in system/controlDict
+//     functions
+//     {
+//         #include "../../common/functions.twoPhase"
+//     }
+//
+// What differs from ../common/functions and why:
+//   * Fields carry the phase suffix (U.water, epsilon.water, alpha.air, ...).
+//   * Impeller forces: the stock `forces` object cannot be used here. Its viscous term looks up
+//     `turbulenceProperties` / `thermophysicalProperties` / `transportProperties` (forces.C,
+//     devRhoReff), but this solver registers them per phase (`turbulenceProperties.water`, ...), so it
+//     stops with "No valid model for viscous stress calculation". The coded object `impellerForces2p`
+//     does the same integral as forces.C, with
+//         pressure  f_p = S_f (p_rgh - pRef)                     (p_rgh: no hydrostatic part, so no
+//                                                                 buoyancy force on the closed hubs)
+//         viscous   f_v = S_f . [ -alpha_w (mu_w + rho_w nut_w) devTwoSymm(grad U.water) ]
+//     and writes postProcessing/impeller{Lower,Upper}Forces/<startTime>/{force,moment}.dat with the
+//     forces-object header (total_*, pressure_*, viscous_*), so np_from_torque.py works unchanged.
+//     Moments about (0 0 0). p_rgh is in Pa, so values are N and N m directly (no rhoInf scaling).
+//   * Gas balance: sum of alphaPhi.air (m^3/s of gas) on the sparger (inflow, < 0) and the top patch.
+//   * Down-pumping monitors: probe rings below each impeller and zone-limited planes (area average
+//     of U.water over the MRF-zone disc, r < 16 mm) at z = 12 and 42 mm.
+//
+// Keywords checked against v2606 (tutorials or source):
+//   coded (code, codeInclude, codeData, libs utilityFunctionObjects; fields thermo:rho.<phase>):
+//       multiphase/reactingTwoPhaseEulerFoam/laminar/bubbleColumnEvaporating/system/continuityFunctions
+//   surfaceFieldValue on a patch, alphaRhoPhi.<phase>: same file
+//   surfaceFieldValue regionType sampledSurface + sampledSurfaceDict:
+//       incompressible/simpleFoam/squareBend/system/sampling
+//   cuttingPlane `zone`: src/sampling/sampledSurface/sampledCuttingPlane/sampledCuttingPlane.C
+//   probes (probeLocations, fields, fixedLocations): compressibleInterDyMFoam/laminar/sloshingTank2D
+//   devTwoSymm, fvc::grad(U).boundaryField(): src/functionObjects/forces/forces/forces.C
+
+// Initial residuals (this solver has no U solve: momentum is assembled into the p_rgh equation)
+residuals
+{
+    type            solverInfo;
+    libs            (utilityFunctionObjects);
+    fields          (p_rgh e.water km epsilonm);
+}
+
+magUwater
+{
+    type            mag;
+    libs            (fieldFunctionObjects);
+    field           U.water;
+    executeControl  timeStep;
+    writeControl    writeTime;
+}
+
+// Impeller forces and moments every time step (see header). Water properties are those in
+// constant/thermophysicalProperties.water (mu 1.027e-3 Pa s); rho is taken from thermo:rho.water.
+impellerForces2p
+{
+    type            coded;
+    libs            (utilityFunctionObjects);
+    name            impellerForces2p;
+    executeControl  timeStep;
+    executeInterval 1;
+    writeControl    timeStep;
+    writeInterval   1;
+
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+        #include "OFstream.H"
+        #include "OSspecific.H"
+    #};
+
+    codeData
+    #{
+        PtrList<OFstream> forceFiles_;
+        PtrList<OFstream> momentFiles_;
+    #};
+
+    codeExecute
+    #{
+        const wordList names({"impellerLowerForces", "impellerUpperForces"});
+        const wordList regexes({"impellerLower.*", "impellerUpper.*"});
+        const scalar pRef = 1e5;        // only reduces round-off: the patches are closed / two-sided
+        const scalar muW  = 1.027e-3;   // constant/thermophysicalProperties.water
+
+        const auto& prgh   = mesh().lookupObject<volScalarField>("p_rgh");
+        const auto& Uw     = mesh().lookupObject<volVectorField>("U.water");
+        const auto& nutW   = mesh().lookupObject<volScalarField>("nut.water");
+        const auto& alphaW = mesh().lookupObject<volScalarField>("alpha.water");
+        const auto& rhoW   = mesh().lookupObject<volScalarField>("thermo:rho.water");
+        const volTensorField gradU(fvc::grad(Uw));
+
+        const Time& rt = mesh().time();
+
+        if (Pstream::master() && forceFiles_.empty())
+        {
+            forceFiles_.setSize(names.size());
+            momentFiles_.setSize(names.size());
+            const word t0 = Time::timeName(rt.startTime().value());
+            const string hdr =
+                "# Time\ttotal_x total_y total_z\tpressure_x pressure_y pressure_z"
+                "\tviscous_x viscous_y viscous_z";
+            forAll(names, k)
+            {
+                const fileName dir = rt.globalPath()/"postProcessing"/names[k]/t0;
+                mkDir(dir);
+                forceFiles_.set(k, new OFstream(dir/"force.dat"));
+                momentFiles_.set(k, new OFstream(dir/"moment.dat"));
+                forceFiles_[k]
+                    << "# Force (N), coded impellerForces2p: p_rgh - 1e5 Pa + alpha_w mu_eff,w viscous"
+                    << nl << hdr.c_str() << nl;
+                momentFiles_[k]
+                    << "# Moment (N m) about (0 0 0), coded impellerForces2p" << nl
+                    << hdr.c_str() << nl;
+                forceFiles_[k].precision(9);
+                momentFiles_[k].precision(9);
+            }
+        }
+
+        forAll(names, k)
+        {
+            const labelHashSet ids
+            (
+                mesh().boundaryMesh().patchSet(wordRes(1, wordRe(regexes[k], wordRe::REGEX)))
+            );
+
+            vector fp(Zero), fv(Zero), mp(Zero), mv(Zero);
+            for (const label pi : ids)
+            {
+                const vectorField& Sf = mesh().Sf().boundaryField()[pi];
+                const vectorField& Cf = mesh().C().boundaryField()[pi];
+                const scalarField muEff
+                (
+                    alphaW.boundaryField()[pi]
+                   *(muW + rhoW.boundaryField()[pi]*nutW.boundaryField()[pi])
+                );
+                const vectorField fP(Sf*(prgh.boundaryField()[pi] - pRef));
+                const vectorField fV(Sf & (-muEff*devTwoSymm(gradU.boundaryField()[pi])));
+                fp += sum(fP);
+                fv += sum(fV);
+                mp += sum(Cf ^ fP);
+                mv += sum(Cf ^ fV);
+            }
+            reduce(fp, sumOp<vector>());
+            reduce(fv, sumOp<vector>());
+            reduce(mp, sumOp<vector>());
+            reduce(mv, sumOp<vector>());
+
+            if (Pstream::master())
+            {
+                const vector ft(fp + fv), mt(mp + mv);
+                forceFiles_[k] << rt.timeOutputValue()
+                    << tab << ft.x() << ' ' << ft.y() << ' ' << ft.z()
+                    << tab << fp.x() << ' ' << fp.y() << ' ' << fp.z()
+                    << tab << fv.x() << ' ' << fv.y() << ' ' << fv.z() << nl;
+                momentFiles_[k] << rt.timeOutputValue()
+                    << tab << mt.x() << ' ' << mt.y() << ' ' << mt.z()
+                    << tab << mp.x() << ' ' << mp.y() << ' ' << mp.z()
+                    << tab << mv.x() << ' ' << mv.y() << ' ' << mv.z() << nl;
+                forceFiles_[k].flush();
+                momentFiles_[k].flush();
+            }
+        }
+    #};
+}
+
+// Tank volume averages and maxima, every 10 steps. alpha.air volAverage = gas holdup.
+// epsilon.water = liquid-phase epsilon of mixtureKEpsilon; epsilonm = the mixture epsilon it solves.
+tankAverage
+{
+    type            volFieldValue;
+    libs            (fieldFunctionObjects);
+    fields          (alpha.air epsilon.water epsilonm mag(U.water));
+    operation       volAverage;
+    regionType      all;
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+tankMax
+{
+    type            volFieldValue;
+    libs            (fieldFunctionObjects);
+    fields          (alpha.air epsilon.water epsilonm mag(U.water));
+    operation       max;
+    regionType      all;
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+
+// Gas balance (m^3/s of gas; inflow on the sparger is negative)
+spargerGas
+{
+    type            surfaceFieldValue;
+    libs            (fieldFunctionObjects);
+    regionType      patch;
+    name            sparger;
+    operation       sum;
+    fields          (alphaPhi.air);
+    writeFields     false;
+    surfaceFormat   null;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+topGas
+{
+    type            surfaceFieldValue;
+    libs            (fieldFunctionObjects);
+    regionType      patch;
+    name            freeSurface;
+    operation       sum;
+    fields          (alphaPhi.air alphaPhi.water);
+    writeFields     false;
+    surfaceFormat   null;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+
+// Down-pumping: area-average U.water over the MRF-zone disc (r < 16 mm, staircase) just below each
+// impeller (blade bottom edges at z = 15.2 and 45.2 mm). Planes offset 10 um off any mesh plane.
+belowLowerDisc
+{
+    type            surfaceFieldValue;
+    libs            (fieldFunctionObjects);
+    regionType      sampledSurface;
+    name            belowLowerDisc;
+    sampledSurfaceDict
+    {
+        type        cuttingPlane;
+        point       (0 0 0.01201);
+        normal      (0 0 1);
+        zone        rotatingZoneLower;
+        interpolate false;
+    }
+    operation       areaAverage;
+    fields          (U.water alpha.air);
+    writeFields     false;
+    surfaceFormat   null;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+belowUpperDisc
+{
+    ${belowLowerDisc}
+    name            belowUpperDisc;
+    sampledSurfaceDict
+    {
+        type        cuttingPlane;
+        point       (0 0 0.04201);
+        normal      (0 0 1);
+        zone        rotatingZoneUpper;
+        interpolate false;
+    }
+}
+
+// Probe rings: z = 12 and 42 mm; r = 4, 8, 12 mm; 8 angles 22.5 + 45 k deg (off the O-grid axes).
+// Order: z, then r, then angle (8 probes per ring).
+belowImpellerProbes
+{
+    type            probes;
+    libs            (sampling);
+    writeControl    timeStep;
+    writeInterval   10;
+    fixedLocations  true;
+    fields          (U.water alpha.air);
+    probeLocations
+    (
+            (0.003696 0.001531 0.0120) (0.001531 0.003696 0.0120) (-0.001531 0.003696 0.0120) (-0.003696 0.001531 0.0120) (-0.003696 -0.001531 0.0120) (-0.001531 -0.003696 0.0120) (0.001531 -0.003696 0.0120) (0.003696 -0.001531 0.0120)
+            (0.007391 0.003061 0.0120) (0.003061 0.007391 0.0120) (-0.003061 0.007391 0.0120) (-0.007391 0.003061 0.0120) (-0.007391 -0.003061 0.0120) (-0.003061 -0.007391 0.0120) (0.003061 -0.007391 0.0120) (0.007391 -0.003061 0.0120)
+            (0.011087 0.004592 0.0120) (0.004592 0.011087 0.0120) (-0.004592 0.011087 0.0120) (-0.011087 0.004592 0.0120) (-0.011087 -0.004592 0.0120) (-0.004592 -0.011087 0.0120) (0.004592 -0.011087 0.0120) (0.011087 -0.004592 0.0120)
+            (0.003696 0.001531 0.0420) (0.001531 0.003696 0.0420) (-0.001531 0.003696 0.0420) (-0.003696 0.001531 0.0420) (-0.003696 -0.001531 0.0420) (-0.001531 -0.003696 0.0420) (0.001531 -0.003696 0.0420) (0.003696 -0.001531 0.0420)
+            (0.007391 0.003061 0.0420) (0.003061 0.007391 0.0420) (-0.003061 0.007391 0.0420) (-0.007391 0.003061 0.0420) (-0.007391 -0.003061 0.0420) (-0.003061 -0.007391 0.0420) (0.003061 -0.007391 0.0420) (0.007391 -0.003061 0.0420)
+            (0.011087 0.004592 0.0420) (0.004592 0.011087 0.0420) (-0.004592 0.011087 0.0420) (-0.011087 0.004592 0.0420) (-0.011087 -0.004592 0.0420) (-0.004592 -0.011087 0.0420) (0.004592 -0.011087 0.0420) (0.011087 -0.004592 0.0420)
+    );
+}
+
+// Planes for scripts/post/slices.py and ParaView (VTK, at write times)
+surfaces
+{
+    type            surfaces;
+    libs            (sampling);
+    writeControl    writeTime;
+    surfaceFormat   vtk;
+    fields          (U.water mag(U.water) alpha.air epsilon.water p_rgh);
+    interpolationScheme cellPoint;
+    surfaces
+    {
+        yNormal
+        {
+            type        cuttingPlane;
+            point       (0 1e-5 0);
+            normal      (0 1 0);
+            interpolate true;
+        }
+        belowLowerPlane
+        {
+            type        cuttingPlane;
+            point       (0 0 0.01201);
+            normal      (0 0 1);
+            interpolate true;
+        }
+        belowUpperPlane
+        {
+            type        cuttingPlane;
+            point       (0 0 0.04201);
+            normal      (0 0 1);
+            interpolate true;
+        }
+    }
+}
+
+// ************************************************************************* //

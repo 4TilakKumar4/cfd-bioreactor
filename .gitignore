@@ -10,3 +10,7 @@ log.*
 
 # macOS / editors
 .DS_Store
+
+# compiled coded function objects, python caches
+dynamicCode/
+__pycache__/

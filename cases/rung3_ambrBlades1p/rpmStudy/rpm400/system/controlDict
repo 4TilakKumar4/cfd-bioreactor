@@ -1,0 +1,51 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3: steady single-phase RANS of the Ambr250 target vessel with meshed 3-blade 45 deg PBTs.
+// "Time" = iteration; stops at residualControl (system/fvSolution) or endTime.
+
+application     simpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         3000;           // N_p averaged over the last 10 % (torque settles by ~1500)
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      2;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+// Function objects: shared set in cases/common/functions (residuals, |U|, per-impeller forces,
+// tank average/max of |U| and epsilon, yPlus, VTK planes y = 0 and both impeller planes).
+// Variables it needs:
+impellerLowerPatches ("impellerLower.*");     // blades, blades_slave, hub
+impellerUpperPatches ("impellerUpper.*");
+impellerLowerZ       0.017;
+impellerUpperZ       0.047;
+rhoInf               1000;                    // kg/m^3 (water)
+// Sign check for down-pumping at omega > 0: M_z < 0 (liquid resists rotation), F_z > 0.
+
+functions
+{
+    #include "../../../../common/functions"
+}
+
+// ************************************************************************* //

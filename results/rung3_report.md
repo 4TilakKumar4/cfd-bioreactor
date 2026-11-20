@@ -26,19 +26,42 @@ iterations (`scripts/post/np_from_torque.py`). The reference value is 1.34.
 |---|---|---|---|---|---|---|---|---|---|---|
 | L1 | 169,576 | 10.7 min | 0.801 | −40.2 % | 0.742 | −44.6 % | **1.543** | +15.1 % | 0.772 | −42.4 % |
 | **L2 (base)** | 201,038 | 12.8 min | 0.844 | −37.0 % | 0.779 | −41.9 % | **1.623** | +21.1 % | 0.812 | −39.4 % |
-| L3 | 334,628 | *running* | | | | | | | | |
+| L3 | 334,628 | 22.7 min | 0.853 | −36.3 % | 0.792 | −40.9 % | **1.645** | +22.8 % | 0.823 | −38.6 % |
 
-- **Wall times are approximate.** They were measured while other jobs shared the CPU.
+- **Wall times are approximate.** They were measured while other jobs shared the CPU (L3 ran mostly
+  alone).
+- **The mesh study is converging.** Total N_p changes by +5.2 % from L1 to L2, then +1.4 % from L2 to
+  L3: the change shrinks about 4× per level. Extrapolating that trend gives a mesh-independent total of
+  about **1.653**. L2 is within 1.8 % of it and L3 within 0.5 %.
+- **L2 was chosen for the rpm study.** It's 1.4 % from L3 at about half the cost.
 - **Iterative convergence is complete on both meshes:**
   - the M_z drift over the averaging window is < 0.001 %;
   - pressure makes up 94–96 % of the torque;
   - F_z > 0 on both impellers, so they pump down as intended.
-- **Mesh sensitivity:** total N_p changes by +5.2 % from L1 to L2, so it is not yet mesh-independent.
-  L3 will show whether the change shrinks.
-- **The upper impeller draws about 8 % less power than the lower one** on both meshes.
+- **The upper impeller draws about 8 % less power than the lower one** on every mesh.
 - **Which comparison is right depends on the source of 1.34.** If 1.34 is a per-impeller value, the
   CFD is about 40 % low. If it is for the dual-impeller set, the CFD is about 20 % high. The source of
   the value isn't recorded in this repo.
+
+## Power number vs speed (L2 mesh)
+
+Cases are in `rpmStudy/rpm400` and `rpmStudy/rpm500`: a copy of the L2 case with only ω changed
+(41.888 and 52.360 rad/s), each started from the same initial conditions.
+
+| rpm | Re = ND²/ν | tip speed | wall time | N_p lower | err | N_p upper | err | **N_p total** | err | mean | err |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 300 | 3,380 | 0.408 m/s | 12.8 min | 0.844 | −37.0 % | 0.779 | −41.9 % | **1.623** | +21.1 % | 0.812 | −39.4 % |
+| 400 | 4,510 | 0.545 m/s | 17.6 min | 0.839 | −37.4 % | 0.779 | −41.9 % | **1.617** | +20.7 % | 0.809 | −39.6 % |
+| 500 | 5,630 | 0.681 m/s | 17.6 min | 0.835 | −37.7 % | 0.778 | −41.9 % | **1.613** | +20.4 % | 0.807 | −39.8 % |
+
+- **N_p is nearly independent of speed:** the total changes −0.6 % from 300 to 500 rpm. That's the
+  expected fully turbulent behaviour, so torque scales as N².
+- **Both impellers pump down at every speed**, with F_z rising from 3.9 to 10.9 mN on the lower one.
+- **The 400 and 500 rpm runs were converged:**
+  - M_z drift < 0.001 %;
+  - final residuals ε 2×10⁻⁴ and k 3×10⁻⁵, which stalled like the 300 rpm run.
+- **Their wall times are inflated.** They ran at the same time as each other and as the 3-core rung 4
+  run (5 processes on the 5 performance cores).
 
 ## Convergence
 
@@ -67,7 +90,8 @@ iterations (`scripts/post/np_from_torque.py`). The reference value is 1.34.
 
 ![y = 0 slice](figures/rung3_ambrBlades1p/slice_y0.png)
 
-*Colour ranges are fixed for all rungs, the same as the rung 2 figure: |U| 0–0.45 m/s, log₁₀ ε −5 to 1.*
+*Colour ranges are fixed for all rungs, the same as the rung 2 figure: |U| 0–0.45 m/s, log₁₀ ε −5 to 1.
+A tip-normalised version (|U|/U_tip, 0–1.1) is in `figures/rung3_ambrBlades1p/slice_y0_tipnorm.png`.*
 
 **What the slice shows:** the blades produce the expected down-pumping discharge, angled down and
 outward from both blade tips. The lower impeller's stream turns at the floor and rises along the wall.
@@ -119,7 +143,8 @@ torque is only 4–6 % of M_z, so the effect on N_p is small.
 
 - **Ladder rows** in `results/ladder.csv` (L2):
   - `Np_impellerLower` and `Np_impellerUpper` (against 1.34) and `Np_total`;
-  - `mean_magU` and `max_magU` (against 0.41 m/s) and `mean_epsilon`;
+  - `mean_magU`, `max_magU` (single-cell maximum) and `mean_epsilon`, plus `mean_magU_over_tip` and
+    `max_magU_over_tip` (U_tip = 0.408 m/s);
   - `P_eps`, `P_shaft` and `P_eps_over_P_shaft`.
 - **Post-processing:** run on iteration 3000 with
   ```sh
@@ -128,3 +153,7 @@ torque is only 4–6 % of M_z, so the effect on N_p is small.
   ```
 - **Mesh study cases:** `meshStudy/L1` and `meshStudy/L3`, which differ only in the snappy surface and
   feature levels.
+- **Speed study cases:** `rpmStudy/rpm400` and `rpmStudy/rpm500`, on the L2 mesh, using
+  `cases/common/functions`.
+- **More ladder rows:** `Np_*` for L1, L3, 400 and 500 rpm. The N_p notes include Re = ND²/ν
+  (3,380 / 4,507 / 5,633 at 300 / 400 / 500 rpm).

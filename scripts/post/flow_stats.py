@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Volume-weighted mean and maximum |U| (and mean epsilon) at the latest time, against the tip speed.
+"""Volume-weighted mean |U|, cell maximum |U| and volume-weighted mean epsilon at the latest time.
+
+The tip speed omega R is NOT a reference value for these (a mean liquid speed is not supposed to equal it),
+so no error_pct is written. Instead the ratios mean_magU_over_tip and max_magU_over_tip are separate
+ladder quantities; the tip speed used is in the note.
 
 Reads <latest>/U (or mag(U)), <latest>/epsilon and <latest>/V. V comes from
     openfoam -c 'postProcess -latestTime -func writeCellVolumes'
@@ -45,6 +49,9 @@ def main():
     magU = read_internal(t / "mag(U)") if (t / "mag(U)").exists() else \
         np.linalg.norm(read_vector_internal(t / "U"), axis=1)
     eps = read_internal(t / "epsilon")
+    # a uniform internalField (e.g. U = 0 everywhere) is read as a single float
+    magU = np.broadcast_to(np.asarray(magU, float), V.shape)
+    eps = np.broadcast_to(np.asarray(eps, float), V.shape)
     rpm = mrf_rpm(a.case)
     tip = a.tip or rpm * 2 * math.pi / 60 * a.R
 
@@ -53,16 +60,23 @@ def main():
     mean_eps = float(np.sum(eps * V) / V.sum())
     print(f"{rel(a.case)} at t = {t.name}: {V.size} cells, V = {V.sum()*1e6:.2f} mL, tip speed {tip:.3f} m/s")
     print(f"  mean |U| = {mean_u:.4e} m/s  ({mean_u/tip:.2%} of tip)")
-    print(f"  max  |U| = {max_u:.4e} m/s  ({max_u/tip:.2%} of tip)")
+    print(f"  max  |U| = {max_u:.4e} m/s  ({max_u/tip:.2%} of tip; single-cell maximum)")
     print(f"  mean eps = {mean_eps:.4e} m^2/s^3   (rho*eps*V = {1000*mean_eps*V.sum()*1e3:.3f} mW at rho 1000)")
 
     if a.csv:
         rung = a.rung or Path(a.case).resolve().name
-        kw = dict(n_cells=n_cells(a.case) or V.size, iterations=t.name, rpm=f"{rpm:.0f}",
-                  note=f"volume-weighted, latest time {t.name}; tip = omega x {a.R} m; {a.note}")
-        append_ladder([ladder_row(rung, a.case, "mean_magU", mean_u, "m/s", tip, **kw),
-                       ladder_row(rung, a.case, "max_magU", max_u, "m/s", tip, **kw),
-                       ladder_row(rung, a.case, "mean_epsilon", mean_eps, "m^2/s^3", None, **kw)], a.csv)
+        kw = dict(n_cells=n_cells(a.case) or V.size, iterations=t.name, rpm=f"{rpm:.0f}")
+        tip_txt = f"U_tip = omega x {a.R} m = {tip:.4f} m/s"
+        mean_note = f"volume-weighted mean over cells, latest time {t.name}; {a.note}"
+        max_note = f"maximum over cells (single cell, not volume-weighted), latest time {t.name}; {a.note}"
+        append_ladder([ladder_row(rung, a.case, "mean_magU", mean_u, "m/s", None, note=mean_note, **kw),
+                       ladder_row(rung, a.case, "max_magU", max_u, "m/s", None, note=max_note, **kw),
+                       ladder_row(rung, a.case, "mean_magU_over_tip", mean_u / tip, "-", None,
+                                  note=f"{tip_txt}; {mean_note}", **kw),
+                       ladder_row(rung, a.case, "max_magU_over_tip", max_u / tip, "-", None,
+                                  note=f"{tip_txt}; {max_note}", **kw),
+                       ladder_row(rung, a.case, "mean_epsilon", mean_eps, "m^2/s^3", None, note=mean_note, **kw)],
+                      a.csv)
 
 
 if __name__ == "__main__":
