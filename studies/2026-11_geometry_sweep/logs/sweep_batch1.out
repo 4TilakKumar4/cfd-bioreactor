@@ -1,0 +1,15 @@
+4 cases, 4 jobs: th30_t1_w0.30, th35_t1_w0.30, th40_t1_w0.30, th45_t1_w0.30
+2026-11-21 00:19:53  sweep: start 4 cases, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-21 00:19:53  th30_t1_w0.30: build + mesh
+2026-11-21 00:19:53  th35_t1_w0.30: build + mesh
+2026-11-21 00:19:53  th40_t1_w0.30: build + mesh
+2026-11-21 00:19:53  th45_t1_w0.30: build + mesh
+2026-11-21 00:21:25  th30_t1_w0.30: mesh PASS (250706 cells); solving
+2026-11-21 00:21:26  th40_t1_w0.30: mesh PASS (250472 cells); solving
+2026-11-21 00:21:27  th45_t1_w0.30: mesh PASS (250206 cells); solving
+2026-11-21 00:21:27  th35_t1_w0.30: mesh PASS (250642 cells); solving
+2026-11-21 00:49:04  th40_t1_w0.30: done, N_p 1.77705, P_eps/P_shaft 0.6978, M 0.9629, OK, 0.49 h
+2026-11-21 00:49:20  th30_t1_w0.30: done, N_p 1.1173, P_eps/P_shaft 0.6275, M 0.912, OK, 0.49 h
+2026-11-21 00:50:06  th45_t1_w0.30: done, N_p 2.1559, P_eps/P_shaft 0.7235, M 0.9613, OK, 0.50 h
+2026-11-21 00:50:08  th35_t1_w0.30: done, N_p 1.42795, P_eps/P_shaft 0.6633, M 0.9248, OK, 0.50 h
+2026-11-21 00:50:08  sweep: finished

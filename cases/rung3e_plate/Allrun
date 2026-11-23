@@ -1,0 +1,16 @@
+#!/bin/sh
+# RUNG 3e_plate (single phase, simpleFoam, conforming MRF): rung 3e with the sparge-outlet plate restored as a
+# non-rotating wall. Mesh: ../rung3f_ambrBladesAMI/mesh (as rung 3e) + topoSet + createBaffles. Run: openfoam ./Allrun
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+MESH=../rung3f_ambrBladesAMI/mesh
+if [ ! -d constant/polyMesh ]; then
+    cp -r $MESH/constant/polyMesh constant/ || exit 1
+    rm -rf constant/polyMesh/sets
+    runApplication topoSet -dict system/topoSetDict.plate
+    runApplication createBaffles -overwrite
+    runApplication checkMesh -allGeometry
+fi
+rm -rf 0 && cp -r 0.orig 0
+runApplication $(getApplication)          # = simpleFoam (from controlDict)
+runApplication postProcess -latestTime -func writeCellVolumes

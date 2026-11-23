@@ -1,0 +1,41 @@
+{
+ "case": "th30_t1.5_w0.40_117mL_441rpm",
+ "theta": 30.0,
+ "t": 0.0015,
+ "w": 0.4,
+ "rho": 993.3,
+ "rpm": 441.0,
+ "mesh_flag": "PASS",
+ "Fz_lower_N": 0.005448254491983333,
+ "mean_magU": 0.06997691107333333,
+ "mean_eps": 0.016181512945,
+ "convergence_pct": {
+  "torque_lower": 0.01264565793220825,
+  "mean_magU": 0.0050470319479607685,
+  "mean_eps": 0.018582707541328878
+ },
+ "iterations": 3000,
+ "Np_lower": 0.6720131294294948,
+ "Np_upper": null,
+ "Np_total": 0.6720131294294948,
+ "P_shaft_W": 0.003149103616864178,
+ "single_impeller": true,
+ "P_eps_W": 0.0018923359019864412,
+ "P_ratio": 0.6009125555134308,
+ "latest_time": "3000",
+ "M_shaft_Nm": -1.345401155e-07,
+ "Np_shaft": 0.0013258970704495283,
+ "V_err_pct": 0.002,
+ "yplus_blades_avg": "6.124",
+ "yplus_blades_max": "30.421",
+ "yplus_walls_avg": "12.398",
+ "yplus_walls_max": "29.612",
+ "cells": "142255",
+ "wall_time_h": 0.21694444444444444,
+ "status": "OK-WARN",
+ "fails": [],
+ "marks": [
+  "single impeller: no merging index",
+  "flow-pattern analysis failed: skipped (single impeller)"
+ ]
+}

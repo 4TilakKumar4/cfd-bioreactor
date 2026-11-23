@@ -1,0 +1,260 @@
+stopAt          endTime;
+endTime         12;
+2026-11-21 19:42:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.064 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-21 19:44:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.129 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-21 19:46:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.196 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-21 19:48:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.263 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-21 19:50:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.328 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-21 19:52:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.390 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-21 19:54:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.450 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-21 19:56:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.512 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-21 19:58:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.574 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-21 20:00:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.634 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-21 20:02:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.699 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-21 20:04:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.760 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-21 20:06:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.825 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-21 20:08:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.887 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-21 20:10:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.949 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-21 20:12:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.012 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-21 20:14:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.074 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-21 20:16:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.140 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-21 20:18:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.204 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-21 20:20:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.266 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-21 20:22:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.330 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-21 20:24:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.395 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-21 20:26:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.460 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-21 20:28:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.526 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-21 20:30:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.593 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-21 20:32:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.659 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-21 20:34:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.726 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-21 20:36:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.791 s; window change Lower: 13/28 revs; Upper: 13/28 revs
+2026-11-21 20:38:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.856 s; window change Lower: 13/28 revs; Upper: 13/28 revs
+2026-11-21 20:40:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.921 s; window change Lower: 14/28 revs; Upper: 14/28 revs
+2026-11-21 20:42:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.987 s; window change Lower: 14/28 revs; Upper: 14/28 revs
+2026-11-21 20:44:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.054 s; window change Lower: 15/28 revs; Upper: 15/28 revs
+2026-11-21 20:46:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.120 s; window change Lower: 15/28 revs; Upper: 15/28 revs
+2026-11-21 20:48:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.186 s; window change Lower: 16/28 revs; Upper: 16/28 revs
+2026-11-21 20:50:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.253 s; window change Lower: 16/28 revs; Upper: 16/28 revs
+2026-11-21 20:52:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.320 s; window change Lower: 17/28 revs; Upper: 17/28 revs
+2026-11-21 20:54:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.386 s; window change Lower: 17/28 revs; Upper: 17/28 revs
+2026-11-21 20:56:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.453 s; window change Lower: 18/28 revs; Upper: 18/28 revs
+2026-11-21 20:58:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.519 s; window change Lower: 18/28 revs; Upper: 18/28 revs
+2026-11-21 21:00:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.585 s; window change Lower: 19/28 revs; Upper: 19/28 revs
+2026-11-21 21:02:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.652 s; window change Lower: 19/28 revs; Upper: 19/28 revs
+2026-11-21 21:04:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.719 s; window change Lower: 19/28 revs; Upper: 19/28 revs
+2026-11-21 21:06:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.785 s; window change Lower: 20/28 revs; Upper: 20/28 revs
+2026-11-21 21:08:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.851 s; window change Lower: 20/28 revs; Upper: 20/28 revs
+2026-11-21 21:10:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.918 s; window change Lower: 21/28 revs; Upper: 21/28 revs
+2026-11-21 21:12:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.984 s; window change Lower: 21/28 revs; Upper: 21/28 revs
+2026-11-21 21:14:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.048 s; window change Lower: 22/28 revs; Upper: 22/28 revs
+2026-11-21 21:16:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.115 s; window change Lower: 22/28 revs; Upper: 22/28 revs
+2026-11-21 21:18:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.181 s; window change Lower: 23/28 revs; Upper: 23/28 revs
+2026-11-21 21:20:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.247 s; window change Lower: 23/28 revs; Upper: 23/28 revs
+2026-11-21 21:22:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.314 s; window change Lower: 24/28 revs; Upper: 24/28 revs
+2026-11-21 21:24:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.381 s; window change Lower: 24/28 revs; Upper: 24/28 revs
+2026-11-21 21:26:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.447 s; window change Lower: 25/28 revs; Upper: 25/28 revs
+2026-11-21 21:28:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.514 s; window change Lower: 25/28 revs; Upper: 25/28 revs
+2026-11-21 21:30:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.580 s; window change Lower: 26/28 revs; Upper: 26/28 revs
+2026-11-21 21:32:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.647 s; window change Lower: 26/28 revs; Upper: 26/28 revs
+2026-11-21 21:34:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.713 s; window change Lower: 27/28 revs; Upper: 27/28 revs
+2026-11-21 21:36:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.780 s; window change Lower: 27/28 revs; Upper: 27/28 revs
+2026-11-21 21:38:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.847 s; window change Lower: 3.77 % (28 revs); Upper: 2.00 % (28 revs)
+2026-11-21 21:40:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.914 s; window change Lower: 3.77 % (28 revs); Upper: 2.00 % (28 revs)
+2026-11-21 21:42:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.981 s; window change Lower: 4.56 % (29 revs); Upper: 2.58 % (29 revs)
+2026-11-21 21:44:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.048 s; window change Lower: 4.56 % (29 revs); Upper: 2.58 % (29 revs)
+2026-11-21 21:46:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.116 s; window change Lower: 5.25 % (30 revs); Upper: 3.33 % (30 revs)
+2026-11-21 21:48:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.184 s; window change Lower: 5.25 % (30 revs); Upper: 3.33 % (30 revs)
+2026-11-21 21:50:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.251 s; window change Lower: 5.81 % (31 revs); Upper: 4.45 % (31 revs)
+2026-11-21 21:52:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.319 s; window change Lower: 5.81 % (31 revs); Upper: 4.45 % (31 revs)
+2026-11-21 21:54:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.387 s; window change Lower: 6.65 % (32 revs); Upper: 5.62 % (32 revs)
+2026-11-21 21:56:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.455 s; window change Lower: 6.65 % (32 revs); Upper: 5.62 % (32 revs)
+2026-11-21 21:58:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.522 s; window change Lower: 7.62 % (33 revs); Upper: 6.54 % (33 revs)
+2026-11-21 22:00:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.589 s; window change Lower: 7.62 % (33 revs); Upper: 6.54 % (33 revs)
+2026-11-21 22:02:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.656 s; window change Lower: 8.26 % (34 revs); Upper: 7.21 % (34 revs)
+2026-11-21 22:04:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.723 s; window change Lower: 8.26 % (34 revs); Upper: 7.21 % (34 revs)
+2026-11-21 22:06:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.790 s; window change Lower: 8.61 % (35 revs); Upper: 7.58 % (35 revs)
+2026-11-21 22:08:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.856 s; window change Lower: 8.61 % (35 revs); Upper: 7.58 % (35 revs)
+2026-11-21 22:10:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.923 s; window change Lower: 8.89 % (36 revs); Upper: 7.70 % (36 revs)
+2026-11-21 22:12:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.991 s; window change Lower: 8.89 % (36 revs); Upper: 7.70 % (36 revs)
+2026-11-21 22:14:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.058 s; window change Lower: 9.17 % (37 revs); Upper: 7.88 % (37 revs)
+2026-11-21 22:16:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.125 s; window change Lower: 9.17 % (37 revs); Upper: 7.88 % (37 revs)
+2026-11-21 22:18:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.193 s; window change Lower: 9.62 % (38 revs); Upper: 8.44 % (38 revs)
+2026-11-21 22:20:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.261 s; window change Lower: 9.62 % (38 revs); Upper: 8.44 % (38 revs)
+2026-11-21 22:22:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.328 s; window change Lower: 10.08 % (39 revs); Upper: 9.20 % (39 revs)
+2026-11-21 22:24:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.396 s; window change Lower: 10.08 % (39 revs); Upper: 9.20 % (39 revs)
+2026-11-21 22:26:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.463 s; window change Lower: 10.32 % (40 revs); Upper: 9.86 % (40 revs)
+2026-11-21 22:28:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.530 s; window change Lower: 10.32 % (40 revs); Upper: 9.86 % (40 revs)
+2026-11-21 22:30:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.597 s; window change Lower: 10.20 % (41 revs); Upper: 10.25 % (41 revs)
+2026-11-21 22:32:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.660 s; window change Lower: 10.20 % (41 revs); Upper: 10.25 % (41 revs)
+2026-11-21 22:34:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.727 s; window change Lower: 9.66 % (42 revs); Upper: 10.14 % (42 revs)
+2026-11-21 22:36:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.793 s; window change Lower: 9.66 % (42 revs); Upper: 10.14 % (42 revs)
+2026-11-21 22:38:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.859 s; window change Lower: 8.71 % (43 revs); Upper: 9.48 % (43 revs)
+2026-11-21 22:40:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.923 s; window change Lower: 8.71 % (43 revs); Upper: 9.48 % (43 revs)
+2026-11-21 22:42:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.989 s; window change Lower: 7.31 % (44 revs); Upper: 8.42 % (44 revs)
+2026-11-21 22:44:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.054 s; window change Lower: 7.31 % (44 revs); Upper: 8.42 % (44 revs)
+2026-11-21 22:46:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.121 s; window change Lower: 7.31 % (44 revs); Upper: 8.42 % (44 revs)
+2026-11-21 22:48:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.187 s; window change Lower: 5.65 % (45 revs); Upper: 6.58 % (45 revs)
+2026-11-21 22:50:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.253 s; window change Lower: 5.65 % (45 revs); Upper: 6.58 % (45 revs)
+2026-11-21 22:52:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.320 s; window change Lower: 3.73 % (46 revs); Upper: 4.50 % (46 revs)
+2026-11-21 22:54:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.386 s; window change Lower: 3.73 % (46 revs); Upper: 4.50 % (46 revs)
+2026-11-21 22:56:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.452 s; window change Lower: 1.74 % (47 revs); Upper: 2.73 % (47 revs)
+2026-11-21 22:58:26  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.519 s; window change Lower: 1.74 % (47 revs); Upper: 2.73 % (47 revs)
+2026-11-21 23:00:26  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.585 s; window change Lower: 0.04 % (48 revs); Upper: 1.41 % (48 revs)
+stopAt          writeNow;
+2026-11-21 23:00:27  th30_t1.5_w0.40_250mL_441rpm_AMI settle: criterion met; stopAt writeNow
+2026-11-21 23:02:27  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.587 s; window change Lower: 0.04 % (48 revs); Upper: 1.41 % (48 revs)
+2026-11-21 23:02:27  th30_t1.5_w0.40_250mL_441rpm_AMI settle: pimpleFoam rc 0; settled True; latest written time 6.58655 s
+2026-11-21 23:02:29  th30_t1.5_w0.40_250mL_441rpm_AMI inject: tracer slug set at t = 6.58655 s; running to mixed + 2 s (at least 6 s, at most 10 s)
+stopAt          endTime;
+endTime         16.5865;
+2026-11-21 23:04:30  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:06:30  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:08:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:10:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:12:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:14:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:16:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:18:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:20:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:22:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:24:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:26:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:28:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:30:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:32:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:34:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:36:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:38:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:40:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:42:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:44:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:46:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:48:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:50:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:52:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:54:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:56:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:58:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:00:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:02:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:04:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:06:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:08:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:10:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:12:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:14:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:16:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:18:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:20:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:22:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:24:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:26:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:28:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:30:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:32:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:34:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:36:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:38:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:40:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:42:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:44:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:46:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:48:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:50:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:52:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:54:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:56:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:58:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:00:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:02:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:04:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:06:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:08:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:10:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:12:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:14:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:16:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:18:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:20:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:22:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:24:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:26:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:28:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:30:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:32:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:34:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:36:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:38:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:40:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:42:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:44:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:46:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:48:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:50:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:52:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:54:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:56:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:58:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:00:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:02:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:04:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:06:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:08:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:10:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:12:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:14:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:16:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:18:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:20:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:22:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:24:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:26:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:28:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:30:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:32:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:34:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:36:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:38:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:40:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:42:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:44:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:46:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:48:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:50:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:52:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:54:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:56:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:58:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:00:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:02:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:04:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:06:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:08:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:10:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:12:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:14:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:16:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:18:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:20:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:22:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:24:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:26:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:28:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:30:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:32:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:34:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:36:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:38:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:40:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:42:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:44:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:46:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:48:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:50:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:52:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:54:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:56:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:58:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 04:00:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 04:02:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 04:02:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: pimpleFoam rc 0; stopped on the mixing criterion: False

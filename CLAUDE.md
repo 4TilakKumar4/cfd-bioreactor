@@ -23,4 +23,4 @@
 
 ## results/ladder.csv columns:
 
-rung,case,cells,physics,wall_time_h,metric,value,target,target_source,error_pct,gate_pass,notes
+date,rung,case,quantity,value,unit,reference,error_pct,mesh,n_cells,iterations,avg_window,rpm,note

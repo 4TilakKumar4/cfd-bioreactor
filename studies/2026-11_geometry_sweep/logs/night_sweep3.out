@@ -1,0 +1,48 @@
+2026-11-21 00:48:13  driver run_sweep3.sh took over (new limits: sweep projection must end by 09:30; all work by 10:00)
+2026-11-21 00:50:13  sweep first batch (4 cases, B2 alongside): 30 min wall; projected end of all 36 cases 04:52 (limit 09:30); failed in batch: 0; systematic: 0
+2026-11-21 00:50:13  sweep: continuing with the remaining 32 cases
+2026-11-21 04:29:45  sweep: remaining cases finished (driver rc 0)
+2026-11-21 04:30:53  sweep report written (results/geometry_sweep_sweep_part.md, mesh_quality_report.md, candidates.json)
+2026-11-21 04:30:53  th30_t1_w0.50_250mL_441rpm: build + mesh
+2026-11-21 04:30:53  th30_t1.5_w0.30_250mL_441rpm: build + mesh
+2026-11-21 04:30:53  th30_t1.5_w0.40_250mL_441rpm: build + mesh
+2026-11-21 04:30:53  th30_t1.2_w0.50_250mL_441rpm: build + mesh
+2026-11-21 04:32:20  th30_t1.5_w0.30_250mL_441rpm: final H = 84.362 mm (spec 67.52 mm), liquid 249.9950 mL (-0.002 %) (rc 0)
+2026-11-21 04:32:23  th30_t1.5_w0.40_250mL_441rpm: final H = 84.425 mm (spec 67.52 mm), liquid 249.9934 mL (-0.003 %) (rc 0)
+2026-11-21 04:32:27  th30_t1_w0.50_250mL_441rpm: final H = 84.384 mm (spec 67.52 mm), liquid 249.9947 mL (-0.002 %) (rc 0)
+2026-11-21 04:32:28  th30_t1.5_w0.30_250mL_441rpm: mesh PASS 
+2026-11-21 04:32:29  th30_t1.2_w0.50_250mL_441rpm: final H = 84.426 mm (spec 67.52 mm), liquid 249.9936 mL (-0.003 %) (rc 0)
+2026-11-21 04:32:30  th30_t1.5_w0.40_250mL_441rpm: mesh PASS 
+2026-11-21 04:32:35  th30_t1_w0.50_250mL_441rpm: mesh PASS 
+2026-11-21 04:32:36  th30_t1.2_w0.50_250mL_441rpm: mesh PASS 
+2026-11-21 04:59:09  th30_t1.5_w0.30_250mL_441rpm: steady done, checks OK, N_p total 1.2999275223673565
+2026-11-21 04:59:10  th30_t1.5_w0.30_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:00:43  th30_t1.5_w0.40_250mL_441rpm: steady done, checks OK, N_p total 1.3371388354935538
+2026-11-21 05:00:43  th30_t1.5_w0.40_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:01:31  th30_t1_w0.50_250mL_441rpm: steady done, checks OK, N_p total 1.238711488105812
+2026-11-21 05:01:31  th30_t1_w0.50_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:02:15  th30_t1.2_w0.50_250mL_441rpm: steady done, checks OK, N_p total 1.2801128777154638
+2026-11-21 05:02:15  th30_t1.2_w0.50_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:44:45  th30_t1.5_w0.30_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.7 s; 0.9: 4.12 s)
+2026-11-21 05:45:53  th30_t1_w0.50_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.3 s; 0.9: 3.56 s)
+2026-11-21 05:47:01  th30_t1.5_w0.40_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.6 s; 0.9: 3.8 s)
+2026-11-21 05:49:35  th30_t1.2_w0.50_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.36 s; 0.9: 3.58 s)
+2026-11-21 05:49:35  th30_t1.5_w0.40_117mL_441rpm: build + mesh
+2026-11-21 05:49:35  th30_t1_w0.50_117mL_441rpm: build + mesh
+2026-11-21 05:49:35  th30_t1.5_w0.30_117mL_441rpm: build + mesh
+2026-11-21 05:49:35  th30_t1.2_w0.50_117mL_441rpm: build + mesh
+2026-11-21 05:50:19  th30_t1.5_w0.30_117mL_441rpm: final H = 40.918 mm (spec 67.52 mm), liquid 117.5030 mL (+0.003 %) (rc 0)
+2026-11-21 05:50:21  th30_t1.5_w0.40_117mL_441rpm: final H = 40.951 mm (spec 67.52 mm), liquid 117.5025 mL (+0.002 %) (rc 0)
+2026-11-21 05:50:23  th30_t1_w0.50_117mL_441rpm: final H = 40.930 mm (spec 67.52 mm), liquid 117.5029 mL (+0.002 %) (rc 0)
+2026-11-21 05:50:24  th30_t1.2_w0.50_117mL_441rpm: final H = 40.952 mm (spec 67.52 mm), liquid 117.5025 mL (+0.002 %) (rc 0)
+2026-11-21 05:50:24  th30_t1.5_w0.30_117mL_441rpm: mesh PASS 
+2026-11-21 05:50:26  th30_t1.5_w0.40_117mL_441rpm: mesh PASS 
+2026-11-21 05:50:27  th30_t1_w0.50_117mL_441rpm: mesh PASS 
+2026-11-21 05:50:28  th30_t1.2_w0.50_117mL_441rpm: mesh PASS 
+2026-11-21 06:02:29  th30_t1.5_w0.30_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6344709077871713
+2026-11-21 06:03:22  th30_t1.2_w0.50_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6463734143395184
+2026-11-21 06:03:33  th30_t1.5_w0.40_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6720131294294948
+2026-11-21 06:03:38  th30_t1_w0.50_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6247326486211309
+2026-11-21 06:03:38  results/geometry_sweep_report.md written
+2026-11-21 06:03:38  STATUS.md and ladder rows updated
+2026-11-21 06:03:38  post-sweep chain done

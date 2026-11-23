@@ -1,0 +1,18 @@
+#!/bin/sh
+# RUNG 2s (single phase, NO sparge-outlet plate) mesh: as ../rung2_ambrBladeless1p, but createBafflesDict makes only the
+# tank baffles. Original header:
+# RUNG 2 (single phase) mesh, copied from the reference Ambr250 TARGET case: tapered O-grid -> baffles +
+# closed sparge-outlet plate
+# -> MRF zones -> checkMesh. Run with:  openfoam ./Allmesh   (path must not contain spaces)
+cd "${0%/*}" || exit 1
+case "$PWD" in
+  *\ *) echo "ERROR: path contains a space; use ~/cfd/$(basename "$PWD")"; exit 1 ;;
+esac
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+python3 make_target_mesh.py || exit 1
+rm -rf 0                       # createBaffles -overwrite would rewrite field files; keep sources in 0.orig
+runApplication blockMesh
+runApplication topoSet -dict system/topoSetDict
+runApplication createBaffles -overwrite
+runApplication checkMesh -allGeometry
+cp -r 0.orig 0                 # initial conditions (source) -> 0

@@ -20,13 +20,14 @@
 ## Power number at 300 rpm
 
 N_p = 2πN·|M_z| / (ρN³D⁵), with D = 0.026 m and N = 5 rev/s. M_z is averaged over the last 20 % of
-iterations (`scripts/post/np_from_torque.py`). The reference value is 1.34.
+iterations (`scripts/post/np_from_torque.py`). The reference value 1.34 is the manufacturer N_p cited by Xu et al.
+(PLAN.md [^xu]); the professor confirmed it is for both impellers together, so only the total is compared with it.
 
-| mesh (blade level) | cells | wall time | N_p lower | err | N_p upper | err | **N_p total** | err | mean per impeller | err |
-|---|---|---|---|---|---|---|---|---|---|---|
-| L1 | 169,576 | 10.7 min | 0.801 | −40.2 % | 0.742 | −44.6 % | **1.543** | +15.1 % | 0.772 | −42.4 % |
-| **L2 (base)** | 201,038 | 12.8 min | 0.844 | −37.0 % | 0.779 | −41.9 % | **1.623** | +21.1 % | 0.812 | −39.4 % |
-| L3 | 334,628 | 22.7 min | 0.853 | −36.3 % | 0.792 | −40.9 % | **1.645** | +22.8 % | 0.823 | −38.6 % |
+| mesh (blade level) | cells | wall time | N_p lower | N_p upper | **N_p total** | total vs 1.34 |
+|---|---|---|---|---|---|---|
+| L1 | 169,576 | 10.7 min | 0.801 | 0.742 | **1.543** | +15.1 % |
+| **L2 (base)** | 201,038 | 12.8 min | 0.844 | 0.779 | **1.623** | +21.1 % |
+| L3 | 334,628 | 22.7 min | 0.853 | 0.792 | **1.645** | +22.8 % |
 
 - **Wall times are approximate.** They were measured while other jobs shared the CPU (L3 ran mostly
   alone).
@@ -39,23 +40,22 @@ iterations (`scripts/post/np_from_torque.py`). The reference value is 1.34.
   - pressure makes up 94–96 % of the torque;
   - F_z > 0 on both impellers, so they pump down as intended.
 - **The upper impeller draws about 8 % less power than the lower one** on every mesh.
-- **Which comparison is right depends on the source of 1.34.** If 1.34 is a per-impeller value, the
-  CFD is about 40 % low. If it is for the dual-impeller set, the CFD is about 20 % high. The source of
-  the value isn't recorded in this repo.
+- **Against the reference:** the L2 total is 21 % above 1.34 (a reference value, not measured data for this
+  set-up; nothing here is validated).
 
 ## Power number vs speed (L2 mesh)
 
 Cases are in `rpmStudy/rpm400` and `rpmStudy/rpm500`: a copy of the L2 case with only ω changed
 (41.888 and 52.360 rad/s), each started from the same initial conditions.
 
-| rpm | Re = ND²/ν | tip speed | wall time | N_p lower | err | N_p upper | err | **N_p total** | err | mean | err |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 300 | 3,380 | 0.408 m/s | 12.8 min | 0.844 | −37.0 % | 0.779 | −41.9 % | **1.623** | +21.1 % | 0.812 | −39.4 % |
-| 400 | 4,510 | 0.545 m/s | 17.6 min | 0.839 | −37.4 % | 0.779 | −41.9 % | **1.617** | +20.7 % | 0.809 | −39.6 % |
-| 500 | 5,630 | 0.681 m/s | 17.6 min | 0.835 | −37.7 % | 0.778 | −41.9 % | **1.613** | +20.4 % | 0.807 | −39.8 % |
+| rpm | Re = ND²/ν | tip speed | wall time | N_p lower | N_p upper | **N_p total** | total vs 1.34 |
+|---|---|---|---|---|---|---|---|
+| 300 | 3,380 | 0.408 m/s | 12.8 min | 0.844 | 0.779 | **1.623** | +21.1 % |
+| 400 | 4,510 | 0.545 m/s | 17.6 min | 0.839 | 0.779 | **1.617** | +20.7 % |
+| 500 | 5,630 | 0.681 m/s | 17.6 min | 0.835 | 0.778 | **1.613** | +20.4 % |
 
-- **N_p is nearly independent of speed:** the total changes −0.6 % from 300 to 500 rpm. That's the
-  expected fully turbulent behaviour, so torque scales as N².
+- **N_p is nearly independent of speed:** the total changes −0.6 % from 300 to 500 rpm (Re 3,380–5,630),
+  so torque scales close to N² over this range.
 - **Both impellers pump down at every speed**, with F_z rising from 3.9 to 10.9 mN on the lower one.
 - **The 400 and 500 rpm runs were converged:**
   - M_z drift < 0.001 %;
@@ -142,7 +142,7 @@ torque is only 4–6 % of M_z, so the effect on N_p is small.
 ## Files
 
 - **Ladder rows** in `results/ladder.csv` (L2):
-  - `Np_impellerLower` and `Np_impellerUpper` (against 1.34) and `Np_total`;
+  - `Np_impellerLower` and `Np_impellerUpper` (no reference value) and `Np_total` (against 1.34);
   - `mean_magU`, `max_magU` (single-cell maximum) and `mean_epsilon`, plus `mean_magU_over_tip` and
     `max_magU_over_tip` (U_tip = 0.408 m/s);
   - `P_eps`, `P_shaft` and `P_eps_over_P_shaft`.

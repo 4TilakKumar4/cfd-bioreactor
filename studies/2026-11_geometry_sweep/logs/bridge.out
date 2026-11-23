@@ -1,0 +1,5 @@
+2026-11-20 16:40:01  bridge: plate controls done; starting B1 (solve) and B2 (mesh, check, solve)
+2026-11-20 16:59:09  B1: ended (rc 0)
+2026-11-20 16:59:17  B1: mesh WARN, checks OK-WARN
+2026-11-20 16:59:17  B2: ended (mesh_quality failed)
+2026-11-20 16:59:17  bridge: done; waiting for the user before the sweep

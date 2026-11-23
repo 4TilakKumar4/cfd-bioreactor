@@ -12,7 +12,7 @@ FoamFile
     class       dictionary;
     object      controlDict;
 }
-// RUNG 4: transient two-phase. Time stepping as the reference case (adjustTimeStep, maxCo 0.5).
+// RUNG 4 (two-way coupled, RUNG4_TWOWAY.md): transient two-phase on the rung 3 L1 mesh. Time stepping as the reference case (adjustTimeStep, maxCo 0.5).
 // endTime is set from the measured cost (see STATUS.md); startFrom latestTime so the run can be extended
 // by raising endTime and re-running ./Allrun.
 
@@ -21,13 +21,13 @@ application     reactingTwoPhaseEulerFoam;
 startFrom       latestTime;
 startTime       0;
 stopAt          endTime;
-endTime         0.05;
+endTime         20.0;           // "until I stop it" (bash scripts/stop_rung4.sh); multiple of writeInterval 0.1
 
 deltaT          1e-5;           // first step only; then adjusted to maxCo
 
 writeControl    adjustable;
-writeInterval   0.5;
-purgeWrite      6;
+writeInterval   0.1;
+purgeWrite      5;
 
 writeFormat     ascii;
 writePrecision  6;

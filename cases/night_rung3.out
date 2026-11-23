@@ -1,0 +1,9 @@
+2026-11-20 11:35:43  night start
+2026-11-20 11:35:43  rung3f_ambrBladesAMI: start (6 s, 4 ranks)
+2026-11-20 13:42:01  rung3f_ambrBladesAMI: finished (Time = 5.99984)
+2026-11-20 13:42:04  rung3f_ambrBladesAMI: rung3f_ami.py -> results/rung3f_report.md
+2026-11-20 13:42:04  rung3t_staircase: start (to 2.8 s, maxCo 1, 4 ranks)
+2026-11-20 13:42:24  rung3t_staircase: cost check t 0.0039->0.0553 s: 273 s wall per simulated s at maxCo 1 (Delta t 5.081e-04 s, max Co 1.00); projected total to 2.8 s: 0.21 h <= 3 h -> maxCo stays 1
+2026-11-20 13:54:10  rung3t_staircase: finished (Time = 2.8)
+2026-11-20 13:54:10  rung3t_cylindrical: start (to 2.8 s, maxCo 1, 4 ranks)
+2026-11-20 13:54:30  rung3t_cylindrical: cost check t 0.0041->0.0191 s: 734 s wall per simulated s at maxCo 1 (Delta t 2.498e-04 s, max Co 1.00); projected total to 2.8 s: 0.57 h <= 3 h -> maxCo stays 1

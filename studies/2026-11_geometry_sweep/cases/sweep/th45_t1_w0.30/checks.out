@@ -1,0 +1,37 @@
+case                         th45_t1_w0.30
+theta                        45.0
+t                            0.001
+w                            0.3
+rho                          993.3
+rpm                          300
+mesh_flag                    PASS
+Fz_lower_N                   0.006274579313966666
+Fz_upper_N                   0.002534688335016667
+mean_magU                    0.06453287229166667
+mean_eps                     0.01157548759
+convergence_pct              {'torque_lower': np.float64(0.0016146019265835313), 'torque_upper': np.float64(0.00024124639861578516), 'mean_magU': np.float64(0.001161752786000421), 'mean_eps': np.float64(0.0012419352177548528)}
+iterations                   3000
+Np_lower                     1.2439825602052612
+Np_upper                     0.9119153639819647
+Np_total                     2.155897924187226
+P_shaft_W                    0.003180426641007522
+P_eps_W                      0.002301005818193085
+P_ratio                      0.7234896691294704
+latest_time                  3000
+M_shaft_Nm                   -1.2496383233333336e-07
+Np_shaft                     0.0026611969672314874
+V_err_pct                    -0.007
+yplus_blades_avg             4.348
+yplus_blades_max             22.152
+yplus_walls_avg              10.68
+yplus_walls_max              31.485
+cells                        250206
+M_streamfunction             0.961264400253891
+M_disc_v2                    0.8798433846468636
+disc_Fl                      {'18': np.float64(0.03237157759138584), '30': np.float64(0.4185933581416914), '39': np.float64(0.5492444234473323), '48': np.float64(0.6242524897402946), '60': np.float64(0.2809789367555132)}
+discharge_angle_lower_deg    64.88883850913041
+discharge_angle_upper_deg    -0.455622973529278
+wall_time_h                  0.4741666666666667
+status                       OK
+fails                        []
+marks                        []

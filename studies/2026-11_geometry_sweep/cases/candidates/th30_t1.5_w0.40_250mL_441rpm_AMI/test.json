@@ -1,0 +1,17 @@
+{
+ "rc": 0,
+ "end": 0.1,
+ "steps": 267,
+ "wall_total_s": NaN,
+ "s_per_step": 0.7084251968503937,
+ "wall_s_per_sim_s": 1874.4930708661418,
+ "Co_max": 2.2072605,
+ "fatal": false,
+ "nan": false,
+ "ami_source_min": 0.36122847,
+ "ami_source_max": 1.4151833,
+ "ami_target_min": 0.36080937,
+ "ami_target_max": 1.3158654,
+ "Mz_Lower_end": -8.41560834e-05,
+ "Mz_Upper_end": -6.08795612e-05
+}

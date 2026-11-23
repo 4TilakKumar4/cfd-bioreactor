@@ -1,0 +1,46 @@
+{
+ "window_s": [
+  4.625850340136055,
+  6.530612244897959
+ ],
+ "n_rev": 14,
+ "torque_settled": true,
+ "label": "",
+ "torque_last_4s": {
+  "Lower": {
+   "window_s": [
+    2.72108843537415,
+    6.530612244897959
+   ],
+   "n_rev": 28,
+   "first_half_mean_Nm": -8.327845175521826e-05,
+   "second_half_mean_Nm": -8.324131206924603e-05,
+   "change_between_halves_pct": 0.04461689159985735,
+   "trend_pct_per_s": -0.07003038572172418,
+   "rev_to_rev_sd_pct": 5.245496733265867
+  },
+  "Upper": {
+   "window_s": [
+    2.72108843537415,
+    6.530612244897959
+   ],
+   "n_rev": 28,
+   "first_half_mean_Nm": -6.633431045896823e-05,
+   "second_half_mean_Nm": -6.728433802021825e-05,
+   "change_between_halves_pct": 1.4119594384127612,
+   "trend_pct_per_s": 1.0705069406189074,
+   "rev_to_rev_sd_pct": 4.863665550738238
+  }
+ },
+ "Np_lower": 0.8203457489449552,
+ "Np_lower_rev_sd_pct": 5.781144286463792,
+ "settle_change_lower_pct": 0.04461689159985735,
+ "Np_upper": 0.6630892677369761,
+ "Np_upper_rev_sd_pct": 3.363329184148033,
+ "settle_change_upper_pct": 1.4119594384127612,
+ "Np_total": 1.4834350166819312,
+ "P_shaft_W": 0.006951487064518965,
+ "P_eps_W": 0.004305124131896158,
+ "P_ratio": 0.6193098098203923,
+ "fatal_or_nan": false
+}

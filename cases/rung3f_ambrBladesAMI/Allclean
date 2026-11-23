@@ -1,0 +1,4 @@
+#!/bin/sh
+# Back to the prepared state's sources: removes run output, 0/, processor*, the AMI mesh. Keeps mesh/ (Phase 1).
+cd "${0%/*}" || exit 1
+rm -rf 0 [1-9]* 0.[0-9]* processor* postProcessing dynamicCode constant/polyMesh log.*

@@ -16,8 +16,9 @@ app=$(getApplication)                     # reactingTwoPhaseEulerFoam (controlDi
 
 if [ ! -d processor0 ]; then
     rm -rf 0 && cp -r 0.orig 0
-    python3 ../../scripts/map_rung3_fields.py . > log.mapRung3 2>&1 || { cat log.mapRung3; exit 1; }
+    python3 ../../scripts/map_rung3_fields.py . --src ../rung3_ambrBlades1p/meshStudy/L1 > log.mapRung3 2>&1 || { cat log.mapRung3; exit 1; }
     runApplication -o decomposePar -force
+    runApplication -o postProcess -func writeCellVolumes -time 0    # 0/V (root only) for the kLa estimate
 fi
 
 if [ -f log.$app ]; then                  # keep earlier segments' logs

@@ -1,0 +1,49 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// RUNG 4 (two-way coupled, RUNG4_TWOWAY.md): transient two-phase on the rung 3 L1 mesh. Time stepping as the reference case (adjustTimeStep, maxCo 0.5).
+// endTime is set from the measured cost (see STATUS.md); startFrom latestTime so the run can be extended
+// by raising endTime and re-running ./Allrun.
+
+application     reactingTwoPhaseEulerFoam;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;
+endTime         2.8;            // RUNG 4c: same span as the gassed run (0 -> 2.767 s); multiple of writeInterval 0.1
+
+deltaT          1e-5;           // first step only; then adjusted to maxCo
+
+writeControl    adjustable;
+writeInterval   0.1;
+purgeWrite      0;              // CHANGED 2026-11-20 for the resume to 2.8 s: keep every 0.1 s write (was 5)
+
+writeFormat     ascii;
+writePrecision  6;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+
+runTimeModifiable yes;
+
+adjustTimeStep  yes;
+maxCo           0.5;
+maxDeltaT       1;
+
+functions
+{
+    #include "../../common/functions.twoPhase"
+}
+
+// ************************************************************************* //

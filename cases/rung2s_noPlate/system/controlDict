@@ -1,0 +1,84 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 2: steady single-phase RANS of the bladeless Ambr250 target vessel. "Time" = iteration.
+// Stops when every residual is below residualControl (system/fvSolution) or at endTime.
+
+application     simpleFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         6000;
+deltaT          1;
+writeControl    timeStep;
+writeInterval   500;
+purgeWrite      2;
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   6;
+runTimeModifiable true;
+
+functions
+{
+    residuals
+    {
+        type            solverInfo;
+        libs            (utilityFunctionObjects);
+        fields          (U p k epsilon);
+    }
+
+    // |U| as a field (needed for the averages below; also written for ParaView)
+    magU
+    {
+        type            mag;
+        libs            (fieldFunctionObjects);
+        field           U;
+        writeControl    writeTime;
+    }
+
+    // Convergence monitors: volume averages and maxima every 10 iterations.
+    tankAverage
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   10;
+        writeFields     false;
+        log             false;
+        regionType      all;
+        operation       volAverage;
+        fields          (mag(U) k epsilon);
+    }
+    tankMax
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        writeControl    timeStep;
+        writeInterval   10;
+        writeFields     false;
+        log             false;
+        regionType      all;
+        operation       max;
+        fields          (mag(U) epsilon);
+    }
+    // flow-pattern monitors (2026-11-20)
+    #include "../../common/flowPattern"
+}
+
+
+// ************************************************************************* //

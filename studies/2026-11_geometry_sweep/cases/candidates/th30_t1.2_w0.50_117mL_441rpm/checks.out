@@ -1,0 +1,32 @@
+case                         th30_t1.2_w0.50_117mL_441rpm
+theta                        30.0
+t                            0.0012
+w                            0.5
+rho                          993.3
+rpm                          441.0
+mesh_flag                    PASS
+Fz_lower_N                   0.0063912371006
+mean_magU                    0.07345255901333334
+mean_eps                     0.015648496541666668
+convergence_pct              {'torque_lower': np.float64(5.46998751368574e-05), 'mean_magU': np.float64(0.00013397313821075918), 'mean_eps': np.float64(0.0002664363897657267)}
+iterations                   3000
+Np_lower                     0.6463734143395184
+Np_upper                     None
+Np_total                     0.6463734143395184
+P_shaft_W                    0.0030289540007491515
+single_impeller              True
+P_eps_W                      0.0018264125881963628
+P_ratio                      0.6029845906357891
+latest_time                  3000
+M_shaft_Nm                   -1.3253233019999998e-07
+Np_shaft                     0.0013061102831595942
+V_err_pct                    0.002
+yplus_blades_avg             6.002
+yplus_blades_max             27.347
+yplus_walls_avg              13.097
+yplus_walls_max              26.455
+cells                        146458
+wall_time_h                  0.21305555555555555
+status                       OK-WARN
+fails                        []
+marks                        ['single impeller: no merging index', 'flow-pattern analysis failed: skipped (single impeller)']

@@ -1,0 +1,18 @@
+FoamFile { version 2.0; format ascii; class dictionary; object createBafflesDict; }
+// RUNG 3e_plate: both sides of the sparge-outlet faces on `walls` (a closed zero-thickness plate, as rung 3 L2).
+// `walls` is in nonRotatingPatches of both MRF zones, so the plate does not rotate although it lies in rotorLower.
+internalFacesOnly true;
+fields false;
+baffles
+{
+    spargerOutlet
+    {
+        type        faceZone;
+        zoneName    spargerFacesZone;
+        patches
+        {
+            master { name walls; type wall; }
+            slave  { name walls; type wall; }
+        }
+    }
+}

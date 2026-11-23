@@ -1,0 +1,47 @@
+{
+ "source": "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1_w0.50_250mL_441rpm",
+ "source_time": "3000",
+ "H": 0.08438449364584487,
+ "nu": 6.96e-07,
+ "Sc": 700.0,
+ "Sct": [
+  0.7,
+  0.9
+ ],
+ "probes": {
+  "floor_DO": [
+   -0.014142135623730949,
+   0.014142135623730952,
+   0.0015
+  ],
+  "between_impellers": [
+   0.008,
+   0.0,
+   0.039
+  ],
+  "surface_wall": [
+   -0.02029078990971042,
+   -0.020290789909710415,
+   0.08138449364584487
+  ]
+ },
+ "tend": 15.0,
+ "results": {
+  "C07": {
+   "C_inf": 0.0006853345,
+   "mass_drift_pct": -0.0002772361135328083,
+   "theta95_volume_CoV": 3.3,
+   "theta95_floor_DO": 2.3,
+   "theta95_between_impellers": 2.56,
+   "theta95_surface_wall": 3.6
+  },
+  "C09": {
+   "C_inf": 0.0006853343,
+   "mass_drift_pct": -0.0003064188623169706,
+   "theta95_volume_CoV": 3.56,
+   "theta95_floor_DO": 2.24,
+   "theta95_between_impellers": 2.5,
+   "theta95_surface_wall": 3.7
+  }
+ }
+}

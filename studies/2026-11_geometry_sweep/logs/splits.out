@@ -1,0 +1,17 @@
+2026-11-20 23:18:59  B2: mesh (surface for 200 mL)
+2026-11-20 23:18:59  B2a: mesh (surface for 200 mL)
+2026-11-20 23:18:59  B2b: mesh (surface for 200 mL)
+2026-11-20 23:18:59  B2c: mesh (surface for 200 mL)
+2026-11-20 23:19:52  B2b: final H = 67.629 mm (spec 67.52 mm), liquid 200.0005 mL (+0.000 %) (rc 0)
+2026-11-20 23:19:56  B2a: final H = 67.958 mm (spec 67.52 mm), liquid 200.0142 mL (+0.007 %) (rc 0)
+2026-11-20 23:19:57  B2b: mesh PASS 
+2026-11-20 23:20:00  B2c: final H = 68.100 mm (spec 67.52 mm), liquid 200.0267 mL (+0.013 %) (rc 0)
+2026-11-20 23:20:01  B2a: mesh PASS 
+2026-11-20 23:20:01  B2: final H = 68.116 mm (spec 67.52 mm), liquid 200.0273 mL (+0.014 %) (rc 0)
+2026-11-20 23:20:06  B2c: mesh PASS 
+2026-11-20 23:20:07  B2: mesh PASS 
+2026-11-20 23:41:36  B2b: done, checks OK, N_p total 1.7826107788101373
+2026-11-20 23:42:00  B2a: done, checks OK, N_p total 1.756498075117141
+2026-11-20 23:42:10  B2c: done, checks OK, N_p total 1.7868858257204674
+2026-11-20 23:42:25  B2: done, checks OK, N_p total 1.7888033703602106
+2026-11-20 23:42:25  splits: done; waiting for the user (no sweep)

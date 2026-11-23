@@ -1,0 +1,35 @@
+2026-11-20 11:35:43  night start
+2026-11-20 11:35:43  rung3f_ambrBladesAMI: start (6 s, 4 ranks)
+2026-11-20 13:42:01  rung3f_ambrBladesAMI: finished (Time = 5.99984)
+2026-11-20 13:42:04  rung3f_ambrBladesAMI: rung3f_ami.py -> results/rung3f_report.md
+2026-11-20 13:42:04  rung3t_staircase: start (to 2.8 s, maxCo 1, 4 ranks)
+2026-11-20 13:42:24  rung3t_staircase: cost check t 0.0039->0.0553 s: 273 s wall per simulated s at maxCo 1 (Delta t 5.081e-04 s, max Co 1.00); projected total to 2.8 s: 0.21 h <= 3 h -> maxCo stays 1
+2026-11-20 13:54:10  rung3t_staircase: finished (Time = 2.8)
+2026-11-20 13:54:10  rung3t_cylindrical: start (to 2.8 s, maxCo 1, 4 ranks)
+2026-11-20 13:54:30  rung3t_cylindrical: cost check t 0.0041->0.0191 s: 734 s wall per simulated s at maxCo 1 (Delta t 2.498e-04 s, max Co 1.00); projected total to 2.8 s: 0.57 h <= 3 h -> maxCo stays 1
+2026-11-20 14:14:13  part a driver stopped by hand after the rung 3f result (rung3t_cylindrical keeps running); part b takes over
+2026-11-20 14:14:13  part b start (driver scripts/night_rung3_20261120b.sh): rung3t runs extended to 6 s, then rung 3f 6 -> 16 s
+2026-11-20 14:14:13  rung3t_cylindrical: endTime raised 2.8 -> 6 s while running (pid 83405); waiting
+2026-11-20 14:18:59  (by hand) flow-pattern comparison 3f / rung 4 written: results/flowpattern_report.md
+2026-11-20 14:32:57  (by hand) rung 3f controlDict for the extension: writeInterval 0.2, purgeWrite 0, flow-pattern monitors; rung3t_staircase: monitors added for its restart. No numerics changed.
+2026-11-20 14:43:50  (by hand) part c driver (scripts/night_rung3_20261120c.sh) launched; it waits for part b to end, then rung2s_noPlate, rung3e_plate, rung4c_gasOff to 2.8 s
+2026-11-20 14:49:41  (by hand) rung4c_gasOff: purgeWrite 0 for the resume; force-object check written (results/rung4_viscous_check.md); controls rung2s_noPlate and rung3e_plate meshed; PLAN.md updated
+2026-11-20 15:08:06  (by hand) rung3t_cylindrical reconstructed 0.1-5.1 s and analysed: stays merged to 5.1 s. Merging indices labelled and separated in all reports; interpretation table added to results/flowpattern_report.md. Gas-off overnight confirmed by the user.
+2026-11-20 15:10:44  rung3t_cylindrical: finished (Time = 6)
+2026-11-20 15:10:52  rung3t_cylindrical: reconstructPar -newTimes done
+2026-11-20 15:10:52  rung3t_staircase: restart from 2.8 s to 6 s (4 ranks, maxCo 1)
+2026-11-20 15:11:12  rung3t_staircase: cost check t 2.8056->2.8667 s: 262 s wall per simulated s (max Co 1.00); projected 0.23 h for the remaining 3.13 s to 6 s <= 3 h -> maxCo stays 1
+2026-11-20 15:25:12  rung3t_staircase: finished (Time = 6)
+2026-11-20 15:25:30  rung3t_staircase: reconstructPar -newTimes done
+2026-11-20 15:25:34  rung3t_report.py -> results/rung3t_report.md
+2026-11-20 15:25:34  rung3f_ambrBladesAMI: restart from 6 s to 16 s (4 ranks, same settings; ~3.5 h at 1,266 s per simulated s)
+2026-11-20 15:29:29  (by hand) rung 3t 0-6 s analysed: both stay merged; rung3t_report.md completed (t_end fix, flow-pattern section), flowpattern_report.md interpretation table column 1 filled, ladder rows added. rung 3f 6 -> 16 s running with monitors.
+2026-11-20 16:10:01  STOP requested by the user: drivers part b and part c killed (no rung3f_long, no controls, no gas-off resume); rung 3f set to stopAt writeNow
+2026-11-20 16:10:14  stopped: rung 3f ended cleanly at t = 7.98504 s; nothing running. Not run: rung3f_long, rung2s_noPlate, rung3e_plate, rung4c_gasOff resume.
+2026-11-20 16:18:20  rung2s_noPlate: start (steady, serial; prerequisite of studies/2026-11_geometry_sweep)
+2026-11-20 16:20:31  rung2s_noPlate: finished (Time = 1779)
+2026-11-20 16:20:31  rung3e_plate: start (steady, serial; prerequisite of studies/2026-11_geometry_sweep)
+2026-11-20 16:31:14  geometry sweep study started (studies/2026-11_geometry_sweep): plate controls running first, then bridge B1/B2 (scripts/run_bridge.sh)
+2026-11-20 16:39:33  rung3e_plate: finished (Time = 3000)
+2026-11-20 16:39:34  controls_20261120.py -> results/controls_20261120.md
+2026-11-20 16:39:34  sparge-plate controls finished

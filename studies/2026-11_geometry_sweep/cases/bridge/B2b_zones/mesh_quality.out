@@ -1,0 +1,49 @@
+case                     B2b_zones
+theta                    45
+t                        0.0
+w                        
+fill_mL                  199.99999999999997
+cells                    239385
+V_liquid_mL              199.9997
+V_err_pct                -0.0
+nonortho_max             65.049685
+nonortho_mean            9.4134896
+n_gt65                   2
+n_gt70                   0
+skew_max                 3.5419322
+n_skew                   0
+aspect_max               3.9546437
+vol_min                  2.6492812e-12
+n_small_det              33
+n_concave                11395
+n_failed                 2
+failed_checks            Cells with small determinant (< 0.001) found; Concave cells (using face planes) found
+if_lower_max             0.5942
+if_lower_mean            0.0044
+if_lower_n005            328
+if_upper_max             0.3267
+if_upper_mean            0.0021
+if_upper_n005            140
+if_lower_frac01          0.00955
+if_lower_n01             153
+if_upper_frac01          0.00455
+if_upper_n01             68
+if_worst_r_mm            16.03
+if_worst_z_mm            31.42
+if_worst_dist_shaft_mm   14.03
+if_worst_dist_tube_mm    
+if_worst_dist_floor_mm   31.42
+H_mm                     67.631
+blade_h_min_mm           0.1384
+blade_h_med_mm           0.2675
+blade_h_p95_mm           0.3013
+yplus_blades_avg         4.054
+yplus_blades_max         22.2
+yplus_walls_avg          10.751
+yplus_walls_max          31.364
+clr_tube_zone_mm         
+clr_tube_zone_layers     
+clr_zone_surface_mm      5.629
+clr_zone_surface_layers  7.82
+flag                     PASS
+flag_reasons             

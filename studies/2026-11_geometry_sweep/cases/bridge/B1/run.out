@@ -1,0 +1,3 @@
+Running checkMesh on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/bridge/B1
+Running simpleFoam on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/bridge/B1
+Running postProcess on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/bridge/B1

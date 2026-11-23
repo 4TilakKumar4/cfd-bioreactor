@@ -1,0 +1,23 @@
+#!/bin/sh
+# RUNG 3e BLADELESS mesh: same as ../../rung3f_ambrBladesAMI/mesh/Allmesh without the impeller STLs.
+# (Original header:) RUNG 3e/3f mesh (RUNG3F_AMI.md Phase 1): the rung 3 L2 pipeline with the two MRF-zone cylinders as SNAPPED
+# interfaces. rung-2 background (tapered O-grid, make_target_mesh.py) -> PBT STLs (make_pbt_stl.py, defaults
+# as rung 3) -> snappyHexMesh (blades as baffles, blade level 2; rotor cylinders r = 16 mm as faceZones with
+# cellZones rotorLower / rotorUpper inside) -> topoSet (tank baffles only) -> createBaffles (tank baffles only;
+# no sparge-outlet plate) -> checkMesh.
+# Run with:  openfoam ./Allmesh      (path must not contain spaces)
+cd "${0%/*}" || exit 1
+case "$PWD" in
+  *\ *) echo "ERROR: path contains a space"; exit 1 ;;
+esac
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+python3 make_target_mesh.py || exit 1                                      # system/blockMeshDict (+ unused topoSetDict)
+python3 make_rotor_rims.py || exit 1            # rotor cylinder STLs, for their rim feature edges only
+rm -rf 0
+runApplication blockMesh || exit 1
+runApplication surfaceFeatureExtract || exit 1
+runApplication snappyHexMesh -overwrite || exit 1
+runApplication topoSet -dict system/topoSetDict.tank || exit 1
+runApplication createBaffles -overwrite || exit 1
+runApplication checkMesh -allGeometry -allTopology || exit 1
+rm -rf 0

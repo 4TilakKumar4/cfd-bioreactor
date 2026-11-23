@@ -1,0 +1,15 @@
+#!/bin/sh
+# AMI case preparation (scripts/build_ami_v2.py). Run:  openfoam ./Allrun.pre
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+rm -rf constant/polyMesh 0 processor* log.createBaffles log.mergeOrSplitBaffles log.checkMesh log.decomposePar log.copyFields
+cp -r "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47/constant/polyMesh" constant/ && rm -rf constant/polyMesh/sets
+foamDictionary -entry writeFormat -set ascii system/controlDict > /dev/null   # mesh and 0/ in ascii for copy_internal_fields.py
+runApplication createBaffles -dict system/createBafflesDict.AMI -overwrite || exit 1
+runApplication mergeOrSplitBaffles -split -overwrite || exit 1
+runApplication checkMesh || exit 1
+cp -r 0.orig 0
+python3 "/Users/saros/research/cfd-bioreactor/scripts/copy_internal_fields.py" "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47/3000" . > log.copyFields 2>&1 || { cat log.copyFields; exit 1; }
+echo "initial fields from /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47/3000" >> log.copyFields
+foamDictionary -entry writeFormat -set binary system/controlDict > /dev/null  # run output in binary (disk)
+runApplication decomposePar -force || exit 1

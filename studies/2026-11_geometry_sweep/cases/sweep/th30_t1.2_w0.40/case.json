@@ -1,0 +1,71 @@
+{
+ "label": "sweep th30_t1.2_w0.40",
+ "blades": "ear",
+ "hardware": [
+  "shaft",
+  "boss",
+  "sparge"
+ ],
+ "r_out": 0.008,
+ "zimp": [
+  0.024,
+  0.054
+ ],
+ "fill_mL": 199.99999999999997,
+ "single_impeller": false,
+ "theta": 30.0,
+ "t": 0.0012,
+ "w": 0.4,
+ "rpm": 300,
+ "omega": 31.41592653589793,
+ "nu": 6.96e-07,
+ "rho": 993.3,
+ "derived": {
+  "H": 0.06831347163776283,
+  "V_frustum": 0.0001999996888250837,
+  "worst_half": 0.005126524163602469,
+  "lowest_blade": 0.018873475836397532,
+  "highest_blade": 0.059126524163602465,
+  "zone_lower": [
+   0.01737347583639753,
+   0.03062652416360247
+  ],
+  "zone_upper": [
+   0.04737347583639753,
+   0.060626524163602466
+  ],
+  "zone_r": 0.016,
+  "z_out": 0.01462347583639753,
+  "z_bend": 0.01462347583639753,
+  "tube_top": 0.01612347583639753,
+  "surface_clearance": 0.007686947474160363,
+  "gap_between_zones": 0.016746951672795062,
+  "V_liquid_mL": 199.98411
+ },
+ "blade_report": {
+  "theta": 30.0,
+  "t": 0.0012,
+  "w": 0.4,
+  "area_mm2": 89.59992550069634,
+  "proj_height_mm": 5.199999999999999,
+  "total_vertical_mm": 6.239230484541325,
+  "swept_r_mm": 12.999999999999998,
+  "R_tip_mm": 12.995680914928712,
+  "r_m_mm": 7.795680914928712,
+  "tip_ellipse": false,
+  "impellerLower_zmin_mm": 20.880384757729338,
+  "impellerUpper_zmin_mm": 50.88038475772934,
+  "impellerLower_zmax_mm": 27.119615242270662,
+  "impellerUpper_zmax_mm": 57.11961524227066,
+  "impellerLower_rmax_mm": 13.0,
+  "impellerUpper_rmax_mm": 13.0,
+  "blades": "elephant ear"
+ },
+ "hardware_report": [
+  "shaft r 2.0 mm, z -1 .. 70.52 mm; boss cone r 6 mm, h 10 mm; hubs r 2.5 mm x 5 mm",
+  "rotor zones r 16 mm: lower z 17.37-30.63, upper z 47.37-60.63 mm",
+  "sparge outlet centre radius r_out = 8.0 mm",
+  "sparge tube: outlet centre z 14.62 mm at r 8.0 mm; highest tube point under the zone footprint z 16.123 mm -> clearance 1.250 mm (need >= 1.0); radial clearance of the parts beside the zones 8.49 mm; tube r range 6.50-27.50 mm",
+  "wrote STLs to /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/sweep/th30_t1.2_w0.40/constant/triSurface"
+ ]
+}

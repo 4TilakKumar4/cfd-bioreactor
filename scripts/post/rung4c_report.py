@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""Rung 4c gas-off control vs gassed rung 4 vs rung 3 L1, over time (results/rung4c_control_report.md).
+
+Both rung 4 runs: same solver (reactingTwoPhaseEulerFoam, mixtureKEpsilon), same L1 mesh with staircase MRF zones,
+same start (rung 3 L1 solution mapped), same force object (gassed before 0.327 s: the p_rgh record, as
+rung4_torque_turb.py), (impellerForces2p, pure-water pressure reference; viscous
+part = stock forces formula, results/rung4_viscous_check.md: the viscous offset vs rung 3 L1 is in both runs).
+The control has the sparger closed (no gas).
+
+Per 0.1 s window (and at each saved field time):
+  merging index M (stream function) and M_disc, inflow above each impeller (Fl at z = 22 / 52 mm): scripts/post/
+      loops.py on the saved fields (both runs) and, for the control, the disc monitors (cases/common/flowPattern.
+      twoPhase) as revolution means;
+  N_p per impeller: impeller*Forces/*/moment.dat (total_z), window mean;
+  nu_t, k, epsilon of water: volume means of the saved fields (V = rung 4 0/V), and tankAverage where recorded
+      (control: nut.water, k.water, epsilon.water; gassed: epsilon.water);
+  rung 3 L1 (steady): N_p from its moment.dat (last 20 % of iterations), field means from rung 4's t = 0 (= the
+      mapped L1 solution: U, k, epsilon, nut), flow pattern from rung 3 L1 iteration 3000.
+Usage: python3 scripts/post/rung4c_report.py [--md results/rung4c_control_report.md] [--bin 0.1]
+"""
+import argparse
+import math
+import sys
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import flowmon  # noqa: E402
+from foamio import REPO, column, read_dat_named, read_internal  # noqa: E402
+
+C = REPO / "cases"
+CTRL, GAS, L1 = C / "rung4c_gasOff", C / "rung4_ambrBlades2p", C / "rung3_ambrBlades1p" / "meshStudy" / "L1"
+RHO_W = 1027.11
+D, N = 0.026, 5.0
+IMPS = flowmon.IMPS
+
+
+def np_w(m, rho):
+    return 2 * math.pi * N * abs(m) / (rho * N**3 * D**5)
+
+
+def field_means(case, t, V):
+    out = {}
+    td = case / (t if isinstance(t, str) else f"{t:g}")
+    if not td.exists():
+        cand = [p for p in case.iterdir() if p.is_dir() and _isnum(p.name) and abs(float(p.name) - float(t)) < 1e-6]
+        td = cand[0] if cand else td
+    for f, alt in (("nut", "nut.water"), ("k", "k.water"), ("epsilon", "epsilon.water")):
+        p = td / alt if (td / alt).exists() else td / f
+        out[f] = float(np.sum(read_internal(p) * V) / V.sum()) if p.exists() else float("nan")
+    return out
+
+
+def _isnum(s):
+    try:
+        float(s); return True
+    except ValueError:
+        return False
+
+
+def binmean(t, y, a, b):
+    s = (t >= a) & (t < b)
+    return float(y[s].mean()) if s.sum() >= 3 else float("nan")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--md", default=str(REPO / "results" / "rung4c_control_report.md"))
+    ap.add_argument("--bin", type=float, default=0.1)
+    ap.add_argument("--figdir", default=str(REPO / "results" / "figures" / "rung4c"))
+    a = ap.parse_args()
+    fig = Path(a.figdir)
+    fig.mkdir(parents=True, exist_ok=True)
+    V = read_internal(GAS / "0" / "V")
+
+    # rung 3 L1 reference
+    l1np = {}
+    for fo in IMPS:
+        nm, d = read_dat_named(L1, fo, "moment.dat")
+        mz = d[:, column(nm, "total_z")]
+        l1np[fo] = np_w(mz[int(0.8 * len(mz)):].mean(), 1000.0)
+    l1f = field_means(GAS, "0", V)
+    import loops
+    o = loops.analyse(L1, "3000", 36, D, N, [b / 1e3 for b in (25, 28, 32, 35, 39)])
+    l1fp = dict(M=o["M"], M_disc=o["M_disc"], Fl22=-o["disc"][22][0] / flowmon.FL, Fl52=-o["disc"][52][0] / flowmon.FL)
+
+    # flow pattern at saved fields (both runs) + control monitors
+    fp = {}
+    for lab, case in (("ctrl", CTRL), ("gas", GAS)):
+        times = [t for t in flowmon.field_times(case) if t > 0]
+        fp[lab] = {r["t"]: r for r in flowmon.from_fields(case, times)}
+    mon = flowmon.from_monitors(CTRL)
+    # torque
+    tq = {"ctrl": flowmon.torque(CTRL)}
+    import rung4_torque_turb as r4                       # gassed: p_rgh record before 0.327 s, pure-water after
+    bt4 = r4.binned_torque(GAS, N, a.bin)
+    gas_bins = {k: {round(x[0], 6): x[2] + x[3] for x in v} for k, v in bt4.items()}
+    t_gas_end = max(x[1] for x in bt4["Lower"])
+    # tank averages
+    ta = {}
+    for lab, case in (("ctrl", CTRL), ("gas", GAS)):
+        nm, d = read_dat_named(case, "tankAverage", "volFieldValue.dat")
+        ta[lab] = {f: (d[:, 0], d[:, column(nm, f"volAverage({f})")]) for f in ("nut.water", "k.water", "epsilon.water")
+                   if f"volAverage({f})" in nm}
+    tmax = max(tq["ctrl"][IMPS[0]][0].max(), 0.1)
+    edges = np.round(np.arange(0, max(tmax, t_gas_end) + a.bin, a.bin), 6)
+
+    md = ["# Rung 4c gas-off control vs gassed rung 4 vs rung 3 L1 (PROVISIONAL)\n",
+          "Generated by `scripts/post/rung4c_report.py`. Both rung 4 runs: reactingTwoPhaseEulerFoam, mixtureKEpsilon, "
+          "L1 mesh, staircase MRF, start from the mapped rung 3 L1 solution, same force object (pure-water reference). "
+          "The control has no gas. The two-phase solver's viscous torque is ~1.45x rung 3 L1 in both runs "
+          "(`results/rung4_viscous_check.md`); it cancels between control and gassed. Nothing here is validated.\n",
+          f"Rung 3 L1 (steady, iteration 3000): N_p lower {l1np[IMPS[0]]:.4f}, upper {l1np[IMPS[1]]:.4f}; M {l1fp['M']:.2f}, "
+          f"M_disc {l1fp['M_disc']:.2f}; inflow Fl lower {l1fp['Fl22']:.3f}, upper {l1fp['Fl52']:.3f}; volume means nut "
+          f"{l1f['nut']:.3e}, k {l1f['k']:.3e}, epsilon {l1f['epsilon']:.3e} (rung 4 t = 0 = mapped L1).\n",
+          "## Per window (control | gassed)\n",
+          "| t (s) | N_p lower: ctrl / gas (/ L1) | N_p upper: ctrl / gas (/ L1) | nut / L1: ctrl / gas | k / L1: ctrl / gas "
+          "| eps / L1: ctrl / gas | inflow lower Fl: ctrl / gas | inflow upper Fl: ctrl / gas |",
+          "|---|---|---|---|---|---|---|---|"]
+    rows = []
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        r = dict(lo=lo, hi=hi)
+        for fo, key in zip(IMPS, ("lower", "upper")):
+            t, m = tq["ctrl"][fo]
+            r[f"np_{key}_ctrl"] = np_w(binmean(t, m, lo, hi), RHO_W)
+            r[f"np_{key}_gas"] = gas_bins[key.capitalize()].get(round(lo, 6), float("nan"))
+        for lab in ("ctrl", "gas"):
+            for f, short in (("nut.water", "nut"), ("k.water", "k"), ("epsilon.water", "epsilon")):
+                if f in ta[lab]:
+                    r[f"{short}_{lab}"] = binmean(*ta[lab][f], lo, hi) / l1f[short]
+            # saved field at the window end (fields written every 0.1 s)
+            ft = [t for t in fp[lab] if lo < t <= hi + 1e-6]
+            if ft:
+                q = fp[lab][ft[-1]]
+                r[f"M_{lab}"], r[f"Mdf_{lab}"], r[f"in_l_{lab}"], r[f"in_u_{lab}"] = q["M"], q["M_disc"], q["Fl22"], q["Fl52"]
+                r[f"tf_{lab}"] = ft[-1]
+                fm = field_means(CTRL if lab == "ctrl" else GAS, ft[-1], V)
+                for short in ("nut", "k", "epsilon"):
+                    r.setdefault(f"{short}_{lab}", fm[short] / l1f[short])
+        mm = [x for x in mon if lo <= x["t"] < hi]
+        if mm:
+            r["Mdisc_ctrl_mon"] = float(np.nanmean([x["M_disc"] for x in mm]))
+            r.setdefault("in_l_ctrl", float(np.nanmean([x["Fl22"] for x in mm])))
+            r.setdefault("in_u_ctrl", float(np.nanmean([x["Fl52"] for x in mm])))
+        rows.append(r)
+
+        def g(k, fmt="{:.3f}"):
+            v = r.get(k)
+            return fmt.format(v) if v is not None and not (isinstance(v, float) and math.isnan(v)) else ""
+        md.append(f"| {lo:.1f}-{hi:.1f} | {g('np_lower_ctrl', '{:.4f}')} / {g('np_lower_gas', '{:.4f}')} "
+                  f"({g('np_lower_ctrl') and f'{r['np_lower_ctrl'] / l1np[IMPS[0]]:.3f}'} / "
+                  f"{g('np_lower_gas') and f'{r['np_lower_gas'] / l1np[IMPS[0]]:.3f}'}) | "
+                  f"{g('np_upper_ctrl', '{:.4f}')} / {g('np_upper_gas', '{:.4f}')} "
+                  f"({g('np_upper_ctrl') and f'{r['np_upper_ctrl'] / l1np[IMPS[1]]:.3f}'} / "
+                  f"{g('np_upper_gas') and f'{r['np_upper_gas'] / l1np[IMPS[1]]:.3f}'}) | "
+                  f"{g('nut_ctrl')} / {g('nut_gas')} | {g('k_ctrl')} / {g('k_gas')} | {g('epsilon_ctrl')} / {g('epsilon_gas')} | "
+                  f"{g('in_l_ctrl')} / {g('in_l_gas')} | {g('in_u_ctrl')} / {g('in_u_gas')} |")
+    md.append("\n## Stream-function merging index M (saved fields; >= 0.8 merged, <= 0.3 separate)\n")
+    md.append(f"Rung 3 L1 (steady): M = {l1fp['M']:.2f}.\n")
+    md.append("| t window (s) | control: field time, M | gassed: field time, M |")
+    md.append("|---|---|---|")
+    for r in rows:
+        if "M_ctrl" in r or "M_gas" in r:
+            c = f"{r['tf_ctrl']:.3f} s, **{r['M_ctrl']:.2f}**" if "M_ctrl" in r else ""
+            gg = f"{r['tf_gas']:.3f} s, **{r['M_gas']:.2f}**" if "M_gas" in r else ""
+            md.append(f"| {r['lo']:.1f}-{r['hi']:.1f} | {c} | {gg} |")
+    md.append("\n## Disc-monitor merging index M_disc = Q_down(32 mm)/Q_down(42 mm) (not interchangeable with M)\n")
+    md.append(f"Rung 3 L1 (steady, from its fields): M_disc = {l1fp['M_disc']:.2f}.\n")
+    md.append("| t window (s) | control, monitors (revolution means) | control, from saved field | gassed, from saved field |")
+    md.append("|---|---|---|---|")
+    for r in rows:
+        if any(k in r for k in ("Mdisc_ctrl_mon", "Mdf_ctrl", "Mdf_gas")):
+            def f2(k):
+                v = r.get(k)
+                return f"{v:.2f}" if v is not None and not math.isnan(v) else ""
+            md.append(f"| {r['lo']:.1f}-{r['hi']:.1f} | {f2('Mdisc_ctrl_mon')} | {f2('Mdf_ctrl')} | {f2('Mdf_gas')} |")
+    md.append("\nEmpty cells: not recorded for that run and window (the gassed run has saved fields only at 0.1-0.327 s "
+              "and 2.43-2.77 s, and no disc monitors; nut/k for it come from those fields).\n")
+
+    # figure
+    f, ax = plt.subplots(2, 2, figsize=(12, 8))
+    tc = np.array([(r["lo"] + r["hi"]) / 2 for r in rows])
+    for lab, ls in (("ctrl", "-"), ("gas", "--")):
+        for key, col in (("lower", "C0"), ("upper", "C1")):
+            ax[0, 0].plot(tc, [r.get(f"np_{key}_{lab}", np.nan) for r in rows], ls, color=col, label=f"{key}, {lab}")
+        for key, col in (("nut", "C2"), ("k", "C3"), ("epsilon", "C4")):
+            ax[1, 1].plot(tc, [r.get(f"{key}_{lab}", np.nan) for r in rows], ls, marker=".", color=col, label=f"{key}, {lab}")
+        for key, col in (("in_l", "C0"), ("in_u", "C1")):
+            ax[1, 0].plot(tc, [r.get(f"{key}_{lab}", np.nan) for r in rows], ls, marker="o", ms=3, color=col, label=f"inflow {key[-1]}, {lab}")
+        ax[0, 1].plot(tc, [r.get(f"M_{lab}", np.nan) for r in rows], ls, marker="o", ms=3, color="k", label=f"stream-function M, {lab}")
+        ax[0, 1].plot(tc, [r.get(f"Mdf_{lab}", np.nan) for r in rows], ls, marker="s", ms=3, color="0.5", label=f"disc M_disc (fields), {lab}")
+    ax[0, 1].plot(tc, [r.get("Mdisc_ctrl_mon", np.nan) for r in rows], "-", color="0.7", label="disc M_disc, ctrl monitors")
+    for fo, col in zip(IMPS, ("C0", "C1")):
+        ax[0, 0].axhline(l1np[fo], color=col, lw=0.6, ls=":")
+    ax[0, 1].axhline(l1fp["M"], color="k", lw=0.6, ls=":")
+    ax[0, 0].set(xlabel="t (s)", ylabel="N_p", title="torque per impeller (dotted: rung 3 L1)")
+    ax[0, 1].set(xlabel="t (s)", ylabel="merging index", title="loops: stream-function M (black), disc M_disc (grey); dotted: rung 3 L1 M")
+    ax[1, 0].set(xlabel="t (s)", ylabel="Fl above impeller", title="inflow above each impeller")
+    ax[1, 1].set(xlabel="t (s)", ylabel="volume mean / rung 3 L1", title="water nu_t, k, epsilon")
+    for x in ax.ravel():
+        x.grid(alpha=0.3)
+        x.legend(fontsize=7)
+    f.tight_layout()
+    f.savefig(fig / "control_vs_gassed.png", dpi=120)
+    md.append("![control vs gassed](figures/rung4c/control_vs_gassed.png)\n")
+    s = "\n".join(md) + "\n"
+    print(s)
+    Path(a.md).write_text(s)
+
+
+if __name__ == "__main__":
+    main()

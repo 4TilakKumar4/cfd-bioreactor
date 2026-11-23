@@ -1,0 +1,14 @@
+#!/bin/sh
+# BRIDGE B1 (studies/2026-11_geometry_sweep): rung 3e exactly, but water at 37 C. Mesh: the rung 3e mesh
+# (cases/rung3f_ambrBladesAMI/mesh/constant/polyMesh, read only), copied. Run with: openfoam ./Allrun
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+MESH=../../../../../cases/rung3f_ambrBladesAMI/mesh
+if [ ! -d constant/polyMesh ]; then
+    cp -r $MESH/constant/polyMesh constant/ || exit 1
+    rm -rf constant/polyMesh/sets
+    runApplication checkMesh -allGeometry -allTopology -writeSets vtk
+fi
+rm -rf 0 && cp -r 0.orig 0
+runApplication $(getApplication)
+runApplication postProcess -latestTime -func writeCellVolumes

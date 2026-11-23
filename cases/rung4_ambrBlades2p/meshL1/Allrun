@@ -1,0 +1,28 @@
+#!/bin/sh
+# RUNG 4 (two-phase Euler-Euler, meshed PBTs), parallel. Run from zsh with:   openfoam ./Allrun
+#
+# First call: mesh if needed -> 0/ from 0.orig -> rung 3 L2 solution copied in (U, k, epsilon, nut;
+#             scripts/map_rung3_fields.py) -> decomposePar -> solver on N ranks -> reconstructPar.
+# Later calls (to extend a run: raise endTime in system/controlDict, then ./Allrun again): the
+#             processor* folders are kept and the solver restarts from their latest time
+#             (startFrom latestTime). The previous solver log is renamed log.<solver>.<n> so the
+#             logs of all segments are kept (scripts/post/foamio.py sums them for the wall time).
+# N = number of subdomains in system/decomposeParDict.
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+app=$(getApplication)                     # reactingTwoPhaseEulerFoam (controlDict)
+
+[ -d constant/polyMesh ] || ./Allmesh || exit 1
+
+if [ ! -d processor0 ]; then
+    rm -rf 0 && cp -r 0.orig 0
+    python3 ../../../scripts/map_rung3_fields.py . --src ../../rung3_ambrBlades1p/meshStudy/L1 > log.mapRung3 2>&1 || { cat log.mapRung3; exit 1; }
+    runApplication -o decomposePar -force
+fi
+
+if [ -f log.$app ]; then                  # keep earlier segments' logs
+    n=1; while [ -f log.$app.$n ]; do n=$((n+1)); done
+    mv log.$app log.$app.$n
+fi
+runParallel $app
+runApplication -o reconstructPar -latestTime

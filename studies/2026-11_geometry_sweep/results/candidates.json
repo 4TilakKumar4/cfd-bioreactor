@@ -1,0 +1,33 @@
+{
+ "rule": "5 cases are within \u00b15 % of 1.34 with mesh PASS, converged and P_\u03b5/P_shaft \u2264 1. The candidates are the smallest and largest matching \u03b8, plus up to two more with a different w (closest to 1.34 first). The matching set does not offer enough distinct \u03b8 / w, so the remaining slots go to the next closest matching cases (th30_t1_w0.50).",
+ "candidates": [
+  {
+   "id": "th30_t1.2_w0.50",
+   "theta": 30.0,
+   "t": 0.0012,
+   "w": 0.5,
+   "Np_total_200mL": 1.32477
+  },
+  {
+   "id": "th30_t1.5_w0.40",
+   "theta": 30.0,
+   "t": 0.0015,
+   "w": 0.4,
+   "Np_total_200mL": 1.35736
+  },
+  {
+   "id": "th30_t1.5_w0.30",
+   "theta": 30.0,
+   "t": 0.0015,
+   "w": 0.3,
+   "Np_total_200mL": 1.30606
+  },
+  {
+   "id": "th30_t1_w0.50",
+   "theta": 30.0,
+   "t": 0.001,
+   "w": 0.5,
+   "Np_total_200mL": 1.27965
+  }
+ ]
+}

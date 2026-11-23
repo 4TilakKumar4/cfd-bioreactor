@@ -1,0 +1,44 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      MRFProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3e: as rung 3 (same omega, axis and sense: +31.416 rad/s about +z, blades pump down), but the zones are the
+// SNAPPED cylindrical cellZones rotorLower / rotorUpper of ../rung3f_ambrBladesAMI/mesh (r = 16 mm,
+// z = 9-25 and 39-55 mm), not rung 3's cylinderToCell staircase. The impeller patches rotate with the zone;
+// `walls` is stationary (no sparge plate in this mesh: no wall lies inside a zone).
+//   300 rpm = 2*pi*300/60 = 31.416 rad/s
+
+MRF1
+{
+    cellZone            rotorLower;
+    active              yes;
+    nonRotatingPatches  (walls);
+    origin              (0 0 0);
+    axis                (0 0 1);
+    omega               31.416;
+}
+
+MRF2
+{
+    cellZone            rotorUpper;
+    active              yes;
+    nonRotatingPatches  (walls);
+    origin              (0 0 0);
+    axis                (0 0 1);
+    omega               31.416;
+}
+
+// ************************************************************************* //

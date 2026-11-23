@@ -1,0 +1,124 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      controlDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3t: TRANSIENT single-phase MRF (pimpleFoam, standard k-epsilon) on the rung 3 L1 mesh, staircase MRF zones (cylinderToCell),
+// started from the converged steady solution (rung3_ambrBlades1p/meshStudy/L1/3000). Question: does transient MRF + k-epsilon drift
+// (torque, nut, k growing) the way rung 4 did, with no gas?
+
+application     pimpleFoam;
+
+startFrom       latestTime;
+startTime       0;
+stopAt          endTime;        // to stop cleanly while running: bash scripts/stop_rung4.sh cases/rung3t_staircase
+endTime         6.0;            // EXTENDED 2026-11-20 from 2.8 s: 30 revolutions, to cover the window where the rung 3f AMI torque rose (2-5.2 s)
+
+deltaT          1e-4;           // first step only; then adjusted
+adjustTimeStep  yes;
+maxCo           1;              // RUNG 3t: max Courant ~1 (raised to 2 only if the cost test predicts > 3 h)
+maxDeltaT       1e-3;
+
+writeControl    adjustable;
+writeInterval   0.1;
+purgeWrite      0;
+
+writeFormat     ascii;
+writePrecision  8;
+writeCompression off;
+timeFormat      general;
+timePrecision   8;
+
+runTimeModifiable true;
+
+// Stock function objects only (no coded ones).
+functions
+{
+    residuals
+    {
+        type            solverInfo;
+        libs            (utilityFunctionObjects);
+        fields          (U p k epsilon);
+    }
+    magU
+    {
+        type            mag;
+        libs            (fieldFunctionObjects);
+        field           U;
+        executeControl  timeStep;
+        writeControl    writeTime;
+    }
+    // Per-impeller forces and moment about the shaft (blades, blade slaves, hub). rhoInf 1000 -> N, N m.
+    impellerLowerForces
+    {
+        type            forces;
+        libs            (forces);
+        patches         ("impellerLower.*");
+        rho             rhoInf;
+        rhoInf          1000;
+        CofR            (0 0 0);
+        writeControl    timeStep;
+        writeInterval   1;
+        log             false;
+    }
+    impellerUpperForces
+    {
+        $impellerLowerForces;
+        patches         ("impellerUpper.*");
+    }
+    // Volume means of epsilon, k, nut (and |U|) every 5 steps
+    tankAverage
+    {
+        type            volFieldValue;
+        libs            (fieldFunctionObjects);
+        fields          (mag(U) epsilon k nut);
+        operation       volAverage;
+        regionType      all;
+        writeFields     false;
+        writeControl    timeStep;
+        writeInterval   5;
+        log             false;
+    }
+    tankMax
+    {
+        $tankAverage;
+        fields          (mag(U) epsilon nut);
+        operation       max;
+    }
+    surfaces
+    {
+        type            surfaces;
+        libs            (sampling);
+        writeControl    writeTime;
+        surfaceFormat   vtk;
+        fields          (U mag(U) p k epsilon nut);
+        interpolationScheme cellPoint;
+        surfaces
+        {
+            yNormal
+            {
+                type        cuttingPlane;
+                point       (0 1e-5 0);
+                normal      (0 1 0);
+                interpolate true;
+            }
+        }
+    }
+    // flow-pattern monitors (added 2026-11-20 before the 2.8 -> 6 s restart; function objects only)
+    #include "../../common/flowPattern"
+}
+
+
+// ************************************************************************* //

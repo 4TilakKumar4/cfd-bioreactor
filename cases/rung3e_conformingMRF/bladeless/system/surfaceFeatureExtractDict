@@ -1,0 +1,42 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeatureExtractDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// Sharp edges of the impeller STLs (constant/triSurface, from scripts/make_pbt_stl.py) -> .eMesh files
+// that snappyHexMesh snaps to, so blade edges and hub rims stay crisp.
+// Blades are open surfaces: their outer edges are "open edges" and are kept as features.
+
+
+
+
+
+
+
+// RUNG 3e/3f: the four cap rims of the rotor interfaces (closed cylinders: only the 90 deg rim edges pass
+// includedAngle 150; the 0.5 deg side facets do not).
+rotorLowerRims.stl
+{
+    extractionMethod    extractFromSurface;
+    includedAngle       150;
+    subsetFeatures { openEdges no; nonManifoldEdges no; }
+    writeObj            no;
+}
+rotorUpperRims.stl
+{
+    extractionMethod    extractFromSurface;
+    includedAngle       150;
+    subsetFeatures { openEdges no; nonManifoldEdges no; }
+    writeObj            no;
+}

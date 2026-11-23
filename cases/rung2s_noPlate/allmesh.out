@@ -1,0 +1,8 @@
+liquid height H         = 67.52 mm  (frustum volume 200.00 mL)
+surface width           = 62.81 mm; top-impeller submergence 20.5 mm
+sparge outlet           = z 10.16 mm, square side 2.136 mm, area 4.564e-06 m^2 (2.5 mm tube: 4.909e-06)
+axial cells             = 7 + 40; cells = 72,192
+Running blockMesh on /Users/saros/research/cfd-bioreactor/cases/rung2s_noPlate
+Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung2s_noPlate
+Running createBaffles on /Users/saros/research/cfd-bioreactor/cases/rung2s_noPlate
+Running checkMesh on /Users/saros/research/cfd-bioreactor/cases/rung2s_noPlate

@@ -1,0 +1,18 @@
+{
+ "C07": {
+  "C_inf": 0.0006857064,
+  "mass_drift_pct": -7.291745204307531e-05,
+  "theta95_volume_CoV": 3.6,
+  "theta95_floor_DO": 3.86,
+  "theta95_between_impellers": 2.8,
+  "theta95_surface_wall": 4.18
+ },
+ "C09": {
+  "C_inf": 0.0006857064,
+  "mass_drift_pct": -7.291745204307531e-05,
+  "theta95_volume_CoV": 3.8,
+  "theta95_floor_DO": 3.92,
+  "theta95_between_impellers": 2.62,
+  "theta95_surface_wall": 4.18
+ }
+}

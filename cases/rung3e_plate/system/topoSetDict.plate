@@ -1,0 +1,12 @@
+FoamFile { version 2.0; format ascii; class dictionary; object topoSetDict; }
+// RUNG 3e_plate: the sparge-outlet plate of rung 3 (L2) restored on the rung 3e mesh. snappyHexMesh moved the
+// z = 10.16 mm block plane near the axis (point planes now at 9.716 and 10.410 mm), so the plate goes on the
+// nearest face plane, z = 10.410 mm (0.25 mm above rung 3s): the faces
+// block plane within the 2x2 base cells around the axis (box as rung 3's generated topoSetDict, but z +- 0.02 mm
+// so no face of a refined cell next to the plane is picked).
+actions
+(
+    { name spargerFaces; type faceSet; action new; source boxToFace;
+      box (-0.001281774 -0.001281774 0.01039040) (0.001281774 0.001281774 0.01043040); }
+    { name spargerFacesZone; type faceZoneSet; action new; source setToFaceZone; faceSet spargerFaces; }
+);

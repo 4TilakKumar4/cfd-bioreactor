@@ -14,6 +14,7 @@ FoamFile
 }
 // * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
 
+// RUNG 4 (RUNG4_TWOWAY.md Phase A): blade/hub level 1 = rung 3 L1 mesh, chosen for two-phase cost (L2: level 2).
 // RUNG 3: cut the two 3-blade 45 deg PBT impellers into the rung-2 background mesh (blockMesh from
 // make_target_mesh.py).
 //   * blades: open zero-thickness surfaces -> faceZone + faceType baffle: both blade faces become walls
@@ -51,36 +52,36 @@ castellatedMeshControls
 
     features
     (
-        { file "impellerLower_blades.eMesh";  level 2; }
-        { file "impellerLower_hub.eMesh";     level 2; }
-        { file "impellerUpper_blades.eMesh";  level 2; }
-        { file "impellerUpper_hub.eMesh";     level 2; }
+        { file "impellerLower_blades.eMesh";  level 1; }
+        { file "impellerLower_hub.eMesh";     level 1; }
+        { file "impellerUpper_blades.eMesh";  level 1; }
+        { file "impellerUpper_hub.eMesh";     level 1; }
     );
 
     refinementSurfaces
     {
         impellerLower_blades
         {
-            level       (2 2);
+            level       (1 1);
             patchInfo   { type wall; inGroups (impellerLower rotatingWalls); }
             faceZone    impellerLower_blades;
             faceType    baffle;
         }
         impellerLower_hub
         {
-            level       (2 2);
+            level       (1 1);
             patchInfo   { type wall; inGroups (impellerLower rotatingWalls); }
         }
         impellerUpper_blades
         {
-            level       (2 2);
+            level       (1 1);
             patchInfo   { type wall; inGroups (impellerUpper rotatingWalls); }
             faceZone    impellerUpper_blades;
             faceType    baffle;
         }
         impellerUpper_hub
         {
-            level       (2 2);
+            level       (1 1);
             patchInfo   { type wall; inGroups (impellerUpper rotatingWalls); }
         }
     }

@@ -1,0 +1,19 @@
+endTime         0.1;
+stopAt          endTime;
+{
+ "rc": 0,
+ "end": 0.1,
+ "steps": 267,
+ "wall_total_s": 204.94469022750854,
+ "s_per_step": 0.7577952755905512,
+ "wall_s_per_sim_s": 2005.1262992125983,
+ "Co_max": 2.223327,
+ "fatal": false,
+ "nan": false,
+ "ami_source_min": 0.30720433,
+ "ami_source_max": 1.403173,
+ "ami_target_min": 0.31210899,
+ "ami_target_max": 1.2787515,
+ "Mz_Lower_end": -7.00149469e-05,
+ "Mz_Upper_end": -6.27431511e-05
+}

@@ -1,0 +1,74 @@
+# Geometry v2 inputs (GEOMETRY_SWEEP.md section 1-2, user decisions 2026-11-20). Lengths in metres unless noted.
+# Every entry: value + source (spec | photo | assumed | Xu | professor | derived). Derived numbers are computed by
+# scripts/geometry_v2.py and printed / written to results/parameters.md; they are not set here.
+
+fluid:                       # water at 37 C (single phase uses nu; rhoInf scales forces to real N, N m)
+  rho:   {value: 993.3,    unit: kg/m3, source: "table value at 37 C (spec); verify against NIST"}
+  mu:    {value: 0.691e-3, unit: Pa s,  source: "table value at 37 C (spec)"}
+  nu:    {value: 6.96e-7,  unit: m2/s,  source: "mu/rho (spec)"}
+  sigma: {value: 0.070,    unit: N/m,   source: "spec; for later two-phase work, unused here"}
+
+vessel:
+  R0:     {value: 0.030,          source: "professor's case (60 mm floor width)"}
+  slope:  {value: 0.0208333333,   note: "dR/dz = 2.5 mm per 120 mm", source: "professor's case"}
+  baffles: {n: 4, width: 0.00625, r_avg: 0.03125, planes: cardinal, source: "professor's case; spec"}
+  fill:   {value: 2.00e-4, unit: m3, source: "Xu"}
+  H:      {value: 0.06752, note: "flat free surface (symmetryPlane lid); frustum volume 200 mL without internals", source: "spec (Xu)"}
+
+impeller:
+  D:      {value: 0.026, source: "spec; Xu"}
+  blades: {value: 3, source: "spec"}
+  pump:   {value: down, source: "spec; Xu"}
+  z:      {value: [0.024, 0.054], note: "impeller centres; 30 mm spacing", source: "spec drawing; to be confirmed by the professor"}
+  rpm:    {value: 300, source: "Xu"}
+
+hardware:
+  shaft: {r: 0.002, z: [0.0, H], bc: "rotatingWallVelocity outside the rotor zones", source: "assumed (photos): Ø4 mm, floor to free surface"}
+  hub:   {r: 0.0025, h: 0.005, note: "collars on the shaft, centred on each impeller", source: "assumed (photos): Ø5 x 5 mm"}
+  boss:  {r_base: 0.006, h: 0.010, note: "stationary cone on the floor, on the axis", source: "assumed (photos)"}
+
+rotor_zones:                 # one fixed extent for B2 and all sweep variants (user 2026-11-20)
+  r:            {value: 0.016, source: "as rung 3e (zone radius 16 mm)"}
+  margin_axial: {value: 0.0015, note: "zone faces 1.5 mm beyond the worst-case blade extent", source: "spec"}
+  worst_case:   {theta_deg: 45, w_over_D: 0.50, t: 0.0015, note: "largest vertical blade extent in the sweep"}
+
+sparge_tube:                 # one fixed geometry for B2 and all variants (user 2026-11-20); all assumed
+  od:          {value: 0.003, source: "assumed"}
+  id:          {value: 0.002, source: "assumed"}
+  r_vertical:  {value: 0.026, source: "assumed (spec default)"}
+  azimuth_deg: {value: 45,    note: "midway between two baffles", source: "assumed (spec default)"}
+  r_out:       {value: 0.008, note: "outlet centre radius", source: "assumed (spec default)"}
+  clearance_to_zone: {value: 0.001, note: "minimum allowed (acceptance rule, checked on the mesh)", source: "spec"}
+  clearance_design:  {value: 0.00125, note: "design clearance used to place the tube: 1 mm rule + 0.25 mm for snapping (meshed tube top sits up to ~0.11 mm above the STL)", source: "user 2026-11-21"}
+  outlet_cut_deg: {value: 45, note: "open end faces down-inward at 45 deg", source: "assumed (spec default)"}
+  bend_radius: {value: 0.003, note: "centreline radius of the single bend", source: "assumed"}
+  route: "vertical at r_vertical from above the free surface to the outlet height, one bend, horizontal run inward to r_out, 45 deg cut end (user 2026-11-20)"
+
+blades_old:                  # B2: rung 3 rectangular PBT blades (scripts/make_pbt_stl.py defaults)
+  width_ratio: {value: 0.2, note: "along the blade; zero thickness", source: "rung 3"}
+  pitch_deg:   {value: 45, source: "rung 3"}
+
+blades_ear:                  # sweep (GEOMETRY_SWEEP.md section 2)
+  theta_deg: {levels: [30, 35, 40, 45], source: "spec sweep"}
+  t:         {levels: [0.0010, 0.0012, 0.0015], source: "spec sweep"}
+  w_over_D:  {levels: [0.30, 0.40, 0.50], source: "photo estimate (spec)"}
+  root_chord_ratio: {value: 0.40, note: "chord at the hub / maximum chord", source: "assumed"}
+  r_root:    {value: 0.0020, note: "blade root 0.5 mm inside the hub (r = 2.5 mm), as make_pbt_stl.py", source: "assumed"}
+  planform:  "half-width b(r): b0 + (bmax - b0) sin(pi/2 (r - r_root)/(r_m - r_root)) up to r_m, then a semicircle of radius bmax to the tip (r_m = R_tip - bmax); R_tip set so the swept radius (incl. the tangential offset b cos(theta)) is D/2"
+
+mesh:
+  background: {generator: scripts/make_target_mesh_v2.py, n_core: 24, n_rad: 10, dz: 1.45e-3, source: "rung 2/3 O-grid"}
+  levels: {zones: 1, blades: 2, hubs: 2, shaft: 1, boss: 1, tube: 2, sparger: 2, source: "rung 3 L2 (blades 2, zones 1); hardware assumed"}
+  nCellsBetweenLevels: 3
+
+solver:
+  application: simpleFoam
+  turbulence: "standard k-epsilon, wall functions as rung 3e"
+  iterations: 3000
+  convergence: "torque, mean |U|, mean epsilon change < 0.5 % over the last 20 % of iterations"
+
+mesh_checks:                 # user 2026-11-20: interface WARN on the area fraction of faces with |n.theta| > 0.1
+  interface_frac01_rung3e: {lower: 0.00816, upper: 0.00659, source: "rung 3e mesh (cases/rung3f_ambrBladesAMI/mesh), computed 2026-11-20"}
+  interface_warn_factor: {value: 2.0, note: "WARN when a case's fraction exceeds 2x rung 3e's, per interface", source: "user"}
+  volume_tolerance: {value: 0.001, note: "liquid volume within +-0.1 % of the target: the free surface is set per case", source: "user 2026-11-20"}
+  volume_fail: {value: 0.01, note: "FAIL beyond +-1 %", source: "user"}

@@ -17,6 +17,10 @@
 //
 // What differs from ../common/functions and why:
 //   * Fields carry the phase suffix (U.water, epsilon.water, alpha.air, ...).
+//   * 2026-11-20: forces now use the PURE-WATER reference p - rho_w (g.x), not p_rgh: the solver's
+//     p_rgh = p - rho_mixture gh is biased wherever gas lowers rho_mixture (hub gas pockets turned the upper
+//     impeller's F_z negative at t = 0.31 s with no change in pumping; results/rung4_setup_notes.md).
+//     The p_rgh version is still written, as *_prgh, for comparison. The description below is the original.
 //   * Impeller forces: the stock `forces` object cannot be used here. Its viscous term looks up
 //     `turbulenceProperties` / `thermophysicalProperties` / `transportProperties` (forces.C,
 //     devRhoReff), but this solver registers them per phase (`turbulenceProperties.water`, ...), so it
@@ -28,6 +32,12 @@
 //     and writes postProcessing/impeller{Lower,Upper}Forces/<startTime>/{force,moment}.dat with the
 //     forces-object header (total_*, pressure_*, viscous_*), so np_from_torque.py works unchanged.
 //     Moments about (0 0 0). p_rgh is in Pa, so values are N and N m directly (no rhoInf scaling).
+//   * 2026-11-20 viscous check: the formula above = stock forces.C (devRhoReff = -mu_eff dev(twoSymm(grad U)),
+//     boundary gradient with wall-normal part = snGrad, mu_eff with the wall-function nut). Verified on rung 3 L1
+//     single phase (identical moments). The ~1.5x viscous torque of rung 4 vs rung 3 L1 is NOT from this object:
+//     with nu only (nut = 0) the rung 4 (0.1 s) and gas-off control (0.05 s) fields give 1.42-1.47x rung 3 L1 on
+//     the same mesh, i.e. the near-wall water velocity of the two-phase solver is steeper (present without gas).
+//     results/rung4_viscous_check.md.
 //   * Gas balance: sum of alphaPhi.air (m^3/s of gas) on the sparger (inflow, < 0) and the top patch.
 //   * Down-pumping monitors: probe rings below each impeller and zone-limited planes (area average
 //     of U.water over the MRF-zone disc, r < 16 mm) at z = 12 and 42 mm.
@@ -59,8 +69,14 @@ magUwater
     writeControl    writeTime;
 }
 
-// Impeller forces and moments every time step (see header). Water properties are those in
-// constant/thermophysicalProperties.water (mu 1.027e-3 Pa s); rho is taken from thermo:rho.water.
+// Impeller forces and moments every time step, PURE-WATER pressure reference (2026-11-20, see header).
+// Files, per impeller (startTime = first time of each run segment):
+//   postProcessing/impeller<Lower|Upper>Forces/<t0>/{force,moment}.dat       p - rho_w (g.x)   <- reported
+//   postProcessing/impeller<Lower|Upper>Forces_prgh/<t0>/{force,moment}.dat  p_rgh (comparison only)
+//   postProcessing/impeller<Lower|Upper>Split/<t0>/split.dat                 F_z per surface (water ref)
+//   postProcessing/hubGas/<t0>/hubGas.dat (every 10 steps)                   gas pockets under the hubs
+// rho_w = volume mean of thermo:rho.water each step (1027.11 kg/m^3 in this case; rho0 1027 + p/(R T)).
+// Water viscosity mu 1.027e-3 Pa s (constant/thermophysicalProperties.water). g = (0 0 -9.81) (constant/g).
 impellerForces2p
 {
     type            coded;
@@ -80,93 +96,191 @@ impellerForces2p
 
     codeData
     #{
-        PtrList<OFstream> forceFiles_;
-        PtrList<OFstream> momentFiles_;
+        // per impeller k: out_[5k] force, 5k+1 moment (water ref), 5k+2 force, 5k+3 moment (p_rgh), 5k+4 split
+        PtrList<OFstream> out_;
+        autoPtr<OFstream> gasOut_;
+        List<labelList> under2_;   // cells with r <= 2.5 mm, 0-2 mm below the hub bottom
+        List<labelList> under1_;   // same, 0-1 mm
+        scalarList zMin_, zMax_;
+        bool init_ = false;
     #};
 
     codeExecute
     #{
-        const wordList names({"impellerLowerForces", "impellerUpperForces"});
-        const wordList regexes({"impellerLower.*", "impellerUpper.*"});
-        const scalar pRef = 1e5;        // only reduces round-off: the patches are closed / two-sided
-        const scalar muW  = 1.027e-3;   // constant/thermophysicalProperties.water
+        const wordList imps({"impellerLower", "impellerUpper"});
+        const scalar pRef = 1e5, muW = 1.027e-3, rHub = 2.5e-3;
+        const vector gv(0, 0, -9.81);
 
+        const auto& p      = mesh().lookupObject<volScalarField>("p");
         const auto& prgh   = mesh().lookupObject<volScalarField>("p_rgh");
         const auto& Uw     = mesh().lookupObject<volVectorField>("U.water");
         const auto& nutW   = mesh().lookupObject<volScalarField>("nut.water");
         const auto& alphaW = mesh().lookupObject<volScalarField>("alpha.water");
+        const auto& alphaA = mesh().lookupObject<volScalarField>("alpha.air");
         const auto& rhoW   = mesh().lookupObject<volScalarField>("thermo:rho.water");
         const volTensorField gradU(fvc::grad(Uw));
-
+        const scalarField& V = mesh().V();
+        const scalar rhoWm = gSum(rhoW.primitiveField()*V)/gSum(V);
         const Time& rt = mesh().time();
+        const scalar t = rt.timeOutputValue();
 
-        if (Pstream::master() && forceFiles_.empty())
+        if (!init_)
         {
-            forceFiles_.setSize(names.size());
-            momentFiles_.setSize(names.size());
-            const word t0 = Time::timeName(rt.startTime().value());
-            const string hdr =
-                "# Time\ttotal_x total_y total_z\tpressure_x pressure_y pressure_z"
-                "\tviscous_x viscous_y viscous_z";
-            forAll(names, k)
+            init_ = true;
+            under2_.setSize(2);
+            under1_.setSize(2);
+            zMin_.setSize(2);
+            zMax_.setSize(2);
+            const vectorField& C = mesh().C();
+            forAll(imps, k)
             {
-                const fileName dir = rt.globalPath()/"postProcessing"/names[k]/t0;
-                mkDir(dir);
-                forceFiles_.set(k, new OFstream(dir/"force.dat"));
-                momentFiles_.set(k, new OFstream(dir/"moment.dat"));
-                forceFiles_[k]
-                    << "# Force (N), coded impellerForces2p: p_rgh - 1e5 Pa + alpha_w mu_eff,w viscous"
-                    << nl << hdr.c_str() << nl;
-                momentFiles_[k]
-                    << "# Moment (N m) about (0 0 0), coded impellerForces2p" << nl
-                    << hdr.c_str() << nl;
-                forceFiles_[k].precision(9);
-                momentFiles_[k].precision(9);
+                const label hubI = mesh().boundaryMesh().findPatchID(imps[k] + "_hub");
+                const scalarField hz(mesh().Cf().boundaryField()[hubI].component(2));
+                zMin_[k] = gMin(hz);
+                zMax_[k] = gMax(hz);
+                DynamicList<label> a, b;
+                forAll(C, ci)
+                {
+                    const scalar r = Foam::sqrt(sqr(C[ci].x()) + sqr(C[ci].y()));
+                    const scalar dz = zMin_[k] - C[ci].z();
+                    if (r <= rHub && dz > 0)
+                    {
+                        if (dz <= 2e-3) a.append(ci);
+                        if (dz <= 1e-3) b.append(ci);
+                    }
+                }
+                under2_[k].transfer(a);
+                under1_[k].transfer(b);
+            }
+            if (Pstream::master())
+            {
+                const word t0 = Time::timeName(rt.startTime().value());
+                const fileName pp = rt.globalPath()/"postProcessing";
+                const string hdr =
+                    "# Time\ttotal_x total_y total_z\tpressure_x pressure_y pressure_z"
+                    "\tviscous_x viscous_y viscous_z";
+                out_.setSize(5*imps.size());
+                forAll(imps, k)
+                {
+                    const fileName dW = pp/(imps[k] + "Forces")/t0;
+                    const fileName dR = pp/(imps[k] + "Forces_prgh")/t0;
+                    const fileName dS = pp/(imps[k] + "Split")/t0;
+                    mkDir(dW); mkDir(dR); mkDir(dS);
+                    out_.set(5*k,     new OFstream(dW/"force.dat"));
+                    out_.set(5*k + 1, new OFstream(dW/"moment.dat"));
+                    out_.set(5*k + 2, new OFstream(dR/"force.dat"));
+                    out_.set(5*k + 3, new OFstream(dR/"moment.dat"));
+                    out_.set(5*k + 4, new OFstream(dS/"split.dat"));
+                    out_[5*k] << "# Force (N), pressure p - rho_w (g.x) - 1e5 Pa (pure-water hydrostatics removed) "
+                        << "+ alpha_w mu_eff,w viscous; coded impellerForces2p" << nl << hdr.c_str() << nl;
+                    out_[5*k + 1] << "# Moment (N m) about (0 0 0), pure-water pressure reference" << nl
+                        << hdr.c_str() << nl;
+                    out_[5*k + 2] << "# COMPARISON ONLY: Force (N) with p_rgh - 1e5 Pa (p_rgh = p - rho_mixture gh: "
+                        << "biased where gas is present)" << nl << hdr.c_str() << nl;
+                    out_[5*k + 3] << "# COMPARISON ONLY: Moment (N m) with p_rgh" << nl << hdr.c_str() << nl;
+                    out_[5*k + 4] << "# F_z (N) and M_z (N m) per surface, pure-water reference; hub bottom = hub "
+                        << "faces with |n_z| > 0.9 below hub mid-height; p = pressure, v = viscous" << nl
+                        << "# Time\thubBottom_pz hubBottom_vz hubTopSide_pz hubTopSide_vz blades_pz blades_vz"
+                        << " blades_Fz hub_Fz blades_Mz hub_Mz" << nl;
+                    for (label j = 0; j < 5; ++j) out_[5*k + j].precision(9);
+                }
+                const fileName dG = pp/"hubGas"/t0;
+                mkDir(dG);
+                gasOut_.reset(new OFstream(dG/"hubGas.dat"));
+                gasOut_() << "# Gas under each hub (cell centres r <= 2.5 mm): max alpha.air 0-1 mm below the hub "
+                    << "bottom; gas volume (m^3) 0-2 mm below" << nl
+                    << "# Time\tlower_alphaMax1mm lower_Vgas2mm upper_alphaMax1mm upper_Vgas2mm" << nl;
+                gasOut_().precision(9);
             }
         }
 
-        forAll(names, k)
+        forAll(imps, k)
         {
-            const labelHashSet ids
-            (
-                mesh().boundaryMesh().patchSet(wordRes(1, wordRe(regexes[k], wordRe::REGEX)))
-            );
-
-            vector fp(Zero), fv(Zero), mp(Zero), mv(Zero);
-            for (const label pi : ids)
+            // group 0 hub bottom end, 1 hub top end + side, 2 blades (both faces)
+            vector fW[3], fR[3], fV[3], mW[3], mR[3], mV[3];
+            for (label g = 0; g < 3; ++g) { fW[g] = fR[g] = fV[g] = mW[g] = mR[g] = mV[g] = Zero; }
+            const scalar zMid = 0.5*(zMin_[k] + zMax_[k]);
+            const wordList pnames({imps[k] + "_hub", imps[k] + "_blades", imps[k] + "_blades_slave"});
+            for (const word& pn : pnames)
             {
+                const label pi = mesh().boundaryMesh().findPatchID(pn);
                 const vectorField& Sf = mesh().Sf().boundaryField()[pi];
-                const vectorField& Cf = mesh().C().boundaryField()[pi];
+                const vectorField& Cf = mesh().Cf().boundaryField()[pi];
                 const scalarField muEff
                 (
-                    alphaW.boundaryField()[pi]
-                   *(muW + rhoW.boundaryField()[pi]*nutW.boundaryField()[pi])
+                    alphaW.boundaryField()[pi]*(muW + rhoW.boundaryField()[pi]*nutW.boundaryField()[pi])
                 );
-                const vectorField fP(Sf*(prgh.boundaryField()[pi] - pRef));
-                const vectorField fV(Sf & (-muEff*devTwoSymm(gradU.boundaryField()[pi])));
-                fp += sum(fP);
-                fv += sum(fV);
-                mp += sum(Cf ^ fP);
-                mv += sum(Cf ^ fV);
+                // Wall-normal part of the boundary gradient set explicitly to snGrad, as forces.C gets it through
+                // gaussGrad::correctBoundaryConditions (2026-11-20). Checked on rung 3 L1 single phase: identical
+                // to the stock forces viscous moment to all printed digits, with or without this line.
+                const vectorField nf(Sf/mag(Sf));
+                const tensorField gB(gradU.boundaryField()[pi]);
+                const tensorField gBc(gB + nf*(Uw.boundaryField()[pi].snGrad() - (nf & gB)));
+                const vectorField fv(Sf & (-muEff*devTwoSymm(gBc)));
+                const scalarField& pb = p.boundaryField()[pi];
+                const scalarField& prb = prgh.boundaryField()[pi];
+                const bool hub = (pn == imps[k] + "_hub");
+                forAll(Sf, fi)
+                {
+                    label g = 2;
+                    if (hub)
+                    {
+                        g = (mag(Sf[fi].z())/mag(Sf[fi]) > 0.9 && Cf[fi].z() < zMid) ? 0 : 1;
+                    }
+                    const vector a(Sf[fi]*(pb[fi] - rhoWm*(gv & Cf[fi]) - pRef));
+                    const vector b(Sf[fi]*(prb[fi] - pRef));
+                    fW[g] += a;  mW[g] += Cf[fi] ^ a;
+                    fR[g] += b;  mR[g] += Cf[fi] ^ b;
+                    fV[g] += fv[fi];  mV[g] += Cf[fi] ^ fv[fi];
+                }
             }
-            reduce(fp, sumOp<vector>());
-            reduce(fv, sumOp<vector>());
-            reduce(mp, sumOp<vector>());
-            reduce(mv, sumOp<vector>());
-
+            for (label g = 0; g < 3; ++g)
+            {
+                reduce(fW[g], sumOp<vector>()); reduce(mW[g], sumOp<vector>());
+                reduce(fR[g], sumOp<vector>()); reduce(mR[g], sumOp<vector>());
+                reduce(fV[g], sumOp<vector>()); reduce(mV[g], sumOp<vector>());
+            }
             if (Pstream::master())
             {
-                const vector ft(fp + fv), mt(mp + mv);
-                forceFiles_[k] << rt.timeOutputValue()
-                    << tab << ft.x() << ' ' << ft.y() << ' ' << ft.z()
-                    << tab << fp.x() << ' ' << fp.y() << ' ' << fp.z()
-                    << tab << fv.x() << ' ' << fv.y() << ' ' << fv.z() << nl;
-                momentFiles_[k] << rt.timeOutputValue()
-                    << tab << mt.x() << ' ' << mt.y() << ' ' << mt.z()
-                    << tab << mp.x() << ' ' << mp.y() << ' ' << mp.z()
-                    << tab << mv.x() << ' ' << mv.y() << ' ' << mv.z() << nl;
-                forceFiles_[k].flush();
-                momentFiles_[k].flush();
+                const vector FW(fW[0] + fW[1] + fW[2]), FR(fR[0] + fR[1] + fR[2]), FV(fV[0] + fV[1] + fV[2]);
+                const vector MW(mW[0] + mW[1] + mW[2]), MR(mR[0] + mR[1] + mR[2]), MV(mV[0] + mV[1] + mV[2]);
+                auto row = [&](OFstream& os, const vector& P, const vector& Vv)
+                {
+                    const vector T(P + Vv);
+                    os << t << tab << T.x() << ' ' << T.y() << ' ' << T.z()
+                       << tab << P.x() << ' ' << P.y() << ' ' << P.z()
+                       << tab << Vv.x() << ' ' << Vv.y() << ' ' << Vv.z() << nl;
+                    os.flush();
+                };
+                row(out_[5*k], FW, FV);
+                row(out_[5*k + 1], MW, MV);
+                row(out_[5*k + 2], FR, FV);
+                row(out_[5*k + 3], MR, MV);
+                OFstream& s = out_[5*k + 4];
+                s << t << tab << fW[0].z() << ' ' << fV[0].z() << ' ' << fW[1].z() << ' ' << fV[1].z()
+                  << ' ' << fW[2].z() << ' ' << fV[2].z()
+                  << ' ' << fW[2].z() + fV[2].z()
+                  << ' ' << fW[0].z() + fV[0].z() + fW[1].z() + fV[1].z()
+                  << ' ' << mW[2].z() + mV[2].z()
+                  << ' ' << mW[0].z() + mV[0].z() + mW[1].z() + mV[1].z() << nl;
+                s.flush();
+            }
+        }
+
+        if (rt.timeIndex() % 10 == 0)
+        {
+            scalar a1[2] = {0, 0}, vg[2] = {0, 0};
+            forAll(imps, k)
+            {
+                for (const label ci : under1_[k]) a1[k] = max(a1[k], alphaA[ci]);
+                for (const label ci : under2_[k]) vg[k] += alphaA[ci]*V[ci];
+                reduce(a1[k], maxOp<scalar>());
+                reduce(vg[k], sumOp<scalar>());
+            }
+            if (Pstream::master())
+            {
+                gasOut_() << t << tab << a1[0] << ' ' << vg[0] << ' ' << a1[1] << ' ' << vg[1] << nl;
+                gasOut_().flush();
             }
         }
     #};
@@ -174,11 +288,12 @@ impellerForces2p
 
 // Tank volume averages and maxima, every 10 steps. alpha.air volAverage = gas holdup.
 // epsilon.water = liquid-phase epsilon of mixtureKEpsilon; epsilonm = the mixture epsilon it solves.
+// nut.water, k.water: liquid-phase eddy viscosity and k from mixtureKEpsilon (added 2026-11-20).
 tankAverage
 {
     type            volFieldValue;
     libs            (fieldFunctionObjects);
-    fields          (alpha.air epsilon.water epsilonm mag(U.water));
+    fields          (alpha.air epsilon.water epsilonm mag(U.water) nut.water k.water);   // nut, k added 2026-11-20 (rung4c control)
     operation       volAverage;
     regionType      all;
     writeFields     false;
@@ -190,7 +305,7 @@ tankMax
 {
     type            volFieldValue;
     libs            (fieldFunctionObjects);
-    fields          (alpha.air epsilon.water epsilonm mag(U.water));
+    fields          (alpha.air epsilon.water epsilonm mag(U.water) nut.water k.water);   // nut, k added 2026-11-20 (rung4c control)
     operation       max;
     regionType      all;
     writeFields     false;
@@ -227,6 +342,14 @@ topGas
     writeControl    timeStep;
     writeInterval   10;
     log             false;
+}
+
+// |flux| on the top: with topGas (net, outward > 0) it gives the INFLUX = (sumMag - sum)/2, which the
+// net sum cannot show when air leaves through some faces and enters through others (gate G-top).
+topGasMag
+{
+    ${topGas}
+    operation       sumMag;
 }
 
 // Down-pumping: area-average U.water over the MRF-zone disc (r < 16 mm, staircase) just below each
@@ -322,5 +445,8 @@ surfaces
         }
     }
 }
+
+// Flow-pattern monitors (disc flows, gap probes; added 2026-11-20): see flowPattern.twoPhase
+#include "flowPattern.twoPhase"
 
 // ************************************************************************* //

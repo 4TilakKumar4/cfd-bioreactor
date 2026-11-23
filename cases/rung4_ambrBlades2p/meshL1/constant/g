@@ -1,0 +1,22 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Stirred-tank teaching case (RUNG 5a) : constant/g  (gravitational field)    |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       uniformDimensionedVectorField;
+    location    "constant";
+    object      g;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// RUNG-5a CHANGE vs the mixerVessel2D template: that tutorial is a HORIZONTAL
+// mixer with g = (0 0 0). Our vessel is VERTICAL and the whole point of rung 5
+// is buoyancy-driven bubble rise, so gravity MUST act along -z (the tank axis),
+// opposite the sparger injection at the floor.
+
+dimensions      [0 1 -2 0 0 0 0];
+value           (0 0 -9.81);
+
+// ************************************************************************* //

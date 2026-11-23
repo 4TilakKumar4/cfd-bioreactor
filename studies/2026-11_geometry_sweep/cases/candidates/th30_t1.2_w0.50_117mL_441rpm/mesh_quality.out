@@ -1,0 +1,49 @@
+case                     th30_t1.2_w0.50_117mL_441rpm
+theta                    30.0
+t                        0.0012
+w                        0.5
+fill_mL                  117.5
+cells                    146458
+V_liquid_mL              117.5025
+V_err_pct                0.002
+nonortho_max             66.162877
+nonortho_mean            11.03303
+n_gt65                   4
+n_gt70                   0
+skew_max                 3.7506924
+n_skew                   0
+aspect_max               5.4600745
+vol_min                  2.4071613e-12
+n_small_det              0
+n_concave                6054
+n_failed                 1
+failed_checks            Concave cells (using face planes) found
+if_lower_max             0.3786
+if_lower_mean            0.0036
+if_lower_n005            211
+if_upper_max             
+if_upper_mean            
+if_upper_n005            
+if_lower_frac01          0.00828
+if_lower_n01             115
+if_upper_frac01          
+if_upper_n01             
+if_worst_r_mm            16.02
+if_worst_z_mm            19.99
+if_worst_dist_shaft_mm   14.02
+if_worst_dist_tube_mm    21.59
+if_worst_dist_floor_mm   19.99
+H_mm                     40.952
+blade_h_min_mm           0.134
+blade_h_med_mm           0.2744
+blade_h_p95_mm           0.3002
+yplus_blades_avg         6.002
+yplus_blades_max         27.347
+yplus_walls_avg          13.097
+yplus_walls_max          26.455
+clr_tube_zone_mm         1.2501
+clr_tube_zone_layers     1.71
+clr_zone_surface_mm      10.323
+clr_zone_surface_layers  13.65
+flag                     PASS
+flag_reasons             

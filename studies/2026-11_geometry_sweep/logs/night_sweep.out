@@ -1,0 +1,5 @@
+2026-11-20 23:42:53  night: splits finished; writing the decomposition report
+2026-11-20 23:42:55  results/bridge_splits_report.md written
+2026-11-20 23:42:55  tube rule: sweep with the sparge outlet at r = 0.008 m (results/sweep_baseline_rule.md)
+2026-11-20 23:44:20  sweep first batch (4 cases): 1 min wall; projected total for 36 cases 0.21 h; failed in batch: 4; driver rc 3
+2026-11-20 23:44:20  sweep STOPPED after the first batch (projection > 6 h, >= 2 failures, or systematic): waiting for the user

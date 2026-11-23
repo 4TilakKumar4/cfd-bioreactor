@@ -6,10 +6,10 @@ impellerLower: z0 = 17.0 mm, blades z = 15.16-18.84 mm, hub z = 14.40-19.60 mm, 
 impellerUpper: z0 = 47.0 mm, blades z = 45.16-48.84 mm, hub z = 44.40-49.60 mm, hub r = 2.5 mm, blade centreline tip r = 12.87 mm, swept r = 13.00 mm
 D = 26.0 mm, W = 5.20 mm along the blade, pitch 45 deg, 3 blades, pumping down for omega > 0 about +z
 wrote 4 STL files to constant/triSurface
-Running blockMesh on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
-Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
-Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
-Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
-Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
-Running createBaffles on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
-Running checkMesh on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p
+Running blockMesh on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running topoSet on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running createBaffles on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running checkMesh on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1

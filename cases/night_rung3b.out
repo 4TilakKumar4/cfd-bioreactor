@@ -1,0 +1,10 @@
+2026-11-20 14:14:13  part b start (driver scripts/night_rung3_20261120b.sh): rung3t runs extended to 6 s, then rung 3f 6 -> 16 s
+2026-11-20 14:14:13  rung3t_cylindrical: endTime raised 2.8 -> 6 s while running (pid 83405); waiting
+2026-11-20 15:10:44  rung3t_cylindrical: finished (Time = 6)
+2026-11-20 15:10:52  rung3t_cylindrical: reconstructPar -newTimes done
+2026-11-20 15:10:52  rung3t_staircase: restart from 2.8 s to 6 s (4 ranks, maxCo 1)
+2026-11-20 15:11:12  rung3t_staircase: cost check t 2.8056->2.8667 s: 262 s wall per simulated s (max Co 1.00); projected 0.23 h for the remaining 3.13 s to 6 s <= 3 h -> maxCo stays 1
+2026-11-20 15:25:12  rung3t_staircase: finished (Time = 6)
+2026-11-20 15:25:30  rung3t_staircase: reconstructPar -newTimes done
+2026-11-20 15:25:34  rung3t_report.py -> results/rung3t_report.md
+2026-11-20 15:25:34  rung3f_ambrBladesAMI: restart from 6 s to 16 s (4 ranks, same settings; ~3.5 h at 1,266 s per simulated s)

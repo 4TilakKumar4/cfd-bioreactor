@@ -1,0 +1,2 @@
+- first batch: 1 min for 4 cases side by side; projected 36 cases: 0.21 h; failures: 4
+- 2026-11-21 00:50 first batch: 30 min for 4 cases (B2 alongside); projected end of 36 cases 04:52; failures 0

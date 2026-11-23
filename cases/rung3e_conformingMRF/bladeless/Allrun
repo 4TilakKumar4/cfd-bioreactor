@@ -1,0 +1,9 @@
+#!/bin/sh
+# RUNG 3e BLADELESS: conforming MRF zones, no blades (rung 2 null test). Run with:  openfoam ./Allrun
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -f constant/polyMesh/faces ] || ./Allmesh || exit 1
+rm -rf constant/polyMesh/sets
+rm -rf 0 && cp -r 0.orig 0
+runApplication $(getApplication)          # = simpleFoam
+runApplication postProcess -latestTime -func writeCellVolumes

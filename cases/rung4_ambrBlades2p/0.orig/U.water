@@ -28,9 +28,7 @@ boundaryField
 
     freeSurface
     {
-        type               pressureInletOutletVelocity;
-        phi                phi.water;
-        value              $internalField;
+        type            slip;   // DEGASSING TOP (RUNG4_TWOWAY.md decision 1): no liquid through the surface
     }
 
     walls

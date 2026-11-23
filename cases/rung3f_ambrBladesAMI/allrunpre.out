@@ -1,0 +1,4 @@
+Running createBaffles on /Users/saros/research/cfd-bioreactor/cases/rung3f_ambrBladesAMI
+Running mergeOrSplitBaffles on /Users/saros/research/cfd-bioreactor/cases/rung3f_ambrBladesAMI
+Running checkMesh on /Users/saros/research/cfd-bioreactor/cases/rung3f_ambrBladesAMI
+Running decomposePar on /Users/saros/research/cfd-bioreactor/cases/rung3f_ambrBladesAMI

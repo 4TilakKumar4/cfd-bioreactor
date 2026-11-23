@@ -1,0 +1,20 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      k;
+}
+
+dimensions      [0 2 -2 0 0 0 0];
+
+internalField   uniform 0;   // replaced by the rung 3 L1 solution in Allrun (scripts/build_twophase_isolation.py --map)
+
+boundaryField
+{
+    walls { type kqRWallFunction; value uniform 3.75e-5; }
+    "impeller.*" { type kqRWallFunction; value uniform 3.75e-5; }
+    freeSurface { type inletOutlet; inletValue uniform 3.75e-5; value uniform 3.75e-5; }   // as the control
+    sparger { type fixedValue; value uniform 3.75e-5; }
+}

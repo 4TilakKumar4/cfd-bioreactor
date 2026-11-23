@@ -7,13 +7,16 @@
 **Purpose.** Add sparged air to the rung 3 model to isolate the gas hydrodynamics (holdup, gas balance,
 gassed power) before adding mass transfer in rung 5.
 
-**Status (2026-11-14, early morning):** set up; Phase 2 (down-pumping) passed; **overnight run NOT launched**,
-because the reference top boundary draws air into the tank once the meshed impellers drive a real circulation
-(see "Top boundary problem"). See `STATUS.md` and `results/rung4_report.md`.
+**Status (2026-11-19):** two-way coupled run on the rung 3 **L1** mesh, running since 23:33 (RUNG4_TWOWAY.md;
+see `STATUS.md`). The L2 version (2026-11-14) was not launched: the reference top drew air in, and it cost
+~49,000 s per simulated second. Now: degassing top (your decision) and the L1 mesh (13,000 s/s).
 
 ## Geometry and mesh
 
-The rung 3 L2 mesh, unchanged: 201,038 cells, same `snappyHexMeshDict`, `topoSetDict` and blade STLs
+**Now the rung 3 L1 mesh** (blade level 1; 169,576 cells; sparger 4.687 mm^2, z = 10.089 mm, U.air 0.07112 m/s;
+cells next to blades median 0.555 mm). It was chosen in Phase A for cost (`meshL1/`, `scripts/mesh_metrics.py`),
+and the rung 3 L1 solution is copied cell by cell. The checks below were first made on the rung 3 L2 mesh,
+used until 2026-11-14: 201,038 cells, same `snappyHexMeshDict`, `topoSetDict` and blade STLs
 (`scripts/make_pbt_stl.py`), same MRF zones (r = 16 mm, z = 9-25 and 39-55 mm, +31.416 rad/s about +z,
 down-pumping). Only the background `blockMeshDict` patch types come from the reference generator
 (`cases/reference/stirredTank_aeration_Ambr250_target/make_target_mesh.py`): an open `freeSurface` top and a
@@ -37,11 +40,11 @@ down-pumping). Only the background `blockMeshDict` patch types come from the ref
 | virtual mass | constant Cvm = 0.5 | reference |
 | turbulent dispersion | **Burns, sigma 0.7** (residualAlpha defaults to the dispersed phase's 1e-6; v2606 reads no `Ctd`) | **new** (missing in reference) |
 | turbulence | `mixtureKEpsilon` | reference |
-| sparger | U.air = 0.07245 m/s, alpha.air = 0.5 -> 10.000 mL/min on the snapped area | reference BCs, rescaled velocity |
+| sparger | U.air = 0.07112 m/s, alpha.air = 0.5 -> 10.000 mL/min on the snapped L1 area | reference BCs, rescaled velocity |
 | MRF | `nonRotatingPatches (sparger walls)` | reference fix |
-| top | reference degassing set: p_rgh `prghPressure`, U `pressureInletOutletVelocity`, alpha.air `inletOutlet` (inletValue 1) | reference |
+| top | **degassing top**: U.water `slip`, alpha.air `inletOutlet` inletValue 0; U.air `pressureInletOutletVelocity`, p_rgh `prghPressure` | changed from reference (decision, RUNG4_TWOWAY.md) |
 | time | transient, adjustTimeStep, maxCo 0.5, 3 outer correctors | reference; +1 non-orth. corrector and `limited corrected 0.5` as rung 3 |
-| initial field | rung 3 L2 converged U, k, epsilon, nut (U.air = U.water at t = 0) | `scripts/map_rung3_fields.py` |
+| initial field | rung 3 L1 converged U, k, epsilon, nut (U.air = U.water at t = 0) | `scripts/map_rung3_fields.py --src ../rung3_ambrBlades1p/meshStudy/L1` |
 
 Function objects: `../common/functions.twoPhase` (coded impeller forces with p_rgh and phase viscous stress,
 tank averages/maxima, gas in/out, discs and probe rings below each impeller, VTK planes). Header of that
@@ -63,6 +66,8 @@ and its top flux of air stayed positive. Diagnostic `diag_degassingTop/` tests a
 
 - `singlePhaseCheck/`: Phase 2, sparger closed, 0.015 s from the rung 3 flow.
 - `diag_degassingTop/`: diagnostic, as `singlePhaseCheck` but water `slip` and alpha.air inletValue 0 at the top.
+- `meshL1/`: Phase A cost test on the L1 mesh (gas on, degassing top, 0.01 s): 13,000 s/s.
+  (`singlePhaseCheck/` and `diag_degassingTop/` are on the old L2 mesh.)
 
 ## Running
 

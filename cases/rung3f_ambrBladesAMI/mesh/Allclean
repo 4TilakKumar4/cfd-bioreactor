@@ -1,0 +1,4 @@
+#!/bin/sh
+# Remove the generated mesh and logs (Allmesh rebuilds them).
+cd "${0%/*}" || exit 1
+rm -rf 0 constant/polyMesh constant/extendedFeatureEdgeMesh constant/triSurface log.* system/blockMeshDict system/topoSetDict

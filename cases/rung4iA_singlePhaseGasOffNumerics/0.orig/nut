@@ -1,0 +1,20 @@
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       volScalarField;
+    location    "0";
+    object      nut;
+}
+
+dimensions      [0 2 -1 0 0 0 0];
+
+internalField   uniform 0;   // replaced by the rung 3 L1 solution in Allrun (scripts/build_twophase_isolation.py --map)
+
+boundaryField
+{
+    walls { type nutkWallFunction; blending stepwise; value uniform 0; }
+    "impeller.*" { type nutkWallFunction; blending stepwise; value uniform 0; }
+    freeSurface { type calculated; value uniform 0; }
+    sparger { type calculated; value uniform 0; }
+}

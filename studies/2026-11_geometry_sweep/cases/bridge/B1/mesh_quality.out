@@ -1,0 +1,49 @@
+case                     B1
+theta                    45
+t                        0.0
+w                        
+fill_mL                  200.0
+cells                    249709
+V_liquid_mL              199.6554
+V_err_pct                -0.172
+nonortho_max             65.18615
+nonortho_mean            9.4053341
+n_gt65                   4
+n_gt70                   0
+skew_max                 7.3647286
+n_skew                   1
+aspect_max               4.0397895
+vol_min                  3.6589316e-12
+n_small_det              36
+n_concave                10238
+n_failed                 3
+failed_checks            Cells with small determinant (< 0.001) found; Concave cells (using face planes) found; Max skewness = 7.3647286
+if_lower_max             0.355
+if_lower_mean            0.0042
+if_lower_n005            282
+if_upper_max             0.3285
+if_upper_mean            0.0031
+if_upper_n005            233
+if_lower_frac01          0.00816
+if_lower_n01             140
+if_upper_frac01          0.00659
+if_upper_n01             111
+if_worst_r_mm            16.01
+if_worst_z_mm            16.94
+if_worst_dist_shaft_mm   14.01
+if_worst_dist_tube_mm    
+if_worst_dist_floor_mm   16.94
+H_mm                     67.52
+blade_h_min_mm           0.1541
+blade_h_med_mm           0.2669
+blade_h_p95_mm           0.3005
+yplus_blades_avg         3.98
+yplus_blades_max         21.021
+yplus_walls_avg          10.971
+yplus_walls_max          27.054
+clr_tube_zone_mm         
+clr_tube_zone_layers     
+clr_zone_surface_mm      12.468
+clr_zone_surface_layers  16.95
+flag                     PASS
+flag_reasons             

@@ -1,0 +1,33 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "constant";
+    object      dynamicMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3f: rotating-mesh (AMI) version of rung 3e. Both rotor cellZones turn as solid bodies with the rung 3
+// speed and sense: +31.416 rad/s (300 rpm) about +z, so the blades pump down. Keywords as
+// tutorials/multiphase/interFoam/RAS/mixerVesselAMI (v2606). `cellZone` is read as a regular expression
+// (v2606 zoneMotion: "handles groups, multiple zones (as wordRe match)"), so one solidBody solver moves both
+// rotorLower and rotorUpper.
+
+dynamicFvMesh           dynamicMotionSolverFvMesh;
+motionSolverLibs        (fvMotionSolvers);
+motionSolver            solidBody;
+cellZone                "rotor(Lower|Upper)";
+solidBodyMotionFunction rotatingMotion;
+origin                  (0 0 0);
+axis                    (0 0 1);
+omega                   31.416;     // rad/s = 300 rpm; same sense as rung 3's MRF (+z)
+
+// ************************************************************************* //

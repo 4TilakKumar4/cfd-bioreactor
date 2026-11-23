@@ -28,10 +28,10 @@ boundaryField
 
     freeSurface
     {
-        type            inletOutlet;
+        type            inletOutlet;   // DEGASSING TOP: air may leave, never enter (reference: inletValue 1)
         phi             phi.air;
-        inletValue      uniform 1;
-        value           uniform 1;
+        inletValue      uniform 0;
+        value           uniform 0;
     }
 
     walls

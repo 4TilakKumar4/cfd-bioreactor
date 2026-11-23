@@ -1,0 +1,12 @@
+3 cases, 3 jobs: th45_t1.2_w0.15, th45_t1.2_w0.20, th45_t1.2_w0.25
+2026-11-21 18:41:26  sweep: start 3 cases, 3 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-21 18:41:26  th45_t1.2_w0.15: build + mesh
+2026-11-21 18:41:26  th45_t1.2_w0.20: build + mesh
+2026-11-21 18:41:26  th45_t1.2_w0.25: build + mesh
+2026-11-21 18:42:56  th45_t1.2_w0.15: mesh PASS (239327 cells); solving
+2026-11-21 18:42:57  th45_t1.2_w0.20: mesh PASS (242794 cells); solving
+2026-11-21 18:42:59  th45_t1.2_w0.25: mesh PASS (246464 cells); solving
+2026-11-21 19:05:56  th45_t1.2_w0.20: done, N_p 1.7194, P_eps/P_shaft 0.6805, M 0.9764, OK, 0.41 h
+2026-11-21 19:06:28  th45_t1.2_w0.15: done, N_p 1.4897, P_eps/P_shaft 0.6454, M 0.9022, OK, 0.42 h
+2026-11-21 19:07:19  th45_t1.2_w0.25: done, N_p 1.99083, P_eps/P_shaft 0.7073, M 0.9477, OK, 0.43 h
+2026-11-21 19:07:19  sweep: finished

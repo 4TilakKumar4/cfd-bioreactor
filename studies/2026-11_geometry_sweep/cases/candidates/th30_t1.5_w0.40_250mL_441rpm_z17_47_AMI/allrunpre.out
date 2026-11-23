@@ -1,0 +1,6 @@
+writeFormat     ascii;
+Running createBaffles on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI
+Running mergeOrSplitBaffles on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI
+Running checkMesh on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI
+writeFormat     binary;
+Running decomposePar on /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI

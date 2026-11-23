@@ -1,0 +1,74 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      fvSolution;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3f: PIMPLE as the v2606 AMI mixer tutorials (2 outer correctors, 1 pressure corrector, correctPhi),
+// with rung 3's linear solvers and one non-orthogonal corrector (as rung 3: snapped cells).
+
+solvers
+{
+    p
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       1e-06;
+        relTol          0.01;
+    }
+    pFinal
+    {
+        $p;
+        relTol          0;
+    }
+    "pcorr.*"           // correctPhi after each mesh motion (as mixerVesselAMI2D)
+    {
+        solver          GAMG;
+        smoother        GaussSeidel;
+        tolerance       0.02;
+        relTol          0;
+    }
+    "(U|k|epsilon)"
+    {
+        solver          smoothSolver;
+        smoother        symGaussSeidel;
+        tolerance       1e-06;
+        relTol          0.1;
+    }
+    "(U|k|epsilon)Final"
+    {
+        $U;
+        relTol          0;
+    }
+}
+
+PIMPLE
+{
+    correctPhi                  yes;
+    nOuterCorrectors            2;
+    nCorrectors                 1;
+    nNonOrthogonalCorrectors    1;
+    pRefCell                    0;      // closed tank: pressure fixed in cell 0, as rung 3
+    pRefValue                   0;
+}
+
+relaxationFactors
+{
+    equations
+    {
+        ".*"            1;
+    }
+}
+
+// ************************************************************************* //

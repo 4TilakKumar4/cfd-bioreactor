@@ -1,0 +1,15 @@
+endTime         0.1;
+stopAt          endTime;
+Traceback (most recent call last):
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI/../../../scripts/ami_v2.py", line 362, in <module>
+    main()
+    ~~~~^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI/../../../scripts/ami_v2.py", line 352, in main
+    phase_test(case, info, a.end)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI/../../../scripts/ami_v2.py", line 176, in phase_test
+    t, mz = series(case, f"impeller{imp}Forces", "moment.dat", "total_z")
+            ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI/../../../scripts/ami_v2.py", line 82, in series
+    ci = names.index(col)
+ValueError: 'total_z' is not in list

@@ -1,0 +1,6 @@
+- 2026-11-21 04:29 sweep finished; post-sweep chain started
+- 2026-11-21 04:30 sweep report and mesh-quality report written
+- 2026-11-21 04:30 candidates at 250 mL / 441 rpm started: th30_t1.2_w0.50, th30_t1.5_w0.40, th30_t1.5_w0.30, th30_t1_w0.50
+- 2026-11-21 05:49 candidates at 250 mL / 441 rpm finished
+- 2026-11-21 05:49 candidates at 117.5 mL started
+- 2026-11-21 06:03 candidates at 117.5 mL finished

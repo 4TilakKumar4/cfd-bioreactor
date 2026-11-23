@@ -1,0 +1,53 @@
+{
+ "label": "B2b_zones: B2b (heights 24/54) with rung 3e-size rotor zones (impeller centre +- 8 mm, r 16 mm) and rung 3e's hubs (make_pbt_stl, r 2.5 mm x 5.2 mm); everything else as B2b (user 2026-11-21)",
+ "blades": "old",
+ "hardware": [],
+ "r_out": 0.008,
+ "zimp": [
+  0.024,
+  0.054
+ ],
+ "fill_mL": 199.99999999999997,
+ "single_impeller": false,
+ "theta": null,
+ "t": null,
+ "w": null,
+ "rpm": 300,
+ "omega": 31.41592653589793,
+ "nu": 6.96e-07,
+ "rho": 993.3,
+ "derived": {
+  "H": 0.06763128500953,
+  "V_frustum": 0.0001999996888250837,
+  "worst_half": 0.005126524163602469,
+  "lowest_blade": 0.018873475836397532,
+  "highest_blade": 0.059126524163602465,
+  "zone_lower": [
+   0.016,
+   0.032
+  ],
+  "zone_upper": [
+   0.046,
+   0.062
+  ],
+  "zone_r": 0.016,
+  "z_out": 0.01462347583639753,
+  "z_bend": 0.01462347583639753,
+  "tube_top": 0.01612347583639753,
+  "surface_clearance": 0.0056312850095300016,
+  "gap_between_zones": 0.013999999999999999,
+  "V_liquid_mL": 199.99972
+ },
+ "blade_report": {
+  "blades": "old rectangular PBT",
+  "theta": 45,
+  "w_along": 0.2,
+  "t": 0.0
+ },
+ "hardware_report": [
+  "shaft r 2.0 mm, z -1 .. 70.52 mm; boss cone r 6 mm, h 10 mm; hubs r 2.5 mm x 5 mm",
+  "rotor zones r 16 mm: lower z 16.00-32.00, upper z 46.00-62.00 mm",
+  "wrote STLs to /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/bridge/B2b_zones/constant/triSurface",
+  "hubs: make_pbt_stl's (rung 3e: r 2.5 mm, height W = 5.2 mm), not the collars"
+ ]
+}

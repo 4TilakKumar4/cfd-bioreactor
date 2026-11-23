@@ -1,0 +1,26 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      transportProperties;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// The liquid: water at ~37 C treated as a Newtonian fluid.
+// simpleFoam is incompressible, so it only needs the KINEMATIC viscosity nu = mu/rho.
+// (pitzDaily used 1e-05, which is ~10x too viscous for water.)
+
+transportModel  Newtonian;
+
+nu              6.96e-07;   // m^2/s  B1: water at 37 C (mu 0.691e-3 / rho 993.3; config/geometry_v2.yaml)
+
+
+// ************************************************************************* //

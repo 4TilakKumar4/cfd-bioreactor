@@ -1,0 +1,807 @@
+# Run log, studies/2026-11_geometry_sweep
+
+2026-11-20 16:18:20  rung2s_noPlate: start (steady, serial; prerequisite of studies/2026-11_geometry_sweep)
+2026-11-20 16:20:31  rung2s_noPlate: finished (Time = 1779)
+2026-11-20 16:20:31  rung3e_plate: start (steady, serial; prerequisite of studies/2026-11_geometry_sweep)
+2026-11-20 16:39:33  rung3e_plate: finished (Time = 3000)
+2026-11-20 16:39:34  controls_20261120.py -> results/controls_20261120.md
+2026-11-20 16:39:34  sparge-plate controls finished
+2026-11-20 16:40:01  bridge: plate controls done; starting B1 (solve) and B2 (mesh, check, solve)
+2026-11-20 16:41:32  B2: mesh WARN (interface |n.theta| max 0.498); solve started by hand after the mesh_quality_v2 crash (see error_log)
+2026-11-20 16:59:09  B1: ended (rc 0)
+2026-11-20 16:59:17  B1: mesh WARN, checks OK-WARN
+2026-11-20 16:59:17  B2: ended (mesh_quality failed)
+2026-11-20 16:59:17  bridge: done; waiting for the user before the sweep
+2026-11-20 17:01:43  bridge report written (results/bridge_report.md); waiting for the user (volume rule, interface WARN, B2 decomposition) before the sweep
+2026-11-20 23:16:45  B2a: mesh (surface for 200 mL)
+2026-11-20 23:16:45  B2: mesh (surface for 200 mL)
+2026-11-20 23:16:45  B2c: mesh (surface for 200 mL)
+2026-11-20 23:16:45  B2b: mesh (surface for 200 mL)
+2026-11-20 23:17:13  B2b: final H = 67.846 mm (spec 67.52 mm), liquid 199.6630 mL (-0.169 %) (rc 2)
+2026-11-20 23:17:15  B2a: final H = 68.815 mm (spec 67.52 mm), liquid 198.6617 mL (-0.669 %) (rc 2)
+2026-11-20 23:17:18  B2c: final H = 69.223 mm (spec 67.52 mm), liquid 198.2400 mL (-0.880 %) (rc 2)
+2026-11-20 23:17:18  B2: final H = 69.269 mm (spec 67.52 mm), liquid 198.1919 mL (-0.904 %) (rc 2)
+2026-11-20 23:17:18  B2b: mesh PASS 
+2026-11-20 23:17:21  B2a: mesh PASS 
+2026-11-20 23:17:24  B2c: mesh PASS 
+2026-11-20 23:17:24  B2: mesh PASS 
+2026-11-20 23:18:15  B2b: done, checks FAILED-CHECKS, N_p total 1.9394707758035485
+2026-11-20 23:18:15  B2a: done, checks FAILED-CHECKS, N_p total 1.8395799868938565
+2026-11-20 23:18:15  B2c: done, checks FAILED-CHECKS, N_p total 1.829314078104448
+2026-11-20 23:18:15  B2: done, checks FAILED-CHECKS, N_p total 1.8312002727176184
+2026-11-20 23:18:59  splits stopped by hand: mesh_v2 volume loop did not re-mesh (see error_log); fixed, restarting
+2026-11-20 23:18:59  B2: mesh (surface for 200 mL)
+2026-11-20 23:18:59  B2a: mesh (surface for 200 mL)
+2026-11-20 23:18:59  B2b: mesh (surface for 200 mL)
+2026-11-20 23:18:59  B2c: mesh (surface for 200 mL)
+2026-11-20 23:19:52  B2b: final H = 67.629 mm (spec 67.52 mm), liquid 200.0005 mL (+0.000 %) (rc 0)
+2026-11-20 23:19:56  B2a: final H = 67.958 mm (spec 67.52 mm), liquid 200.0142 mL (+0.007 %) (rc 0)
+2026-11-20 23:19:57  B2b: mesh PASS 
+2026-11-20 23:20:00  B2c: final H = 68.100 mm (spec 67.52 mm), liquid 200.0267 mL (+0.013 %) (rc 0)
+2026-11-20 23:20:01  B2a: mesh PASS 
+2026-11-20 23:20:01  B2: final H = 68.116 mm (spec 67.52 mm), liquid 200.0273 mL (+0.014 %) (rc 0)
+2026-11-20 23:20:06  B2c: mesh PASS 
+2026-11-20 23:20:07  B2: mesh PASS 
+2026-11-20 23:41:36  B2b: done, checks OK, N_p total 1.7826107788101373
+2026-11-20 23:42:00  B2a: done, checks OK, N_p total 1.756498075117141
+2026-11-20 23:42:10  B2c: done, checks OK, N_p total 1.7868858257204674
+2026-11-20 23:42:25  B2: done, checks OK, N_p total 1.7888033703602106
+2026-11-20 23:42:25  splits: done; waiting for the user (no sweep)
+2026-11-20 23:42:53  night: splits finished; writing the decomposition report
+2026-11-20 23:42:55  results/bridge_splits_report.md written
+results/ladder.csv: 3 rows replaced, 9 appended
+2026-11-20 23:42:55  tube rule: sweep with the sparge outlet at r = 0.008 m (results/sweep_baseline_rule.md)
+2026-11-20 23:42:55  sweep: start 4 cases, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-20 23:42:55  th30_t1_w0.30: build + mesh
+2026-11-20 23:42:55  th35_t1_w0.30: build + mesh
+2026-11-20 23:42:55  th40_t1_w0.30: build + mesh
+2026-11-20 23:42:55  th45_t1_w0.30: build + mesh
+2026-11-20 23:44:16  th30_t1_w0.30: ERROR mesh check FAIL: tube-zone clearance 0.917 mm < 1 mm
+2026-11-20 23:44:18  th45_t1_w0.30: ERROR mesh check FAIL: tube-zone clearance 0.917 mm < 1 mm
+2026-11-20 23:44:18  th40_t1_w0.30: ERROR mesh check FAIL: tube-zone clearance 0.917 mm < 1 mm -- same error class in >= 3 cases: STOPPING the sweep (systematic?)
+2026-11-20 23:44:20  th35_t1_w0.30: ERROR mesh check FAIL: tube-zone clearance 0.917 mm < 1 mm -- same error class in >= 3 cases: STOPPING the sweep (systematic?)
+2026-11-20 23:44:20  sweep: finished (STOPPED: systematic error)
+2026-11-20 23:44:20  sweep first batch (4 cases): 1 min wall; projected total for 36 cases 0.21 h; failed in batch: 4; driver rc 3
+2026-11-20 23:44:20  sweep STOPPED after the first batch (projection > 6 h, >= 2 failures, or systematic): waiting for the user
+2026-11-21 00:19:53  B2 (clearance 1.25 mm): mesh
+2026-11-21 00:19:53  sweep: start 4 cases, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-21 00:19:53  th30_t1_w0.30: build + mesh
+2026-11-21 00:19:53  th35_t1_w0.30: build + mesh
+2026-11-21 00:19:53  th40_t1_w0.30: build + mesh
+2026-11-21 00:19:53  th45_t1_w0.30: build + mesh
+2026-11-21 00:21:13  B2: mesh PASS tube-zone 1.2524 mm
+2026-11-21 00:21:25  th30_t1_w0.30: mesh PASS (250706 cells); solving
+2026-11-21 00:21:26  th40_t1_w0.30: mesh PASS (250472 cells); solving
+2026-11-21 00:21:27  th45_t1_w0.30: mesh PASS (250206 cells); solving
+2026-11-21 00:21:27  th35_t1_w0.30: mesh PASS (250642 cells); solving
+2026-11-21 00:48:08  B2: done, checks OK, N_p total 1.7882714523187326
+2026-11-21 00:48:13  driver run_sweep3.sh took over (new limits: sweep projection must end by 09:30; all work by 10:00)
+2026-11-21 00:49:04  th40_t1_w0.30: done, N_p 1.77705, P_eps/P_shaft 0.6978, M 0.9629, OK, 0.49 h
+2026-11-21 00:49:20  th30_t1_w0.30: done, N_p 1.1173, P_eps/P_shaft 0.6275, M 0.912, OK, 0.49 h
+2026-11-21 00:50:06  th45_t1_w0.30: done, N_p 2.1559, P_eps/P_shaft 0.7235, M 0.9613, OK, 0.50 h
+2026-11-21 00:50:08  th35_t1_w0.30: done, N_p 1.42795, P_eps/P_shaft 0.6633, M 0.9248, OK, 0.50 h
+2026-11-21 00:50:08  sweep: finished
+2026-11-21 00:50:13  sweep first batch (4 cases, B2 alongside): 30 min wall; projected end of all 36 cases 04:52 (limit 09:30); failed in batch: 0; systematic: 0
+2026-11-21 00:50:13  sweep: continuing with the remaining 32 cases
+2026-11-21 00:50:13  sweep: start 32 cases, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-21 00:50:13  th30_t1_w0.40: build + mesh
+2026-11-21 00:50:13  th35_t1_w0.40: build + mesh
+2026-11-21 00:50:13  th40_t1_w0.40: build + mesh
+2026-11-21 00:50:13  th45_t1_w0.40: build + mesh
+2026-11-21 00:52:04  th30_t1_w0.40: mesh PASS (258715 cells); solving
+2026-11-21 00:52:05  th45_t1_w0.40: mesh PASS (257522 cells); solving
+2026-11-21 00:52:06  th35_t1_w0.40: mesh PASS (258593 cells); solving
+2026-11-21 00:52:08  th40_t1_w0.40: mesh PASS (257753 cells); solving
+2026-11-21 01:02:09  post-sweep chain prepared (sweep_report.py, run_candidate.sh, mixing_v2.py, final_report.py, finish_status.py, post_sweep_chain.sh); tested: candidate meshing at 250 / 117.5 mL, tracer on B2, report on synthetic data
+2026-11-21 01:17:26  th40_t1_w0.40: done, N_p 2.00127, P_eps/P_shaft 0.7265, M 0.9718, OK, 0.45 h
+2026-11-21 01:17:26  th30_t1_w0.50: build + mesh
+2026-11-21 01:17:39  th45_t1_w0.40: done, N_p 2.46573, P_eps/P_shaft 0.7497, M 0.9881, OK, 0.46 h
+2026-11-21 01:17:39  th35_t1_w0.50: build + mesh
+2026-11-21 01:17:48  th35_t1_w0.40: done, N_p 1.56982, P_eps/P_shaft 0.6907, M 0.9483, OK, 0.46 h
+2026-11-21 01:17:48  th40_t1_w0.50: build + mesh
+2026-11-21 01:18:12  th30_t1_w0.40: done, N_p 1.21149, P_eps/P_shaft 0.6493, M 0.9074, OK, 0.47 h
+2026-11-21 01:18:12  th45_t1_w0.50: build + mesh
+2026-11-21 01:19:06  th30_t1_w0.50: mesh PASS (266929 cells); solving
+2026-11-21 01:19:18  th35_t1_w0.50: mesh PASS (267264 cells); solving
+2026-11-21 01:19:27  th40_t1_w0.50: mesh PASS (266053 cells); solving
+2026-11-21 01:19:50  th45_t1_w0.50: mesh PASS (265625 cells); solving
+2026-11-21 01:46:16  th40_t1_w0.50: done, N_p 2.15797, P_eps/P_shaft 0.7448, M 0.9702, OK, 0.47 h
+2026-11-21 01:46:16  th30_t1.2_w0.30: build + mesh
+2026-11-21 01:46:38  th35_t1_w0.50: done, N_p 1.68061, P_eps/P_shaft 0.7095, M 0.9576, OK, 0.48 h
+2026-11-21 01:46:38  th35_t1.2_w0.30: build + mesh
+2026-11-21 01:46:48  th30_t1_w0.50: done, N_p 1.27965, P_eps/P_shaft 0.6651, M 0.9157, OK, 0.49 h
+2026-11-21 01:46:48  th40_t1.2_w0.30: build + mesh
+2026-11-21 01:46:55  th45_t1_w0.50: done, N_p 2.69816, P_eps/P_shaft 0.767, M 1.0, OK, 0.48 h
+2026-11-21 01:46:55  th45_t1.2_w0.30: build + mesh
+2026-11-21 01:47:47  th30_t1.2_w0.30: mesh PASS (250959 cells); solving
+2026-11-21 01:48:06  th35_t1.2_w0.30: mesh PASS (250636 cells); solving
+2026-11-21 01:48:15  th40_t1.2_w0.30: mesh PASS (250366 cells); solving
+2026-11-21 01:48:21  th45_t1.2_w0.30: mesh PASS (249886 cells); solving
+2026-11-21 02:12:21  th30_t1.2_w0.30: done, N_p 1.18349, P_eps/P_shaft 0.6273, M 0.9101, OK, 0.43 h
+2026-11-21 02:12:21  th30_t1.2_w0.40: build + mesh
+2026-11-21 02:13:10  th35_t1.2_w0.30: done, N_p 1.48628, P_eps/P_shaft 0.6604, M 0.9197, OK, 0.44 h
+2026-11-21 02:13:10  th35_t1.2_w0.40: build + mesh
+2026-11-21 02:13:29  th40_t1.2_w0.30: done, N_p 1.83711, P_eps/P_shaft 0.693, M 0.9653, OK, 0.45 h
+2026-11-21 02:13:29  th40_t1.2_w0.40: build + mesh
+2026-11-21 02:13:39  th45_t1.2_w0.30: done, N_p 2.21, P_eps/P_shaft 0.7203, M 0.957, OK, 0.45 h
+2026-11-21 02:13:39  th45_t1.2_w0.40: build + mesh
+2026-11-21 02:13:58  th30_t1.2_w0.40: mesh PASS (258634 cells); solving
+2026-11-21 02:14:43  th35_t1.2_w0.40: mesh PASS (258485 cells); solving
+2026-11-21 02:15:03  th40_t1.2_w0.40: mesh PASS (258245 cells); solving
+2026-11-21 02:15:14  th45_t1.2_w0.40: mesh PASS (257724 cells); solving
+2026-11-21 02:39:45  th30_t1.2_w0.40: done, N_p 1.2692, P_eps/P_shaft 0.6481, M 0.8942, OK, 0.46 h
+2026-11-21 02:39:45  th30_t1.2_w0.50: build + mesh
+2026-11-21 02:40:10  th35_t1.2_w0.40: done, N_p 1.62289, P_eps/P_shaft 0.6874, M 0.9342, OK, 0.45 h
+2026-11-21 02:40:10  th35_t1.2_w0.50: build + mesh
+2026-11-21 02:40:18  th40_t1.2_w0.40: done, N_p 2.03382, P_eps/P_shaft 0.7231, M 0.948, OK, 0.45 h
+2026-11-21 02:40:18  th40_t1.2_w0.50: build + mesh
+2026-11-21 02:40:39  th45_t1.2_w0.40: done, N_p 2.49022, P_eps/P_shaft 0.7472, M 0.9827, OK, 0.45 h
+2026-11-21 02:40:39  th45_t1.2_w0.50: build + mesh
+2026-11-21 02:41:29  th30_t1.2_w0.50: mesh PASS (267515 cells); solving
+2026-11-21 02:41:48  th35_t1.2_w0.50: mesh PASS (267105 cells); solving
+2026-11-21 02:41:54  th40_t1.2_w0.50: mesh PASS (266472 cells); solving
+2026-11-21 02:42:17  th45_t1.2_w0.50: mesh PASS (265971 cells); solving
+2026-11-21 03:07:44  th40_t1.2_w0.50: done, N_p 2.18287, P_eps/P_shaft 0.743, M 0.9689, OK, 0.46 h
+2026-11-21 03:07:44  th30_t1.5_w0.30: build + mesh
+2026-11-21 03:08:25  th35_t1.2_w0.50: done, N_p 1.72366, P_eps/P_shaft 0.7049, M 0.9329, OK, 0.47 h
+2026-11-21 03:08:25  th35_t1.5_w0.30: build + mesh
+2026-11-21 03:08:33  th30_t1.2_w0.50: done, N_p 1.32477, P_eps/P_shaft 0.661, M 0.8949, OK, 0.48 h
+2026-11-21 03:08:33  th40_t1.5_w0.30: build + mesh
+2026-11-21 03:08:36  th45_t1.2_w0.50: done, N_p 2.73004, P_eps/P_shaft 0.7642, M 1.0, OK, 0.47 h
+2026-11-21 03:08:36  th45_t1.5_w0.30: build + mesh
+2026-11-21 03:09:18  th30_t1.5_w0.30: mesh PASS (251781 cells); solving
+2026-11-21 03:09:53  th35_t1.5_w0.30: mesh PASS (251229 cells); solving
+2026-11-21 03:10:02  th40_t1.5_w0.30: mesh PASS (251136 cells); solving
+2026-11-21 03:10:06  th45_t1.5_w0.30: mesh PASS (250537 cells); solving
+2026-11-21 03:32:53  th30_t1.5_w0.30: done, N_p 1.30606, P_eps/P_shaft 0.6249, M 0.8734, OK, 0.42 h
+2026-11-21 03:32:53  th30_t1.5_w0.40: build + mesh
+2026-11-21 03:34:22  th35_t1.5_w0.30: done, N_p 1.59674, P_eps/P_shaft 0.6597, M 0.8824, OK, 0.43 h
+2026-11-21 03:34:22  th35_t1.5_w0.40: build + mesh
+2026-11-21 03:34:32  th30_t1.5_w0.40: mesh PASS (259511 cells); solving
+2026-11-21 03:34:56  th45_t1.5_w0.30: done, N_p 2.31012, P_eps/P_shaft 0.7248, M 0.9452, OK, 0.44 h
+2026-11-21 03:34:56  th40_t1.5_w0.40: build + mesh
+2026-11-21 03:34:58  th40_t1.5_w0.30: done, N_p 1.92402, P_eps/P_shaft 0.6938, M 0.9428, OK, 0.44 h
+2026-11-21 03:34:58  th45_t1.5_w0.40: build + mesh
+2026-11-21 03:35:58  th35_t1.5_w0.40: mesh PASS (258832 cells); solving
+2026-11-21 03:36:31  th40_t1.5_w0.40: mesh PASS (258646 cells); solving
+2026-11-21 03:36:35  th45_t1.5_w0.40: mesh PASS (258131 cells); solving
+2026-11-21 03:59:46  th30_t1.5_w0.40: done, N_p 1.35736, P_eps/P_shaft 0.6422, M 0.8588, OK, 0.45 h
+2026-11-21 03:59:46  th30_t1.5_w0.50: build + mesh
+2026-11-21 04:00:46  th35_t1.5_w0.40: done, N_p 1.70713, P_eps/P_shaft 0.6822, M 0.8933, OK, 0.44 h
+2026-11-21 04:00:46  th35_t1.5_w0.50: build + mesh
+2026-11-21 04:00:56  th40_t1.5_w0.40: done, N_p 2.1184, P_eps/P_shaft 0.7213, M 0.9521, OK, 0.43 h
+2026-11-21 04:00:56  th40_t1.5_w0.50: build + mesh
+2026-11-21 04:01:30  th30_t1.5_w0.50: mesh PASS (268170 cells); solving
+2026-11-21 04:01:45  th45_t1.5_w0.40: done, N_p 2.5562, P_eps/P_shaft 0.7446, M 0.9627, OK, 0.45 h
+2026-11-21 04:01:45  th45_t1.5_w0.50: build + mesh
+2026-11-21 04:02:27  th35_t1.5_w0.50: mesh PASS (267372 cells); solving
+2026-11-21 04:02:36  th40_t1.5_w0.50: mesh PASS (266864 cells); solving
+2026-11-21 04:03:27  th45_t1.5_w0.50: mesh PASS (266098 cells); solving
+2026-11-21 04:28:35  th30_t1.5_w0.50: done, N_p 1.40212, P_eps/P_shaft 0.6528, M 0.8713, OK, 0.48 h
+2026-11-21 04:28:44  th35_t1.5_w0.50: done, N_p 1.78403, P_eps/P_shaft 0.6977, M 0.9125, OK, 0.47 h
+2026-11-21 04:29:39  th45_t1.5_w0.50: done, N_p 2.75434, P_eps/P_shaft 0.761, M 0.9931, OK, 0.47 h
+2026-11-21 04:29:45  th40_t1.5_w0.50: done, N_p 2.22333, P_eps/P_shaft 0.739, M 0.9582, OK, 0.48 h
+2026-11-21 04:29:45  sweep: finished
+2026-11-21 04:29:45  sweep: remaining cases finished (driver rc 0)
+2026-11-21 04:30:53  sweep report written (results/geometry_sweep_sweep_part.md, mesh_quality_report.md, candidates.json)
+2026-11-21 04:30:53  th30_t1_w0.50_250mL_441rpm: build + mesh
+2026-11-21 04:30:53  th30_t1.5_w0.30_250mL_441rpm: build + mesh
+2026-11-21 04:30:53  th30_t1.5_w0.40_250mL_441rpm: build + mesh
+2026-11-21 04:30:53  th30_t1.2_w0.50_250mL_441rpm: build + mesh
+2026-11-21 04:32:20  th30_t1.5_w0.30_250mL_441rpm: final H = 84.362 mm (spec 67.52 mm), liquid 249.9950 mL (-0.002 %) (rc 0)
+2026-11-21 04:32:23  th30_t1.5_w0.40_250mL_441rpm: final H = 84.425 mm (spec 67.52 mm), liquid 249.9934 mL (-0.003 %) (rc 0)
+2026-11-21 04:32:27  th30_t1_w0.50_250mL_441rpm: final H = 84.384 mm (spec 67.52 mm), liquid 249.9947 mL (-0.002 %) (rc 0)
+2026-11-21 04:32:28  th30_t1.5_w0.30_250mL_441rpm: mesh PASS 
+2026-11-21 04:32:29  th30_t1.2_w0.50_250mL_441rpm: final H = 84.426 mm (spec 67.52 mm), liquid 249.9936 mL (-0.003 %) (rc 0)
+2026-11-21 04:32:30  th30_t1.5_w0.40_250mL_441rpm: mesh PASS 
+2026-11-21 04:32:35  th30_t1_w0.50_250mL_441rpm: mesh PASS 
+2026-11-21 04:32:36  th30_t1.2_w0.50_250mL_441rpm: mesh PASS 
+2026-11-21 04:59:09  th30_t1.5_w0.30_250mL_441rpm: steady done, checks OK, N_p total 1.2999275223673565
+2026-11-21 04:59:10  th30_t1.5_w0.30_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:00:43  th30_t1.5_w0.40_250mL_441rpm: steady done, checks OK, N_p total 1.3371388354935538
+2026-11-21 05:00:43  th30_t1.5_w0.40_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:01:31  th30_t1_w0.50_250mL_441rpm: steady done, checks OK, N_p total 1.238711488105812
+2026-11-21 05:01:31  th30_t1_w0.50_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:02:15  th30_t1.2_w0.50_250mL_441rpm: steady done, checks OK, N_p total 1.2801128777154638
+2026-11-21 05:02:15  th30_t1.2_w0.50_250mL_441rpm: tracer (frozen flow, Sc_t 0.7 / 0.9, 15 s)
+2026-11-21 05:44:45  th30_t1.5_w0.30_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.7 s; 0.9: 4.12 s)
+2026-11-21 05:45:53  th30_t1_w0.50_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.3 s; 0.9: 3.56 s)
+2026-11-21 05:47:01  th30_t1.5_w0.40_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.6 s; 0.9: 3.8 s)
+2026-11-21 05:49:35  th30_t1.2_w0.50_250mL_441rpm: mixing done (theta95 CoV Sc_t 0.7: 3.36 s; 0.9: 3.58 s)
+2026-11-21 05:49:35  th30_t1.5_w0.40_117mL_441rpm: build + mesh
+2026-11-21 05:49:35  th30_t1_w0.50_117mL_441rpm: build + mesh
+2026-11-21 05:49:35  th30_t1.5_w0.30_117mL_441rpm: build + mesh
+2026-11-21 05:49:35  th30_t1.2_w0.50_117mL_441rpm: build + mesh
+2026-11-21 05:50:19  th30_t1.5_w0.30_117mL_441rpm: final H = 40.918 mm (spec 67.52 mm), liquid 117.5030 mL (+0.003 %) (rc 0)
+2026-11-21 05:50:21  th30_t1.5_w0.40_117mL_441rpm: final H = 40.951 mm (spec 67.52 mm), liquid 117.5025 mL (+0.002 %) (rc 0)
+2026-11-21 05:50:23  th30_t1_w0.50_117mL_441rpm: final H = 40.930 mm (spec 67.52 mm), liquid 117.5029 mL (+0.002 %) (rc 0)
+2026-11-21 05:50:24  th30_t1.2_w0.50_117mL_441rpm: final H = 40.952 mm (spec 67.52 mm), liquid 117.5025 mL (+0.002 %) (rc 0)
+2026-11-21 05:50:24  th30_t1.5_w0.30_117mL_441rpm: mesh PASS 
+2026-11-21 05:50:26  th30_t1.5_w0.40_117mL_441rpm: mesh PASS 
+2026-11-21 05:50:27  th30_t1_w0.50_117mL_441rpm: mesh PASS 
+2026-11-21 05:50:28  th30_t1.2_w0.50_117mL_441rpm: mesh PASS 
+2026-11-21 06:02:29  th30_t1.5_w0.30_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6344709077871713
+2026-11-21 06:03:22  th30_t1.2_w0.50_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6463734143395184
+2026-11-21 06:03:33  th30_t1.5_w0.40_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6720131294294948
+2026-11-21 06:03:38  th30_t1_w0.50_117mL_441rpm: steady done, checks OK-WARN, N_p total 0.6247326486211309
+2026-11-21 06:03:38  results/geometry_sweep_report.md written
+2026-11-21 06:03:38  STATUS.md and ladder rows updated
+2026-11-21 06:03:38  post-sweep chain done
+2026-11-21 06:04:58  report reviewed; final_report.py: 117.5 mL OK-WARN explained (single-impeller mark only), derived-geometry heading level; report regenerated
+2026-11-21 17:13:42  sensitivity_report.py: GP sensitivities, N_p at 45°, probe theta95 -> results/sensitivity_report.md, included in geometry_sweep_report.md (no new runs)
+2026-11-21 18:40:04  geometry_sweep_report.md rebuilt (with the sensitivity section); short summary for the professor: results/geometry_sweep_summary.md
+2026-11-21 18:41:26  sweep: start 3 cases, 3 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-21 18:41:26  th45_t1.2_w0.15: build + mesh
+2026-11-21 18:41:26  th45_t1.2_w0.20: build + mesh
+2026-11-21 18:41:26  th45_t1.2_w0.25: build + mesh
+2026-11-21 18:42:56  th45_t1.2_w0.15: mesh PASS (239327 cells); solving
+2026-11-21 18:42:57  th45_t1.2_w0.20: mesh PASS (242794 cells); solving
+2026-11-21 18:42:59  th45_t1.2_w0.25: mesh PASS (246464 cells); solving
+2026-11-21 19:05:56  th45_t1.2_w0.20: done, N_p 1.7194, P_eps/P_shaft 0.6805, M 0.9764, OK, 0.41 h
+2026-11-21 19:06:28  th45_t1.2_w0.15: done, N_p 1.4897, P_eps/P_shaft 0.6454, M 0.9022, OK, 0.42 h
+2026-11-21 19:07:19  th45_t1.2_w0.25: done, N_p 1.99083, P_eps/P_shaft 0.7073, M 0.9477, OK, 0.43 h
+2026-11-21 19:07:19  sweep: finished
+2026-11-21 19:13:00  B2b_zones: mesh (surface for 200 mL)
+2026-11-21 19:13:51  B2b_zones: final H = 67.631 mm (spec 67.52 mm), liquid 199.9997 mL (-0.000 %) (rc 0)
+2026-11-21 19:13:57  B2b_zones: mesh PASS 
+2026-11-21 19:32:27  B2b_zones: done, checks OK, N_p total 1.8039584659375945
+2026-11-21 19:40:10  AMI weights check (cases/candidates/*_AMI_wcheck, serial 25 steps, AMIWeights): 24 of ~9000 faces per interface have weight < 0.9, all at r 2.16-2.38 mm (the ring next to the shaft on the AMI end caps); none > 1.1. Full AMI run started (user option: check weights, then run)
+2026-11-21 19:42:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.064 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-21 19:44:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.129 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-21 19:46:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.196 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-21 19:48:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.263 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-21 19:50:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.328 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-21 19:52:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.390 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-21 19:54:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.450 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-21 19:54:24  disk: user freed space outside this session (contents not stated); keep folders checked intact; deleted on the user's instruction: rung3t_cylindrical/processor*, rung3t_staircase/processor*, AMI_wcheck (4.43 GB); free 70 GB (results/disk_audit.md)
+2026-11-21 19:56:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.512 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-21 19:58:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.574 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-21 20:00:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.634 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-21 20:02:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.699 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-21 20:04:10  ntfy phone notifications for the AMI run: scripts/ami_notify.py (watcher beside run_ami.sh; driver untouched); test notification sent 19:59
+2026-11-21 20:04:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.760 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-21 20:06:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.825 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-21 20:08:04  AMI rule change (user): if the torque has not settled by the 12 s cap, inject the tracer at 12 s anyway; label the results 'torque not settled' with the torque over the last 4 s (ami_v2.py inject/analyse; the running settle phase is unaffected). Watcher restarted with the new messages; test notification 2 sent
+2026-11-21 20:08:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.887 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-21 20:10:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 0.949 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-21 20:12:06  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: run started (pimpleFoam)
+2026-11-21 20:12:10  ntfy sent (rc 0): CFD test 3: run watcher active on the AMI case (divergence, errors, phases; max 1 alert per type per 15 min)
+2026-11-21 20:12:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.012 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-21 20:12:19  run watcher scripts/watch_run.py + scripts/notify.sh (topic config/ntfy_topic) started on the AMI case (replaces ami_notify.py); rule for all future long runs in the study CLAUDE.md
+2026-11-21 20:14:07  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: run started (pimpleFoam)
+2026-11-21 20:14:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.074 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-21 20:16:07  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: run started (pimpleFoam)
+2026-11-21 20:16:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.140 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-21 20:18:08  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: run started (pimpleFoam)
+2026-11-21 20:18:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.204 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-21 20:20:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.266 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-21 20:22:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.330 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-21 20:22:39  watcher fixed (log identity = inode + birth time, not ctime; state in CASE/.watch_state.json; phases once per run; flock) and restarted on the AMI case without a new 'run started'
+2026-11-21 20:24:12  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.395 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-21 20:26:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.460 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-21 20:28:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.526 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-21 20:30:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.593 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-21 20:32:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.659 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-21 20:34:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.726 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-21 20:36:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.791 s; window change Lower: 13/28 revs; Upper: 13/28 revs
+2026-11-21 20:38:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.856 s; window change Lower: 13/28 revs; Upper: 13/28 revs
+2026-11-21 20:40:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.921 s; window change Lower: 14/28 revs; Upper: 14/28 revs
+2026-11-21 20:42:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 1.987 s; window change Lower: 14/28 revs; Upper: 14/28 revs
+2026-11-21 20:44:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.054 s; window change Lower: 15/28 revs; Upper: 15/28 revs
+2026-11-21 20:46:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.120 s; window change Lower: 15/28 revs; Upper: 15/28 revs
+2026-11-21 20:48:13  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.186 s; window change Lower: 16/28 revs; Upper: 16/28 revs
+2026-11-21 20:50:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.253 s; window change Lower: 16/28 revs; Upper: 16/28 revs
+2026-11-21 20:52:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.320 s; window change Lower: 17/28 revs; Upper: 17/28 revs
+2026-11-21 20:54:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.386 s; window change Lower: 17/28 revs; Upper: 17/28 revs
+2026-11-21 20:56:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.453 s; window change Lower: 18/28 revs; Upper: 18/28 revs
+2026-11-21 20:58:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.519 s; window change Lower: 18/28 revs; Upper: 18/28 revs
+2026-11-21 21:00:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.585 s; window change Lower: 19/28 revs; Upper: 19/28 revs
+2026-11-21 21:02:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.652 s; window change Lower: 19/28 revs; Upper: 19/28 revs
+2026-11-21 21:04:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.719 s; window change Lower: 19/28 revs; Upper: 19/28 revs
+2026-11-21 21:06:14  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.785 s; window change Lower: 20/28 revs; Upper: 20/28 revs
+2026-11-21 21:08:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.851 s; window change Lower: 20/28 revs; Upper: 20/28 revs
+2026-11-21 21:10:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.918 s; window change Lower: 21/28 revs; Upper: 21/28 revs
+2026-11-21 21:12:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 2.984 s; window change Lower: 21/28 revs; Upper: 21/28 revs
+2026-11-21 21:14:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.048 s; window change Lower: 22/28 revs; Upper: 22/28 revs
+2026-11-21 21:16:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.115 s; window change Lower: 22/28 revs; Upper: 22/28 revs
+2026-11-21 21:18:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.181 s; window change Lower: 23/28 revs; Upper: 23/28 revs
+2026-11-21 21:20:15  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.247 s; window change Lower: 23/28 revs; Upper: 23/28 revs
+2026-11-21 21:22:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.314 s; window change Lower: 24/28 revs; Upper: 24/28 revs
+2026-11-21 21:24:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.381 s; window change Lower: 24/28 revs; Upper: 24/28 revs
+2026-11-21 21:26:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.447 s; window change Lower: 25/28 revs; Upper: 25/28 revs
+2026-11-21 21:28:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.514 s; window change Lower: 25/28 revs; Upper: 25/28 revs
+2026-11-21 21:30:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.580 s; window change Lower: 26/28 revs; Upper: 26/28 revs
+2026-11-21 21:32:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.647 s; window change Lower: 26/28 revs; Upper: 26/28 revs
+2026-11-21 21:34:16  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.713 s; window change Lower: 27/28 revs; Upper: 27/28 revs
+2026-11-21 21:36:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.780 s; window change Lower: 27/28 revs; Upper: 27/28 revs
+2026-11-21 21:38:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.847 s; window change Lower: 3.77 % (28 revs); Upper: 2.00 % (28 revs)
+2026-11-21 21:40:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.914 s; window change Lower: 3.77 % (28 revs); Upper: 2.00 % (28 revs)
+2026-11-21 21:42:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 3.981 s; window change Lower: 4.56 % (29 revs); Upper: 2.58 % (29 revs)
+2026-11-21 21:44:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.048 s; window change Lower: 4.56 % (29 revs); Upper: 2.58 % (29 revs)
+2026-11-21 21:46:17  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.116 s; window change Lower: 5.25 % (30 revs); Upper: 3.33 % (30 revs)
+2026-11-21 21:48:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.184 s; window change Lower: 5.25 % (30 revs); Upper: 3.33 % (30 revs)
+2026-11-21 21:50:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.251 s; window change Lower: 5.81 % (31 revs); Upper: 4.45 % (31 revs)
+2026-11-21 21:52:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.319 s; window change Lower: 5.81 % (31 revs); Upper: 4.45 % (31 revs)
+2026-11-21 21:54:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.387 s; window change Lower: 6.65 % (32 revs); Upper: 5.62 % (32 revs)
+2026-11-21 21:56:18  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.455 s; window change Lower: 6.65 % (32 revs); Upper: 5.62 % (32 revs)
+2026-11-21 21:58:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.522 s; window change Lower: 7.62 % (33 revs); Upper: 6.54 % (33 revs)
+2026-11-21 22:00:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.589 s; window change Lower: 7.62 % (33 revs); Upper: 6.54 % (33 revs)
+2026-11-21 22:02:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.656 s; window change Lower: 8.26 % (34 revs); Upper: 7.21 % (34 revs)
+2026-11-21 22:04:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.723 s; window change Lower: 8.26 % (34 revs); Upper: 7.21 % (34 revs)
+2026-11-21 22:06:19  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.790 s; window change Lower: 8.61 % (35 revs); Upper: 7.58 % (35 revs)
+2026-11-21 22:08:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.856 s; window change Lower: 8.61 % (35 revs); Upper: 7.58 % (35 revs)
+2026-11-21 22:10:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.923 s; window change Lower: 8.89 % (36 revs); Upper: 7.70 % (36 revs)
+2026-11-21 22:12:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 4.991 s; window change Lower: 8.89 % (36 revs); Upper: 7.70 % (36 revs)
+2026-11-21 22:14:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.058 s; window change Lower: 9.17 % (37 revs); Upper: 7.88 % (37 revs)
+2026-11-21 22:16:20  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.125 s; window change Lower: 9.17 % (37 revs); Upper: 7.88 % (37 revs)
+2026-11-21 22:18:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.193 s; window change Lower: 9.62 % (38 revs); Upper: 8.44 % (38 revs)
+2026-11-21 22:20:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.261 s; window change Lower: 9.62 % (38 revs); Upper: 8.44 % (38 revs)
+2026-11-21 22:22:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.328 s; window change Lower: 10.08 % (39 revs); Upper: 9.20 % (39 revs)
+2026-11-21 22:24:21  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.396 s; window change Lower: 10.08 % (39 revs); Upper: 9.20 % (39 revs)
+2026-11-21 22:26:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.463 s; window change Lower: 10.32 % (40 revs); Upper: 9.86 % (40 revs)
+2026-11-21 22:28:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.530 s; window change Lower: 10.32 % (40 revs); Upper: 9.86 % (40 revs)
+2026-11-21 22:30:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.597 s; window change Lower: 10.20 % (41 revs); Upper: 10.25 % (41 revs)
+2026-11-21 22:32:22  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.660 s; window change Lower: 10.20 % (41 revs); Upper: 10.25 % (41 revs)
+2026-11-21 22:34:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.727 s; window change Lower: 9.66 % (42 revs); Upper: 10.14 % (42 revs)
+2026-11-21 22:36:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.793 s; window change Lower: 9.66 % (42 revs); Upper: 10.14 % (42 revs)
+2026-11-21 22:38:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.859 s; window change Lower: 8.71 % (43 revs); Upper: 9.48 % (43 revs)
+2026-11-21 22:38:46  rung4c_gasOff chain: waiting for the AMI driver (pid 76241) to end
+2026-11-21 22:40:23  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.923 s; window change Lower: 8.71 % (43 revs); Upper: 9.48 % (43 revs)
+2026-11-21 22:42:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 5.989 s; window change Lower: 7.31 % (44 revs); Upper: 8.42 % (44 revs)
+2026-11-21 22:44:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.054 s; window change Lower: 7.31 % (44 revs); Upper: 8.42 % (44 revs)
+2026-11-21 22:46:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.121 s; window change Lower: 7.31 % (44 revs); Upper: 8.42 % (44 revs)
+2026-11-21 22:48:24  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.187 s; window change Lower: 5.65 % (45 revs); Upper: 6.58 % (45 revs)
+2026-11-21 22:50:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.253 s; window change Lower: 5.65 % (45 revs); Upper: 6.58 % (45 revs)
+2026-11-21 22:52:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.320 s; window change Lower: 3.73 % (46 revs); Upper: 4.50 % (46 revs)
+2026-11-21 22:54:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.386 s; window change Lower: 3.73 % (46 revs); Upper: 4.50 % (46 revs)
+2026-11-21 22:56:25  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.452 s; window change Lower: 1.74 % (47 revs); Upper: 2.73 % (47 revs)
+2026-11-21 22:58:26  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.519 s; window change Lower: 1.74 % (47 revs); Upper: 2.73 % (47 revs)
+2026-11-21 23:00:26  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.585 s; window change Lower: 0.04 % (48 revs); Upper: 1.41 % (48 revs)
+2026-11-21 23:00:27  th30_t1.5_w0.40_250mL_441rpm_AMI settle: criterion met; stopAt writeNow
+2026-11-21 23:00:52  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: torque settled at t ≈ 6.585 s
+2026-11-21 23:02:27  th30_t1.5_w0.40_250mL_441rpm_AMI settle: t = 6.587 s; window change Lower: 0.04 % (48 revs); Upper: 1.41 % (48 revs)
+2026-11-21 23:02:27  th30_t1.5_w0.40_250mL_441rpm_AMI settle: pimpleFoam rc 0; settled True; latest written time 6.58655 s
+2026-11-21 23:02:29  th30_t1.5_w0.40_250mL_441rpm_AMI inject: tracer slug set at t = 6.58655 s; running to mixed + 2 s (at least 6 s, at most 10 s)
+2026-11-21 23:02:53  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: tracer injected at t = 6.59 s
+2026-11-21 23:04:30  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:06:30  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:08:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:10:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:12:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:14:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:16:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:18:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:20:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:22:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:24:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:26:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:28:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:30:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:32:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:34:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:36:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:38:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:40:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:42:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:44:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:46:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:48:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:50:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:52:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:54:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:56:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-21 23:58:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:00:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:02:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:04:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:06:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:08:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:10:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:12:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:14:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:16:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:18:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:20:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:22:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:24:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:26:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:28:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:30:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:32:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:34:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:36:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:38:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:40:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:42:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:44:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:46:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:48:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:50:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:52:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:54:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:56:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 00:58:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:00:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:02:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:04:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:06:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:08:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:10:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:12:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:14:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:16:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:18:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:20:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:22:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:24:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:26:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:28:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:30:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:32:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:34:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:36:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:38:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:40:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:42:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:44:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:46:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:48:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:50:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:52:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:54:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:56:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 01:58:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:00:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:02:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:04:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:06:31  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:08:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:10:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:12:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:14:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:16:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:18:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:20:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:22:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:24:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:26:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:28:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:30:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:32:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:34:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:36:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:38:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:40:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:42:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:44:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:46:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:48:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:50:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:52:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:54:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:56:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 02:58:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:00:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:02:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:04:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:06:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:08:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:10:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:12:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:14:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:16:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:18:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:20:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:22:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:24:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:26:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:28:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:30:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:32:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:34:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:36:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:38:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:40:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:42:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:44:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:46:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:48:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:50:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:52:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:54:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:56:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 03:58:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 04:00:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 04:02:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 04:02:32  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: pimpleFoam rc 0; stopped on the mixing criterion: False
+2026-11-22 04:02:34  AMI driver finished
+2026-11-22 04:03:21  rung4c_gasOff chain: AMI driver ended; starting the gas-off control
+2026-11-22 04:03:21  rung4c_gasOff chain: Allrun started (run.pid 91388)
+2026-11-22 04:03:47  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: finished: N_p total 1.483; θ95 volume n/a / n/a s (Sc_t 0.7/0.9)
+2026-11-22 04:05:21  rung4c_gasOff chain: watchers started (rung4_watchdog; watch_run pid 92134)
+2026-11-22 04:05:22  ntfy sent (rc 0): CFD rung4c_gasOff: run started (reactingTwoPhaseEulerFoam)
+2026-11-22 04:15:23  ntfy sent (rc 0): CFD rung4c_gasOff: impellerLower torque -3.97e-05 N m is outside ±50 % of its recent mean -2.32e-05
+2026-11-22 04:15:23  ntfy sent (rc 0): CFD rung4c_gasOff: impellerUpper torque -3.79e-05 N m is outside ±50 % of its recent mean -2.16e-05
+2026-11-22 06:06:23  th30_t1.5_w0.40_250mL_441rpm_AMI tracer-rerun chain: waiting for the gas-off chain (pid 82712) to end
+2026-11-22 06:21:37  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 20 steps (now 0.1)
+2026-11-22 06:37:39  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 1449 steps (now 0.1)
+2026-11-22 06:53:41  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 2993 steps (now 0.11)
+2026-11-22 07:09:44  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 4538 steps (now 0.11)
+2026-11-22 07:25:46  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 6084 steps (now 0.11)
+2026-11-22 07:41:49  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 7645 steps (now 0.11)
+2026-11-22 07:57:51  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 9199 steps (now 0.11)
+2026-11-22 08:13:53  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 10760 steps (now 0.11)
+2026-11-22 08:29:56  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 12341 steps (now 0.11)
+2026-11-22 08:45:58  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 13939 steps (now 0.11)
+2026-11-22 09:02:01  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 15550 steps (now 0.11)
+2026-11-22 09:18:04  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 17164 steps (now 0.11)
+2026-11-22 09:34:07  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 18796 steps (now 0.11)
+2026-11-22 09:40:08  ntfy sent (rc 0): CFD rung4c_gasOff: time step 1.28e-05 s < 1/3 of its running median 5.86e-05 s
+2026-11-22 09:50:10  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 20404 steps (now 0.11)
+2026-11-22 10:06:13  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 22009 steps (now 0.11)
+2026-11-22 10:22:16  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 23623 steps (now 0.11)
+2026-11-22 10:38:19  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 25232 steps (now 0.11)
+2026-11-22 10:50:22  ntfy sent (rc 0): CFD rung4c_gasOff: time step 1.3e-05 s < 1/3 of its running median 5.82e-05 s
+2026-11-22 10:54:22  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 26845 steps (now 0.11)
+2026-11-22 11:08:25  ntfy sent (rc 0): CFD rung4c_gasOff: time step 6.18e-06 s < 1/3 of its running median 5.82e-05 s
+2026-11-22 11:10:26  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 28468 steps (now 0.12)
+2026-11-22 11:26:29  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 30101 steps (now 0.12)
+2026-11-22 11:26:29  ntfy sent (rc 0): CFD rung4c_gasOff: time step 1.54e-05 s < 1/3 of its running median 5.81e-05 s
+2026-11-22 11:42:33  ntfy sent (rc 0): CFD rung4c_gasOff: epsilonm initial residual above 0.1 for 31718 steps (now 0.12)
+2026-11-22 11:53:25  rung4c_gasOff chain: Allrun ended; latest reconstructed time 2.7505548
+2026-11-22 11:53:28  rung4c_gasOff chain: control report rc 0 (results/rung4c_control.md)
+2026-11-22 11:53:28  rung4c_gasOff chain: chain finished
+2026-11-22 11:54:46  ntfy sent (rc 0): CFD rung4c_gasOff: finished (no results file found)
+2026-11-22 11:54:58  th30_t1.5_w0.40_250mL_441rpm_AMI tracer-rerun chain: starting (watch_run pid 1088)
+2026-11-22 11:55:01  th30_t1.5_w0.40_250mL_441rpm_AMI inject: tracer slug set at t = 16.5865 s; running to mixed + 2 s (at least 6 s, at most 10 s)
+2026-11-22 11:56:59  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: run started (pimpleFoam)
+2026-11-22 11:56:59  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: tracer injected at t = 16.59 s
+2026-11-22 11:57:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: no tracer data yet
+2026-11-22 11:59:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.12 s; C07 CoV 23.005, C09 CoV 24.517
+2026-11-22 12:01:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.18 s; C07 CoV 19.578, C09 CoV 21.357
+2026-11-22 12:03:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.25 s; C07 CoV 16.599, C09 CoV 18.515
+2026-11-22 12:05:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.31 s; C07 CoV 14.298, C09 CoV 16.247
+2026-11-22 12:07:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.37 s; C07 CoV 12.243, C09 CoV 14.158
+2026-11-22 12:09:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.43 s; C07 CoV 10.636, C09 CoV 12.472
+2026-11-22 12:11:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.49 s; C07 CoV 9.328, C09 CoV 11.061
+2026-11-22 12:13:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.56 s; C07 CoV 8.215, C09 CoV 9.833
+2026-11-22 12:15:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.62 s; C07 CoV 7.373, C09 CoV 8.890
+2026-11-22 12:17:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.68 s; C07 CoV 6.684, C09 CoV 8.106
+2026-11-22 12:19:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.74 s; C07 CoV 6.075, C09 CoV 7.406
+2026-11-22 12:21:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.80 s; C07 CoV 5.587, C09 CoV 6.840
+2026-11-22 12:23:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.86 s; C07 CoV 5.161, C09 CoV 6.339
+2026-11-22 12:25:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.93 s; C07 CoV 4.756, C09 CoV 5.859
+2026-11-22 12:27:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 0.99 s; C07 CoV 4.409, C09 CoV 5.444
+2026-11-22 12:29:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.05 s; C07 CoV 4.087, C09 CoV 5.055
+2026-11-22 12:31:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.11 s; C07 CoV 3.788, C09 CoV 4.687
+2026-11-22 12:33:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.17 s; C07 CoV 3.512, C09 CoV 4.343
+2026-11-22 12:35:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.23 s; C07 CoV 3.259, C09 CoV 4.022
+2026-11-22 12:37:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.29 s; C07 CoV 3.031, C09 CoV 3.728
+2026-11-22 12:39:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.35 s; C07 CoV 2.826, C09 CoV 3.462
+2026-11-22 12:41:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.41 s; C07 CoV 2.646, C09 CoV 3.226
+2026-11-22 12:43:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.47 s; C07 CoV 2.490, C09 CoV 3.021
+2026-11-22 12:45:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.53 s; C07 CoV 2.355, C09 CoV 2.845
+2026-11-22 12:47:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.59 s; C07 CoV 2.237, C09 CoV 2.693
+2026-11-22 12:49:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.65 s; C07 CoV 2.139, C09 CoV 2.568
+2026-11-22 12:51:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.71 s; C07 CoV 2.045, C09 CoV 2.448
+2026-11-22 12:53:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.77 s; C07 CoV 1.960, C09 CoV 2.341
+2026-11-22 12:55:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.83 s; C07 CoV 1.882, C09 CoV 2.244
+2026-11-22 12:57:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.89 s; C07 CoV 1.810, C09 CoV 2.156
+2026-11-22 12:59:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 1.95 s; C07 CoV 1.743, C09 CoV 2.074
+2026-11-22 13:01:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.01 s; C07 CoV 1.681, C09 CoV 1.998
+2026-11-22 13:03:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.07 s; C07 CoV 1.623, C09 CoV 1.929
+2026-11-22 13:05:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.13 s; C07 CoV 1.572, C09 CoV 1.868
+2026-11-22 13:07:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.19 s; C07 CoV 1.523, C09 CoV 1.810
+2026-11-22 13:09:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.25 s; C07 CoV 1.479, C09 CoV 1.757
+2026-11-22 13:11:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.31 s; C07 CoV 1.438, C09 CoV 1.710
+2026-11-22 13:13:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.37 s; C07 CoV 1.401, C09 CoV 1.668
+2026-11-22 13:15:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.43 s; C07 CoV 1.366, C09 CoV 1.628
+2026-11-22 13:17:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.49 s; C07 CoV 1.333, C09 CoV 1.591
+2026-11-22 13:19:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.55 s; C07 CoV 1.302, C09 CoV 1.556
+2026-11-22 13:21:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.61 s; C07 CoV 1.270, C09 CoV 1.521
+2026-11-22 13:23:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.67 s; C07 CoV 1.239, C09 CoV 1.486
+2026-11-22 13:25:02  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.73 s; C07 CoV 1.208, C09 CoV 1.451
+2026-11-22 13:27:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.79 s; C07 CoV 1.175, C09 CoV 1.415
+2026-11-22 13:29:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.85 s; C07 CoV 1.141, C09 CoV 1.376
+2026-11-22 13:31:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.91 s; C07 CoV 1.105, C09 CoV 1.335
+2026-11-22 13:33:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 2.97 s; C07 CoV 1.070, C09 CoV 1.295
+2026-11-22 13:35:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.03 s; C07 CoV 1.034, C09 CoV 1.252
+2026-11-22 13:37:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.09 s; C07 CoV 0.999, C09 CoV 1.210
+2026-11-22 13:39:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.15 s; C07 CoV 0.965, C09 CoV 1.170
+2026-11-22 13:41:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.21 s; C07 CoV 0.935, C09 CoV 1.133
+2026-11-22 13:43:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.27 s; C07 CoV 0.903, C09 CoV 1.095
+2026-11-22 13:45:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.33 s; C07 CoV 0.872, C09 CoV 1.057
+2026-11-22 13:47:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.39 s; C07 CoV 0.842, C09 CoV 1.022
+2026-11-22 13:49:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.45 s; C07 CoV 0.816, C09 CoV 0.990
+2026-11-22 13:51:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.51 s; C07 CoV 0.789, C09 CoV 0.957
+2026-11-22 13:53:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.57 s; C07 CoV 0.763, C09 CoV 0.927
+2026-11-22 13:55:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.63 s; C07 CoV 0.739, C09 CoV 0.897
+2026-11-22 13:57:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.69 s; C07 CoV 0.716, C09 CoV 0.870
+2026-11-22 13:59:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.75 s; C07 CoV 0.695, C09 CoV 0.844
+2026-11-22 14:01:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.81 s; C07 CoV 0.674, C09 CoV 0.819
+2026-11-22 14:03:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.87 s; C07 CoV 0.655, C09 CoV 0.797
+2026-11-22 14:05:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.93 s; C07 CoV 0.636, C09 CoV 0.773
+2026-11-22 14:07:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 3.99 s; C07 CoV 0.616, C09 CoV 0.749
+2026-11-22 14:09:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.04 s; C07 CoV 0.598, C09 CoV 0.728
+2026-11-22 14:11:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.11 s; C07 CoV 0.579, C09 CoV 0.704
+2026-11-22 14:13:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.17 s; C07 CoV 0.561, C09 CoV 0.681
+2026-11-22 14:15:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.23 s; C07 CoV 0.542, C09 CoV 0.658
+2026-11-22 14:17:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.29 s; C07 CoV 0.525, C09 CoV 0.637
+2026-11-22 14:19:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.35 s; C07 CoV 0.508, C09 CoV 0.615
+2026-11-22 14:21:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.41 s; C07 CoV 0.490, C09 CoV 0.593
+2026-11-22 14:23:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.46 s; C07 CoV 0.476, C09 CoV 0.575
+2026-11-22 14:24:38  twophase isolation chain: waiting for the AMI tracer-rerun chain (pid 94700) to end
+2026-11-22 14:25:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.52 s; C07 CoV 0.460, C09 CoV 0.554
+2026-11-22 14:27:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.59 s; C07 CoV 0.444, C09 CoV 0.533
+2026-11-22 14:29:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.65 s; C07 CoV 0.428, C09 CoV 0.513
+2026-11-22 14:31:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.71 s; C07 CoV 0.414, C09 CoV 0.495
+2026-11-22 14:33:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.78 s; C07 CoV 0.399, C09 CoV 0.476
+2026-11-22 14:35:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.84 s; C07 CoV 0.386, C09 CoV 0.459
+2026-11-22 14:37:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.90 s; C07 CoV 0.372, C09 CoV 0.442
+2026-11-22 14:39:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 4.96 s; C07 CoV 0.359, C09 CoV 0.426
+2026-11-22 14:41:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.03 s; C07 CoV 0.346, C09 CoV 0.410
+2026-11-22 14:43:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.09 s; C07 CoV 0.334, C09 CoV 0.395
+2026-11-22 14:45:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.15 s; C07 CoV 0.322, C09 CoV 0.380
+2026-11-22 14:47:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.21 s; C07 CoV 0.311, C09 CoV 0.366
+2026-11-22 14:49:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.28 s; C07 CoV 0.299, C09 CoV 0.352
+2026-11-22 14:51:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.34 s; C07 CoV 0.288, C09 CoV 0.338
+2026-11-22 14:53:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.40 s; C07 CoV 0.277, C09 CoV 0.325
+2026-11-22 14:55:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.46 s; C07 CoV 0.267, C09 CoV 0.313
+2026-11-22 14:57:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.53 s; C07 CoV 0.257, C09 CoV 0.301
+2026-11-22 14:59:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.59 s; C07 CoV 0.248, C09 CoV 0.289
+2026-11-22 15:01:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.65 s; C07 CoV 0.239, C09 CoV 0.278
+2026-11-22 15:03:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.71 s; C07 CoV 0.230, C09 CoV 0.268
+2026-11-22 15:05:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.78 s; C07 CoV 0.220, C09 CoV 0.257
+2026-11-22 15:07:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.84 s; C07 CoV 0.211, C09 CoV 0.246
+2026-11-22 15:09:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.90 s; C07 CoV 0.203, C09 CoV 0.236
+2026-11-22 15:11:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 5.96 s; C07 CoV 0.194, C09 CoV 0.226
+2026-11-22 15:13:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.02 s; C07 CoV 0.187, C09 CoV 0.218
+2026-11-22 15:15:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.09 s; C07 CoV 0.179, C09 CoV 0.209
+2026-11-22 15:17:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.15 s; C07 CoV 0.173, C09 CoV 0.202
+2026-11-22 15:19:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.21 s; C07 CoV 0.166, C09 CoV 0.194
+2026-11-22 15:21:03  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.27 s; C07 CoV 0.161, C09 CoV 0.188
+2026-11-22 15:23:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.33 s; C07 CoV 0.155, C09 CoV 0.181
+2026-11-22 15:25:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.40 s; C07 CoV 0.149, C09 CoV 0.175
+2026-11-22 15:27:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.46 s; C07 CoV 0.144, C09 CoV 0.169
+2026-11-22 15:29:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.52 s; C07 CoV 0.139, C09 CoV 0.163
+2026-11-22 15:31:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.58 s; C07 CoV 0.135, C09 CoV 0.158
+2026-11-22 15:33:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.64 s; C07 CoV 0.130, C09 CoV 0.153
+2026-11-22 15:35:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.71 s; C07 CoV 0.126, C09 CoV 0.148
+2026-11-22 15:37:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.77 s; C07 CoV 0.121, C09 CoV 0.143
+2026-11-22 15:39:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.83 s; C07 CoV 0.117, C09 CoV 0.138
+2026-11-22 15:41:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.89 s; C07 CoV 0.113, C09 CoV 0.134
+2026-11-22 15:43:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 6.96 s; C07 CoV 0.110, C09 CoV 0.129
+2026-11-22 15:45:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.02 s; C07 CoV 0.106, C09 CoV 0.126
+2026-11-22 15:47:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.08 s; C07 CoV 0.103, C09 CoV 0.122
+2026-11-22 15:49:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.14 s; C07 CoV 0.100, C09 CoV 0.118
+2026-11-22 15:51:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.21 s; C07 CoV 0.097, C09 CoV 0.115
+2026-11-22 15:53:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.27 s; C07 CoV 0.094, C09 CoV 0.111
+2026-11-22 15:55:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.33 s; C07 CoV 0.091, C09 CoV 0.108
+2026-11-22 15:57:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.40 s; C07 CoV 0.088, C09 CoV 0.105
+2026-11-22 15:59:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.46 s; C07 CoV 0.086, C09 CoV 0.102
+2026-11-22 16:01:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.52 s; C07 CoV 0.083, C09 CoV 0.099
+2026-11-22 16:03:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.59 s; C07 CoV 0.080, C09 CoV 0.096
+2026-11-22 16:05:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.65 s; C07 CoV 0.078, C09 CoV 0.093
+2026-11-22 16:07:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.71 s; C07 CoV 0.076, C09 CoV 0.090
+2026-11-22 16:09:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.77 s; C07 CoV 0.073, C09 CoV 0.088
+2026-11-22 16:11:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.84 s; C07 CoV 0.071, C09 CoV 0.085
+2026-11-22 16:13:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.90 s; C07 CoV 0.069, C09 CoV 0.083
+2026-11-22 16:15:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 7.96 s; C07 CoV 0.067, C09 CoV 0.081
+2026-11-22 16:17:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.02 s; C07 CoV 0.065, C09 CoV 0.079
+2026-11-22 16:19:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.08 s; C07 CoV 0.063, C09 CoV 0.076
+2026-11-22 16:21:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.15 s; C07 CoV 0.061, C09 CoV 0.074
+2026-11-22 16:23:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.21 s; C07 CoV 0.060, C09 CoV 0.072
+2026-11-22 16:25:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.27 s; C07 CoV 0.058, C09 CoV 0.070
+2026-11-22 16:27:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.34 s; C07 CoV 0.056, C09 CoV 0.068
+2026-11-22 16:29:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.40 s; C07 CoV 0.055, C09 CoV 0.066
+2026-11-22 16:31:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.46 s; C07 CoV 0.053, C09 CoV 0.064
+2026-11-22 16:33:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.52 s; C07 CoV 0.051, C09 CoV 0.063
+2026-11-22 16:35:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.59 s; C07 CoV 0.050, C09 CoV 0.061
+2026-11-22 16:37:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.65 s; C07 CoV 0.048, C09 CoV 0.059
+2026-11-22 16:39:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.71 s; C07 CoV 0.046, C09 CoV 0.057
+2026-11-22 16:41:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.78 s; C07 CoV 0.045, C09 CoV 0.055
+2026-11-22 16:43:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.84 s; C07 CoV 0.043, C09 CoV 0.053
+2026-11-22 16:45:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.90 s; C07 CoV 0.041, C09 CoV 0.051
+2026-11-22 16:47:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 8.96 s; C07 CoV 0.040, C09 CoV 0.049
+2026-11-22 16:49:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.03 s; C07 CoV 0.038, C09 CoV 0.047
+2026-11-22 16:51:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.09 s; C07 CoV 0.037, C09 CoV 0.046
+2026-11-22 16:53:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.15 s; C07 CoV 0.036, C09 CoV 0.044
+2026-11-22 16:55:04  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.21 s; C07 CoV 0.034, C09 CoV 0.042
+2026-11-22 16:57:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.28 s; C07 CoV 0.033, C09 CoV 0.041
+2026-11-22 16:59:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.34 s; C07 CoV 0.032, C09 CoV 0.039
+2026-11-22 17:01:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.40 s; C07 CoV 0.031, C09 CoV 0.038
+2026-11-22 17:03:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.46 s; C07 CoV 0.030, C09 CoV 0.037
+2026-11-22 17:05:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.52 s; C07 CoV 0.029, C09 CoV 0.035
+2026-11-22 17:07:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.59 s; C07 CoV 0.028, C09 CoV 0.034
+2026-11-22 17:09:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.65 s; C07 CoV 0.027, C09 CoV 0.033
+2026-11-22 17:11:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.71 s; C07 CoV 0.026, C09 CoV 0.032
+2026-11-22 17:13:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.77 s; C07 CoV 0.025, C09 CoV 0.031
+2026-11-22 17:15:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.83 s; C07 CoV 0.024, C09 CoV 0.030
+2026-11-22 17:17:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.90 s; C07 CoV 0.023, C09 CoV 0.029
+2026-11-22 17:19:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 9.96 s; C07 CoV 0.023, C09 CoV 0.028
+2026-11-22 17:21:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: t - t_inj = 10.00 s; C07 CoV 0.022, C09 CoV 0.027
+2026-11-22 17:21:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer: pimpleFoam rc 0; stopped on the mixing criterion: False
+2026-11-22 17:21:05  th30_t1.5_w0.40_250mL_441rpm_AMI tracer-rerun chain: inject phase rc 0
+2026-11-22 17:21:07  th30_t1.5_w0.40_250mL_441rpm_AMI tracer-rerun chain: analyse rc 0
+2026-11-22 17:21:07  AMI driver finished
+2026-11-22 17:22:11  twophase isolation chain: rung4iA_singlePhaseGasOffNumerics: Allrun started (run.pid 13577)
+2026-11-22 17:22:14  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI: finished: N_p total 1.483; θ95 volume 8.57 / 8.94 s (Sc_t 0.7/0.9)
+2026-11-22 17:23:11  twophase isolation chain: rung4iA_singlePhaseGasOffNumerics: watcher started (pid 14077)
+2026-11-22 17:23:11  ntfy sent (rc 0): CFD rung4iA_singlePhaseGasOffNumerics: run started (pimpleFoam)
+2026-11-22 17:32:11  twophase isolation chain: rung4iA_singlePhaseGasOffNumerics: cost 504 s wall per simulated s; t = 1.1919 s; about 0.2 h to go
+2026-11-22 17:46:11  twophase isolation chain: rung4iA_singlePhaseGasOffNumerics: Allrun ended; latest time 2.8
+2026-11-22 17:46:31  twophase isolation chain: A: flowmon rc 0
+wrote /Users/saros/research/cfd-bioreactor/results/twophase_isolation.md
+2026-11-22 17:46:32  twophase isolation chain: report after A rc 0
+2026-11-22 17:46:32  twophase isolation chain: rung4iB_gasOffKEpsilon: Allrun started (run.pid 14957)
+2026-11-22 17:47:25  ntfy sent (rc 0): CFD rung4iA_singlePhaseGasOffNumerics: finished at t = 2.8 s; no results file (expected for this case)
+2026-11-22 17:47:32  twophase isolation chain: rung4iB_gasOffKEpsilon: watcher started (pid 15670)
+2026-11-22 17:47:32  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: run started (reactingTwoPhaseEulerFoam)
+2026-11-22 17:47:32  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: max Courant 0.05 > 3x its running median 0.01
+2026-11-22 17:56:32  twophase isolation chain: rung4iB_gasOffKEpsilon: cost 9884 s wall per simulated s; t = 0.0559 s; about 2.6 h to go
+2026-11-22 17:57:33  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: impellerLower torque -3.71e-05 N m is outside ±50 % of its recent mean 0.000237
+2026-11-22 17:57:33  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: impellerUpper torque -3.42e-05 N m is outside ±50 % of its recent mean 0.000233
+2026-11-22 20:09:34  twophase isolation chain: rung4iB_gasOffKEpsilon: Allrun ended; latest time 1
+2026-11-22 20:09:38  twophase isolation chain: B: reconstruct for flowmon rc 0
+2026-11-22 20:09:46  twophase isolation chain: B: flowmon rc 0
+wrote /Users/saros/research/cfd-bioreactor/results/twophase_isolation.md
+2026-11-22 20:09:47  twophase isolation chain: report after B rc 0
+2026-11-22 20:09:47  ntfy sent (rc 0): CFD isolation tests A and B done; results/twophase_isolation.md written
+2026-11-22 20:09:47  twophase isolation chain: chain finished
+2026-11-22 20:09:57  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: finished at t = 1 s; no results file (expected for this case)
+2026-11-22 21:28:43  isolation B extension chain: Allrun started from t = 1.0 s to 2.8 s (run.pid 19396)
+2026-11-22 21:29:43  isolation B extension chain: watcher started (pid 19977)
+2026-11-22 21:29:43  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: run started (reactingTwoPhaseEulerFoam)
+2026-11-22 21:38:43  isolation B extension chain: cost 9393 s wall per simulated s; t = 1.0621 s; about 4.5 h to go
+2026-11-22 22:10:09  z17/47 AMI chain: waiting for the isolation B extension chain (pid 19380) to end
+2026-11-23 01:46:47  isolation B extension chain: Allrun ended; latest time 2.8
+2026-11-23 01:46:52  isolation B extension chain: reconstruct for flowmon rc 0
+2026-11-23 01:47:13  isolation B extension chain: flowmon rc 0
+wrote /Users/saros/research/cfd-bioreactor/results/twophase_isolation.md
+2026-11-23 01:47:14  isolation B extension chain: report rc 0
+2026-11-23 01:47:14  ntfy sent (rc 0): CFD isolation B to 2.8 s done; results/twophase_isolation.md updated
+2026-11-23 01:47:14  isolation B extension chain: chain finished
+2026-11-23 01:48:42  z17/47 AMI chain: build + mesh (impellers 17/47 mm)
+2026-11-23 01:48:46  ntfy sent (rc 0): CFD rung4iB_gasOffKEpsilon: finished at t = 2.8 s; no results file (expected for this case)
+2026-11-23 01:50:11  z17/47 AMI chain: final H = 84.441 mm (spec 67.52 mm), liquid 249.9926 mL (-0.003 %)
+2026-11-23 01:50:19  z17/47 AMI chain: mesh PASS 
+2026-11-23 01:50:19  z17/47 AMI chain: steady MRF run started (simpleFoam, 3000 iterations; ~30 min at 24/54 mm)
+2026-11-23 02:13:57  z17/47 AMI chain: steady MRF done, checks OK: N_p 1.201 (lower 0.594, upper 0.608); M 0.875; discharge 39/-2 deg (24/54 mm: N_p 1.337, M 0.872, discharge 64/-3 deg)
+2026-11-23 02:13:57  ntfy sent (rc 0): CFD z17/47: steady MRF done, checks OK: N_p 1.201 (lower 0.594, upper 0.608); M 0.875; discharge 39/-2 deg (24/54 mm: N_p 1.337, M 0.872, discharge 64/-3 deg)
+2026-11-23 02:14:05  z17/47 AMI chain: AMI case ready; cost test to 0.1 s
+2026-11-23 02:17:31  z17/47 AMI chain: watcher started (pid 31220)
+2026-11-23 02:17:31  z17/47 AMI chain: AMI cost 2005 s per simulated s (max Co 2.22; AMI weights 0.307-1.403; 24/54 mm: 1870). Expected finish ~13:05 (settle 6.6 s + tracer to the 12 s cap), worst case 23-16:05 (day-hh:mm) if the settle also runs to 12 s. Before 2026-11-23 15:00: going ahead.
+2026-11-23 02:17:31  ntfy sent (rc 0): CFD z17/47: AMI cost 2005 s per simulated s (max Co 2.22; AMI weights 0.307-1.403; 24/54 mm: 1870). Expected finish ~13:05 (settle 6.6 s + tracer to the 12 s cap), worst case 23-16:05 (day-hh:mm) if t
+2026-11-23 02:19:31  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI: run started (pimpleFoam)
+2026-11-23 02:19:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.058 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-23 02:21:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.118 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-23 02:23:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.177 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-23 02:25:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.237 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-23 02:27:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.297 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-23 02:29:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.356 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-23 02:31:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.416 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-23 02:33:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.476 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-23 02:35:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.535 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-23 02:37:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.594 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-23 02:39:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.652 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-23 02:41:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.711 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-23 02:43:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.769 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-23 02:45:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.828 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-23 02:47:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.886 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-23 02:49:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.945 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-23 02:51:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.003 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-23 02:53:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.062 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-23 02:55:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.120 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-23 02:57:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.179 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-23 02:59:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.237 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-23 03:01:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.296 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-23 03:03:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.354 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-23 03:05:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.411 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-23 03:07:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.469 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-23 03:09:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.528 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-23 03:11:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.585 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-23 03:13:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.642 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-23 03:15:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.701 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-23 03:17:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.759 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-23 03:19:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.807 s; window change Lower: 13/28 revs; Upper: 13/28 revs
+2026-11-23 03:21:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.859 s; window change Lower: 13/28 revs; Upper: 13/28 revs

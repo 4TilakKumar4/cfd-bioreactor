@@ -1,0 +1,11 @@
+#!/bin/sh
+# RUNG 2 (single phase, simpleFoam): mesh (Allmesh) then solve. Run with:
+#   openfoam ./Allrun      (from this folder; the path must not contain spaces)
+cd "${0%/*}" || exit 1
+case "$PWD" in
+  *\ *) echo "ERROR: path contains a space; use ~/cfd/$(basename "$PWD")"; exit 1 ;;
+esac
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -d constant/polyMesh ] || ./Allmesh
+runApplication $(getApplication)          # = simpleFoam (from controlDict)
+runApplication postProcess -latestTime -func writeCellVolumes    # V for energy_split.py

@@ -1,0 +1,76 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      createBafflesDict.AMI;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3f: the rotor faceZones of the Phase 1 mesh (snapped cylinders, r = 16 mm) -> cyclicAMI patch pairs.
+// As tutorials/multiphase/interFoam/RAS/mixerVesselAMI/system/createBafflesDict (v2606), one pair per rotor.
+// Run: createBaffles -dict system/createBafflesDict.AMI -overwrite; then mergeOrSplitBaffles -split -overwrite.
+
+internalFacesOnly true;
+
+baffles
+{
+    rotorLower
+    {
+        type        faceZone;
+        zoneName    rotorLower;
+        patches
+        {
+            master
+            {
+                name            AMILower1;
+                type            cyclicAMI;
+                matchTolerance  0.0001;
+                neighbourPatch  AMILower2;
+                transform       noOrdering;
+            }
+            slave
+            {
+                name            AMILower2;
+                type            cyclicAMI;
+                matchTolerance  0.0001;
+                neighbourPatch  AMILower1;
+                transform       noOrdering;
+            }
+        }
+    }
+    rotorUpper
+    {
+        type        faceZone;
+        zoneName    rotorUpper;
+        patches
+        {
+            master
+            {
+                name            AMIUpper1;
+                type            cyclicAMI;
+                matchTolerance  0.0001;
+                neighbourPatch  AMIUpper2;
+                transform       noOrdering;
+            }
+            slave
+            {
+                name            AMIUpper2;
+                type            cyclicAMI;
+                matchTolerance  0.0001;
+                neighbourPatch  AMIUpper1;
+                transform       noOrdering;
+            }
+        }
+    }
+}
+
+// ************************************************************************* //

@@ -1,0 +1,9 @@
+#!/bin/sh
+# RUNG 3f run on a machine with the usual OpenFOAM scripts (the Mac test). The Windows PC follows
+# RUN_ON_WINDOWS.md instead. Prepare first with Allrun.pre. Run with:  openfoam ./Allrun
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -d processor0 ] || ./Allrun.pre || exit 1
+if [ -f log.pimpleFoam ]; then n=1; while [ -f log.pimpleFoam.$n ]; do n=$((n+1)); done; mv log.pimpleFoam log.pimpleFoam.$n; fi
+runParallel $(getApplication)
+runApplication -o reconstructPar -latestTime

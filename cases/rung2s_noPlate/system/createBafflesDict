@@ -1,0 +1,68 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| Stirred-tank teaching case : system/createBafflesDict  (Ambr250 BAFFLED)    |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      createBafflesDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// Converts the internal faces collected in the `baffleFacesZone` faceZone
+// (built by system/topoSetDict) into zero-thickness BAFFLE WALLS -- the four
+// vessel baffles the Sartorius ambr250 manual specifies but the unbaffled
+// ../stirredTank_aeration_Ambr250 case omitted.
+//
+// A "zero-thickness baffle" is the standard CFD representation of a thin
+// plate: each internal face is split into two coincident boundary faces, one
+// on each side, both no-slip walls. Flow cannot cross -> swirl (tangential
+// flow) hitting the baffle is stopped and redirected axially/radially, which
+// is exactly the swirl-breaking role real baffles play.
+//
+// KEY CHOICE: both the master and slave baffle faces are appended to the
+// EXISTING `walls` patch (type wall), NOT a new patch. Because `walls` already
+// has a boundaryField entry in every 0/ field, this needs ZERO field edits --
+// the baffle faces inherit the vessel wall's BCs automatically (no-slip +
+// wall functions), which is physically correct (baffles are fixed vessel-wall
+// internals). It also keeps the mesh otherwise identical to the unbaffled
+// case (createBaffles only reclassifies faces; no cells added/removed), so the
+// baffled-vs-unbaffled comparison is clean.
+//
+// Run (see Allrun):  createBaffles -overwrite
+
+// Only baffle genuinely-internal faces (safety: never touch existing boundary)
+internalFacesOnly   true;
+
+// No field data to map -- baffles are created on the fresh blockMesh before
+// any solve, so there is nothing to interpolate.
+fields              false;
+
+baffles
+{
+    // RUNG 2s (2026-11-20): the sparge-outlet plate is REMOVED (its faces stay ordinary internal faces; the
+    // cells are identical to rung 2's). Rung 2 had a spargerOutlet baffle here, both sides on `walls`.
+
+    baffleWalls
+    {
+        type        faceZone;
+        zoneName     baffleFacesZone;
+
+        patches
+        {
+            master
+            {
+                name    walls;      // append to the existing vessel-wall patch
+                type    wall;
+            }
+            slave
+            {
+                name    walls;      // both sides no-slip -> a solid baffle
+                type    wall;
+            }
+        }
+    }
+}
+
+// ************************************************************************* //

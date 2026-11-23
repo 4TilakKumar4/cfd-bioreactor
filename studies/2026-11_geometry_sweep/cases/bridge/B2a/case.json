@@ -1,0 +1,54 @@
+{
+ "label": "B2a: B2 without the sparge tube",
+ "blades": "old",
+ "hardware": [
+  "shaft",
+  "boss"
+ ],
+ "r_out": 0.008,
+ "zimp": [
+  0.024,
+  0.054
+ ],
+ "fill_mL": 200.0,
+ "theta": null,
+ "t": null,
+ "w": null,
+ "rpm": 300,
+ "omega": 31.41592653589793,
+ "nu": 6.96e-07,
+ "rho": 993.3,
+ "derived": {
+  "H": 0.06795839966229159,
+  "V_frustum": 0.0001999996888250837,
+  "worst_half": 0.005126524163602469,
+  "lowest_blade": 0.018873475836397532,
+  "highest_blade": 0.059126524163602465,
+  "zone_lower": [
+   0.01737347583639753,
+   0.03062652416360247
+  ],
+  "zone_upper": [
+   0.04737347583639753,
+   0.060626524163602466
+  ],
+  "zone_r": 0.016,
+  "z_out": 0.01487347583639753,
+  "z_bend": 0.01487347583639753,
+  "tube_top": 0.01637347583639753,
+  "surface_clearance": 0.007331875498689119,
+  "gap_between_zones": 0.016746951672795062,
+  "V_liquid_mL": 200.01421
+ },
+ "blade_report": {
+  "blades": "old rectangular PBT",
+  "theta": 45,
+  "w_along": 0.2,
+  "t": 0.0
+ },
+ "hardware_report": [
+  "shaft r 2.0 mm, z -1 .. 70.52 mm; boss cone r 6 mm, h 10 mm; hubs r 2.5 mm x 5 mm",
+  "rotor zones r 16 mm: lower z 17.37-30.63, upper z 47.37-60.63 mm",
+  "wrote STLs to /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/cases/bridge/B2a/constant/triSurface"
+ ]
+}

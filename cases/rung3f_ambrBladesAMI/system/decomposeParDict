@@ -1,0 +1,30 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      decomposeParDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// RUNG 3f: 6 ranks for the Windows PC. `hierarchical` is built into every OpenFOAM (no scotch needed).
+// (1 1 6) = six slabs along the shaft: each rotor and the stator cells around it at the same height mostly
+// share a processor, which keeps the AMI coupling local.
+
+numberOfSubdomains  6;
+method              hierarchical;
+coeffs
+{
+    n               (1 1 6);
+    order           xyz;
+}
+
+// ************************************************************************* //

@@ -1,0 +1,3 @@
+Running decomposePar on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1
+Running reactingTwoPhaseEulerFoam (4 processes) on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1 
+Running reconstructPar on /Users/saros/research/cfd-bioreactor/cases/rung4_ambrBlades2p/meshL1

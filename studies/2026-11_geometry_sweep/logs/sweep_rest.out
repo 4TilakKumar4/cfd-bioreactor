@@ -1,0 +1,99 @@
+32 cases, 4 jobs: th30_t1_w0.40, th35_t1_w0.40, th40_t1_w0.40, th45_t1_w0.40, th30_t1_w0.50, th35_t1_w0.50, th40_t1_w0.50, th45_t1_w0.50, th30_t1.2_w0.30, th35_t1.2_w0.30, th40_t1.2_w0.30, th45_t1.2_w0.30, th30_t1.2_w0.40, th35_t1.2_w0.40, th40_t1.2_w0.40, th45_t1.2_w0.40, th30_t1.2_w0.50, th35_t1.2_w0.50, th40_t1.2_w0.50, th45_t1.2_w0.50, th30_t1.5_w0.30, th35_t1.5_w0.30, th40_t1.5_w0.30, th45_t1.5_w0.30, th30_t1.5_w0.40, th35_t1.5_w0.40, th40_t1.5_w0.40, th45_t1.5_w0.40, th30_t1.5_w0.50, th35_t1.5_w0.50, th40_t1.5_w0.50, th45_t1.5_w0.50
+2026-11-21 00:50:13  sweep: start 32 cases, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-11-21 00:50:13  th30_t1_w0.40: build + mesh
+2026-11-21 00:50:13  th35_t1_w0.40: build + mesh
+2026-11-21 00:50:13  th40_t1_w0.40: build + mesh
+2026-11-21 00:50:13  th45_t1_w0.40: build + mesh
+2026-11-21 00:52:04  th30_t1_w0.40: mesh PASS (258715 cells); solving
+2026-11-21 00:52:05  th45_t1_w0.40: mesh PASS (257522 cells); solving
+2026-11-21 00:52:06  th35_t1_w0.40: mesh PASS (258593 cells); solving
+2026-11-21 00:52:08  th40_t1_w0.40: mesh PASS (257753 cells); solving
+2026-11-21 01:17:26  th40_t1_w0.40: done, N_p 2.00127, P_eps/P_shaft 0.7265, M 0.9718, OK, 0.45 h
+2026-11-21 01:17:26  th30_t1_w0.50: build + mesh
+2026-11-21 01:17:39  th45_t1_w0.40: done, N_p 2.46573, P_eps/P_shaft 0.7497, M 0.9881, OK, 0.46 h
+2026-11-21 01:17:39  th35_t1_w0.50: build + mesh
+2026-11-21 01:17:48  th35_t1_w0.40: done, N_p 1.56982, P_eps/P_shaft 0.6907, M 0.9483, OK, 0.46 h
+2026-11-21 01:17:48  th40_t1_w0.50: build + mesh
+2026-11-21 01:18:12  th30_t1_w0.40: done, N_p 1.21149, P_eps/P_shaft 0.6493, M 0.9074, OK, 0.47 h
+2026-11-21 01:18:12  th45_t1_w0.50: build + mesh
+2026-11-21 01:19:06  th30_t1_w0.50: mesh PASS (266929 cells); solving
+2026-11-21 01:19:18  th35_t1_w0.50: mesh PASS (267264 cells); solving
+2026-11-21 01:19:27  th40_t1_w0.50: mesh PASS (266053 cells); solving
+2026-11-21 01:19:50  th45_t1_w0.50: mesh PASS (265625 cells); solving
+2026-11-21 01:46:16  th40_t1_w0.50: done, N_p 2.15797, P_eps/P_shaft 0.7448, M 0.9702, OK, 0.47 h
+2026-11-21 01:46:16  th30_t1.2_w0.30: build + mesh
+2026-11-21 01:46:38  th35_t1_w0.50: done, N_p 1.68061, P_eps/P_shaft 0.7095, M 0.9576, OK, 0.48 h
+2026-11-21 01:46:38  th35_t1.2_w0.30: build + mesh
+2026-11-21 01:46:48  th30_t1_w0.50: done, N_p 1.27965, P_eps/P_shaft 0.6651, M 0.9157, OK, 0.49 h
+2026-11-21 01:46:48  th40_t1.2_w0.30: build + mesh
+2026-11-21 01:46:55  th45_t1_w0.50: done, N_p 2.69816, P_eps/P_shaft 0.767, M 1.0, OK, 0.48 h
+2026-11-21 01:46:55  th45_t1.2_w0.30: build + mesh
+2026-11-21 01:47:47  th30_t1.2_w0.30: mesh PASS (250959 cells); solving
+2026-11-21 01:48:06  th35_t1.2_w0.30: mesh PASS (250636 cells); solving
+2026-11-21 01:48:15  th40_t1.2_w0.30: mesh PASS (250366 cells); solving
+2026-11-21 01:48:21  th45_t1.2_w0.30: mesh PASS (249886 cells); solving
+2026-11-21 02:12:21  th30_t1.2_w0.30: done, N_p 1.18349, P_eps/P_shaft 0.6273, M 0.9101, OK, 0.43 h
+2026-11-21 02:12:21  th30_t1.2_w0.40: build + mesh
+2026-11-21 02:13:10  th35_t1.2_w0.30: done, N_p 1.48628, P_eps/P_shaft 0.6604, M 0.9197, OK, 0.44 h
+2026-11-21 02:13:10  th35_t1.2_w0.40: build + mesh
+2026-11-21 02:13:29  th40_t1.2_w0.30: done, N_p 1.83711, P_eps/P_shaft 0.693, M 0.9653, OK, 0.45 h
+2026-11-21 02:13:29  th40_t1.2_w0.40: build + mesh
+2026-11-21 02:13:39  th45_t1.2_w0.30: done, N_p 2.21, P_eps/P_shaft 0.7203, M 0.957, OK, 0.45 h
+2026-11-21 02:13:39  th45_t1.2_w0.40: build + mesh
+2026-11-21 02:13:58  th30_t1.2_w0.40: mesh PASS (258634 cells); solving
+2026-11-21 02:14:43  th35_t1.2_w0.40: mesh PASS (258485 cells); solving
+2026-11-21 02:15:03  th40_t1.2_w0.40: mesh PASS (258245 cells); solving
+2026-11-21 02:15:14  th45_t1.2_w0.40: mesh PASS (257724 cells); solving
+2026-11-21 02:39:45  th30_t1.2_w0.40: done, N_p 1.2692, P_eps/P_shaft 0.6481, M 0.8942, OK, 0.46 h
+2026-11-21 02:39:45  th30_t1.2_w0.50: build + mesh
+2026-11-21 02:40:10  th35_t1.2_w0.40: done, N_p 1.62289, P_eps/P_shaft 0.6874, M 0.9342, OK, 0.45 h
+2026-11-21 02:40:10  th35_t1.2_w0.50: build + mesh
+2026-11-21 02:40:18  th40_t1.2_w0.40: done, N_p 2.03382, P_eps/P_shaft 0.7231, M 0.948, OK, 0.45 h
+2026-11-21 02:40:18  th40_t1.2_w0.50: build + mesh
+2026-11-21 02:40:39  th45_t1.2_w0.40: done, N_p 2.49022, P_eps/P_shaft 0.7472, M 0.9827, OK, 0.45 h
+2026-11-21 02:40:39  th45_t1.2_w0.50: build + mesh
+2026-11-21 02:41:29  th30_t1.2_w0.50: mesh PASS (267515 cells); solving
+2026-11-21 02:41:48  th35_t1.2_w0.50: mesh PASS (267105 cells); solving
+2026-11-21 02:41:54  th40_t1.2_w0.50: mesh PASS (266472 cells); solving
+2026-11-21 02:42:17  th45_t1.2_w0.50: mesh PASS (265971 cells); solving
+2026-11-21 03:07:44  th40_t1.2_w0.50: done, N_p 2.18287, P_eps/P_shaft 0.743, M 0.9689, OK, 0.46 h
+2026-11-21 03:07:44  th30_t1.5_w0.30: build + mesh
+2026-11-21 03:08:25  th35_t1.2_w0.50: done, N_p 1.72366, P_eps/P_shaft 0.7049, M 0.9329, OK, 0.47 h
+2026-11-21 03:08:25  th35_t1.5_w0.30: build + mesh
+2026-11-21 03:08:33  th30_t1.2_w0.50: done, N_p 1.32477, P_eps/P_shaft 0.661, M 0.8949, OK, 0.48 h
+2026-11-21 03:08:33  th40_t1.5_w0.30: build + mesh
+2026-11-21 03:08:36  th45_t1.2_w0.50: done, N_p 2.73004, P_eps/P_shaft 0.7642, M 1.0, OK, 0.47 h
+2026-11-21 03:08:36  th45_t1.5_w0.30: build + mesh
+2026-11-21 03:09:18  th30_t1.5_w0.30: mesh PASS (251781 cells); solving
+2026-11-21 03:09:53  th35_t1.5_w0.30: mesh PASS (251229 cells); solving
+2026-11-21 03:10:02  th40_t1.5_w0.30: mesh PASS (251136 cells); solving
+2026-11-21 03:10:06  th45_t1.5_w0.30: mesh PASS (250537 cells); solving
+2026-11-21 03:32:53  th30_t1.5_w0.30: done, N_p 1.30606, P_eps/P_shaft 0.6249, M 0.8734, OK, 0.42 h
+2026-11-21 03:32:53  th30_t1.5_w0.40: build + mesh
+2026-11-21 03:34:22  th35_t1.5_w0.30: done, N_p 1.59674, P_eps/P_shaft 0.6597, M 0.8824, OK, 0.43 h
+2026-11-21 03:34:22  th35_t1.5_w0.40: build + mesh
+2026-11-21 03:34:32  th30_t1.5_w0.40: mesh PASS (259511 cells); solving
+2026-11-21 03:34:56  th45_t1.5_w0.30: done, N_p 2.31012, P_eps/P_shaft 0.7248, M 0.9452, OK, 0.44 h
+2026-11-21 03:34:56  th40_t1.5_w0.40: build + mesh
+2026-11-21 03:34:58  th40_t1.5_w0.30: done, N_p 1.92402, P_eps/P_shaft 0.6938, M 0.9428, OK, 0.44 h
+2026-11-21 03:34:58  th45_t1.5_w0.40: build + mesh
+2026-11-21 03:35:58  th35_t1.5_w0.40: mesh PASS (258832 cells); solving
+2026-11-21 03:36:31  th40_t1.5_w0.40: mesh PASS (258646 cells); solving
+2026-11-21 03:36:35  th45_t1.5_w0.40: mesh PASS (258131 cells); solving
+2026-11-21 03:59:46  th30_t1.5_w0.40: done, N_p 1.35736, P_eps/P_shaft 0.6422, M 0.8588, OK, 0.45 h
+2026-11-21 03:59:46  th30_t1.5_w0.50: build + mesh
+2026-11-21 04:00:46  th35_t1.5_w0.40: done, N_p 1.70713, P_eps/P_shaft 0.6822, M 0.8933, OK, 0.44 h
+2026-11-21 04:00:46  th35_t1.5_w0.50: build + mesh
+2026-11-21 04:00:56  th40_t1.5_w0.40: done, N_p 2.1184, P_eps/P_shaft 0.7213, M 0.9521, OK, 0.43 h
+2026-11-21 04:00:56  th40_t1.5_w0.50: build + mesh
+2026-11-21 04:01:30  th30_t1.5_w0.50: mesh PASS (268170 cells); solving
+2026-11-21 04:01:45  th45_t1.5_w0.40: done, N_p 2.5562, P_eps/P_shaft 0.7446, M 0.9627, OK, 0.45 h
+2026-11-21 04:01:45  th45_t1.5_w0.50: build + mesh
+2026-11-21 04:02:27  th35_t1.5_w0.50: mesh PASS (267372 cells); solving
+2026-11-21 04:02:36  th40_t1.5_w0.50: mesh PASS (266864 cells); solving
+2026-11-21 04:03:27  th45_t1.5_w0.50: mesh PASS (266098 cells); solving
+2026-11-21 04:28:35  th30_t1.5_w0.50: done, N_p 1.40212, P_eps/P_shaft 0.6528, M 0.8713, OK, 0.48 h
+2026-11-21 04:28:44  th35_t1.5_w0.50: done, N_p 1.78403, P_eps/P_shaft 0.6977, M 0.9125, OK, 0.47 h
+2026-11-21 04:29:39  th45_t1.5_w0.50: done, N_p 2.75434, P_eps/P_shaft 0.761, M 0.9931, OK, 0.47 h
+2026-11-21 04:29:45  th40_t1.5_w0.50: done, N_p 2.22333, P_eps/P_shaft 0.739, M 0.9582, OK, 0.48 h
+2026-11-21 04:29:45  sweep: finished

@@ -1,0 +1,34 @@
+stopAt          endTime;
+endTime         12;
+2026-11-23 02:19:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.058 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-23 02:21:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.118 s; window change Lower: 0/28 revs; Upper: 0/28 revs
+2026-11-23 02:23:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.177 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-23 02:25:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.237 s; window change Lower: 1/28 revs; Upper: 1/28 revs
+2026-11-23 02:27:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.297 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-23 02:29:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.356 s; window change Lower: 2/28 revs; Upper: 2/28 revs
+2026-11-23 02:31:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.416 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-23 02:33:32  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.476 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-23 02:35:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.535 s; window change Lower: 3/28 revs; Upper: 3/28 revs
+2026-11-23 02:37:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.594 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-23 02:39:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.652 s; window change Lower: 4/28 revs; Upper: 4/28 revs
+2026-11-23 02:41:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.711 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-23 02:43:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.769 s; window change Lower: 5/28 revs; Upper: 5/28 revs
+2026-11-23 02:45:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.828 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-23 02:47:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.886 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-23 02:49:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 0.945 s; window change Lower: 6/28 revs; Upper: 6/28 revs
+2026-11-23 02:51:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.003 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-23 02:53:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.062 s; window change Lower: 7/28 revs; Upper: 7/28 revs
+2026-11-23 02:55:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.120 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-23 02:57:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.179 s; window change Lower: 8/28 revs; Upper: 8/28 revs
+2026-11-23 02:59:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.237 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-23 03:01:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.296 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-23 03:03:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.354 s; window change Lower: 9/28 revs; Upper: 9/28 revs
+2026-11-23 03:05:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.411 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-23 03:07:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.469 s; window change Lower: 10/28 revs; Upper: 10/28 revs
+2026-11-23 03:09:33  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.528 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-23 03:11:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.585 s; window change Lower: 11/28 revs; Upper: 11/28 revs
+2026-11-23 03:13:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.642 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-23 03:15:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.701 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-23 03:17:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.759 s; window change Lower: 12/28 revs; Upper: 12/28 revs
+2026-11-23 03:19:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.807 s; window change Lower: 13/28 revs; Upper: 13/28 revs
+2026-11-23 03:21:34  th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI settle: t = 1.859 s; window change Lower: 13/28 revs; Upper: 13/28 revs

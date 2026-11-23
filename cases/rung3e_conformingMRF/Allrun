@@ -1,0 +1,16 @@
+#!/bin/sh
+# RUNG 3e (single phase, simpleFoam, conforming MRF): the rung 3 L2 set-up on the cylindrical-interface mesh.
+# Mesh: built in ../rung3f_ambrBladesAMI/mesh (Allmesh there) and copied here unchanged.
+# Run with:  openfoam ./Allrun      (from this folder)
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+MESH=../rung3f_ambrBladesAMI/mesh
+if [ ! -d constant/polyMesh ]; then
+    [ -f $MESH/constant/polyMesh/faces ] || (cd $MESH && ./Allmesh) || exit 1
+    cp -r $MESH/constant/polyMesh constant/ || exit 1
+    cp $MESH/log.checkMesh log.checkMesh               # the mesh's checkMesh (cell count for the ladder)
+    rm -rf constant/polyMesh/sets                # checkMesh diagnostics, not needed
+fi
+rm -rf 0 && cp -r 0.orig 0
+runApplication $(getApplication)          # = simpleFoam (from controlDict)
+runApplication postProcess -latestTime -func writeCellVolumes

@@ -16,10 +16,14 @@ Sources of every number (all relative to CASE):
   down-pumping  postProcessing/belowLowerDisc, belowUpperDisc (areaAverage U.water over the MRF-zone disc
                 r < 16 mm at z = 12.01 / 42.01 mm), postProcessing/belowImpellerProbes/*/U.water (rings)
   slices        postProcessing/surfaces/<latest>/yNormal.vtp
-  kLa           latest time folder: alpha.air, epsilon.water (cell values) x cell volumes V of the identical
-                rung 3 L2 mesh (cases/rung3_ambrBlades1p/3000/V, same cell numbering: map_rung3_fields.py)
+  kLa           latest time folder: alpha.air, epsilon.water (cell values) x cell volumes V (CASE/0/V,
+                written by Allrun with writeCellVolumes)
+  top influx    postProcessing/topGasMag (sumMag alphaPhi.*): influx = (sumMag - sum) / 2
 
-Statistics: averages over the last --window seconds of simulated time (default 2 s). Drift = change between
+Gates (RUNG4_TWOWAY.md Phase C) are tabulated first: G-top, G-pump, G-arrive, G-balance, G-drift (0.5 s and
+2 s windows), G-gassed (gassed / ungassed N_p on the same mesh, rung 3 L1).
+
+Statistics: averages over the last --window seconds of simulated time (default 0.5 s). Drift = change between
 the means of the two halves of that window, in % of the first half; pass if |drift| < 5 %. If the run is
 shorter than 2 windows' worth of meaningful data, the check is reported as NOT EVALUABLE, never as passed.
 
@@ -45,7 +49,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 LOG = "log.reactingTwoPhaseEulerFoam"
 D_IMP = 0.026            # impeller diameter, m (rung 3, make_pbt_stl.py)
-RHO_W = 1027.0           # constant/thermophysicalProperties.water rho0
+RHO_W = 1027.11          # case water density (volume mean of thermo:rho.water; rho0 1027 + p/(R T))
 NU_W = 1.027e-3 / 1027.0 # mu / rho0
 D_O2 = 3.05e-9           # m^2/s (reference case: nu/(Pr Le))
 D_B = 3e-3               # bubble diameter, m (phaseProperties d0)
@@ -53,7 +57,49 @@ Q_SET = 10e-6 / 60       # 10 mL/min in m^3/s
 NP_REF_TOTAL = 1.34      # Xu Table 1, both impellers together (professor, 2026-11-13)
 KLA_XU = 2.0             # 1/h, Xu Table 2 kLa model, 300 rpm, 0.04 vvm
 HOLDUP_REF = 1.638e-4    # reference case volAverage(alpha.air) at t = 8 s (its postProcessing/monitor)
-RUNG3 = {"Np_impellerLower": 0.844408, "Np_impellerUpper": 0.778745, "Np_total": 1.62315}  # ladder, L2
+# Ungassed reference ON THE SAME MESH (rung 3 L1, cases/rung3_ambrBlades1p/meshStudy/L1; results/ladder.csv)
+RUNG3 = {"Np_impellerLower": 0.800797, "Np_impellerUpper": 0.742208, "Np_total": 1.54301}
+RUNG3_MESH = "rung 3 L1 (blade level 1)"
+G_TOP_FRAC = 0.01        # G-top: air influx through the top < 1 % of the sparge rate
+G_ARRIVE = 0.5           # G-arrive: top outflow > 50 % of inflow
+G_BAL = 0.08             # G-balance: |out/in - 1| < 8 % over the last 0.5 s (Xing et al. 2024)
+G_DRIFT = 5.0            # G-drift: < 5 % over the last 0.5 s, then the last 2 s
+T_SKIP = 0.002           # whole-run gates ignore the first 2 ms after EVERY start or restart: step 1
+                         # re-initialises p (F_z ~ -5.6 N for one step at t = 0, also seen in Phase 2)
+TORQUE_WARN = 0.25       # warn (never stop) if per-impeller N_p is more than +-25 % from ungassed rung 3 L1
+
+
+def start_times(case, fo):
+    """Start times of the run segments that wrote postProcessing/<fo> (its numeric sub-folder names)."""
+    base = Path(case) / "postProcessing" / fo
+    return sorted(float(d.name) for d in base.iterdir() if d.is_dir()) if base.exists() else []
+
+
+def keep_mask(t, starts, skip=None):
+    """True where t is NOT within the first `skip` s (default T_SKIP) after the start of any run segment:
+    each start or restart re-initialises the pressure, and the first steps are not physical."""
+    skip = T_SKIP if skip is None else skip
+    m = np.ones(len(t), bool)
+    for s in starts:
+        m &= ~((t >= s) & (t < s + skip))
+    return m
+
+
+def torque_ratios(case, t_end, win, N):
+    """Gassed / ungassed (rung 3 L1) N_p per impeller from impeller*Forces moment.dat (pure-water reference),
+    mean over the last `win` s (start-up steps excluded). {imp: (Np, ratio)}."""
+    out = {}
+    for imp in ("Lower", "Upper"):
+        nm, m = dat(case, f"impeller{imp}Forces", "moment.dat")
+        if m is None:
+            continue
+        keep = keep_mask(m[:, 0], start_times(case, f"impeller{imp}Forces")) & (m[:, 0] >= t_end - win)
+        if keep.sum() < 3:
+            continue
+        mz = m[keep, column(nm, "total_z")].mean()
+        npi = 2 * math.pi * N * abs(mz) / (RHO_W * N**3 * D_IMP**5)
+        out[imp] = (npi, npi / RUNG3[f"Np_impeller{imp}"])
+    return out
 
 
 def fnum(x, f=".4g"):
@@ -75,15 +121,18 @@ def window_stats(t, y, t_end, win):
 
 def dat(case, fo, fname):
     """(names, rows) over all start-time folders. Names are expanded for vector columns written as
-    '(x y z)' (surfaceFieldValue/volFieldValue headers list one name per vector): 'f' -> f_x f_y f_z."""
+    '(x y z)' (surfaceFieldValue/volFieldValue headers list one name per vector): 'f' -> f_x f_y f_z.
+    Folders whose headers differ (a field added to a monitor between segments) are aligned by column name;
+    a column missing from a folder is NaN there. When a time appears twice, the later folder wins."""
     base = Path(case) / "postProcessing" / fo
     if not base.exists():
         return None, None
-    rows, names = {}, None
+    segs = []
     for d in sorted((p for p in base.iterdir() if p.is_dir()), key=lambda p: float(p.name)):
         f = d / fname
         if not f.exists():
             continue
+        names, rows = None, []
         for line in f.read_text().splitlines():
             if line.startswith("#"):
                 h = line[1:].split()
@@ -98,14 +147,24 @@ def dat(case, fo, fname):
                 for nm, p in zip(names, parts):
                     exp += [f"{nm}_{c}" for c in "xyz"] if p.startswith("(") else [nm]
                 names = exp
-            vals = line.replace("(", " ").replace(")", " ").split()
-            rows[float(vals[0])] = [float(v) for v in vals]
-    if not rows:
+            rows.append([float(v) for v in line.replace("(", " ").replace(")", " ").split()])
+        if rows:
+            n = len(rows[-1])
+            rows = [r for r in rows if len(r) == n]          # drop a half-written last line
+            if names is None or len(names) != n:
+                names = ["Time"] + [f"col{i}" for i in range(1, n)]
+            segs.append((names, rows))
+    if not segs:
         return None, None
-    arr = np.array([rows[k] for k in sorted(rows)])
-    if names is None or len(names) != arr.shape[1]:
-        names = ["Time"] + [f"col{i}" for i in range(1, arr.shape[1])]
-    return names, arr
+    names = max((s[0] for s in segs), key=len)
+    if any(s[0] != names and not set(s[0]) <= set(names) for s in segs):
+        names = segs[-1][0]                                  # incompatible headers: keep the last folder's
+    byt = {}
+    for nm, rows in segs:
+        idx = [nm.index(c) if c in nm else None for c in names]
+        for r in rows:
+            byt[r[0]] = [r[i] if i is not None else float("nan") for i in idx]
+    return names, np.array([byt[k] for k in sorted(byt)])
 
 
 def run_status(case):
@@ -219,7 +278,7 @@ def probes_ring_uz(case, t_end, win):
 def kla_estimate(case, tdir):
     """Volume-averaged kL a from the cell fields of time folder tdir (Higbie, Kolmogorov renewal)."""
     a_f, e_f = tdir / "alpha.air", tdir / "epsilon.water"
-    v_f = REPO / "cases" / "rung3_ambrBlades1p" / "3000" / "V"
+    v_f = case / "0" / "V"
     if not (a_f.exists() and e_f.exists() and v_f.exists()):
         return None
     alpha = np.atleast_1d(read_internal(a_f))
@@ -245,10 +304,130 @@ def latest_fields_dir(case):
     return None
 
 
+def gates(case, t_end, N):
+    """Phase C gate table (RUNG4_TWOWAY.md). Returns markdown lines."""
+    out = ["## Gates (RUNG4_TWOWAY.md Phase C)\n",
+           "| gate | criterion | value | pass | source |", "|---|---|---|---|---|"]
+    row = lambda g, c, v, ok, s: out.append(f"| {g} | {c} | {v} | {ok} | {s} |")
+    yes = lambda b: "**yes**" if b else "**NO**"
+    n_sp, sp = dat(case, "spargerGas", "surfaceFieldValue.dat")
+    n_t, tg = dat(case, "topGas", "surfaceFieldValue.dat")
+    n_m, tm = dat(case, "topGasMag", "surfaceFieldValue.dat")
+    qin = -sp[:, column(n_sp, "sum(alphaPhi.air)")].mean() if sp is not None else Q_SET
+    # G-top
+    if tg is not None and tm is not None:
+        k = min(len(tg), len(tm))
+        st_t = start_times(case, "topGas")
+        keep = keep_mask(tg[:k, 0], st_t)
+        infl = ((tm[:k, column(n_m, "sumMag(alphaPhi.air)")] - tg[:k, column(n_t, "sum(alphaPhi.air)")]) / 2)[keep]
+        water = np.abs(tg[keep_mask(tg[:, 0], st_t), column(n_t, "sum(alphaPhi.water)")])
+        row("G-top", f"air influx at top < {G_TOP_FRAC:.0%} of sparge rate; water flux ~ 0 (whole run after the first 2 ms)",
+            f"max air influx {infl.max():.2e} m^3/s ({infl.max() / Q_SET * 100:.3f} %); "
+            f"max water flux {water.max():.2e} m^3/s ({water.max() / Q_SET * 100:.3f} %)",
+            yes(infl.max() < G_TOP_FRAC * Q_SET and water.max() < G_TOP_FRAC * Q_SET), "topGas, topGasMag")
+    else:
+        row("G-top", "air influx < 1 % of sparge rate", "no topGas/topGasMag data", "NOT EVALUABLE", "")
+    # G-pump (revised 2026-11-20): blades-only F_z (pure-water reference, impeller*Split) > 0 and disc U_z < 0.
+    # Hub forces are logged, not gated: gas pockets under the hubs change them without any change in pumping.
+    msgs, hubs, ok, have = [], [], True, False
+    for imp in ("Lower", "Upper"):
+        ns, s = dat(case, f"impeller{imp}Split", "split.dat")
+        if s is not None:
+            have = True
+            k = keep_mask(s[:, 0], start_times(case, f"impeller{imp}Split"))
+            bmin = s[k, column(ns, "blades_Fz")].min()
+            hz = s[k, column(ns, "hub_Fz")]
+            msgs.append(f"min blades F_z {imp.lower()} {bmin:+.2e} N (from t = {s[0, 0]:.3f} s)")
+            hubs.append(f"hub F_z {imp.lower()} {hz.min():+.2e} to {hz.max():+.2e} N")
+            ok &= bmin > 0
+    for d in ("belowLowerDisc", "belowUpperDisc"):
+        nd, a = dat(case, d, "surfaceFieldValue.dat")
+        if a is not None:
+            umax = a[keep_mask(a[:, 0], start_times(case, d)), 3].max()
+            msgs.append(f"max disc U_z {d[5:10].lower()} {umax:+.4f} m/s")
+            ok &= umax < 0
+    if not have:
+        msgs.append("no blades-only record yet (impeller*Split starts at the 0.327 s restart; "
+                    "before it see results/rung4_fz_split.md)")
+    row("G-pump", "blades-only F_z > 0 (pure-water ref.) and disc U_z < 0, both impellers (whole run, "
+        "first 2 ms after each start skipped)", "; ".join(msgs), yes(ok and have), "impeller*Split, below*Disc")
+    if hubs:
+        row("hub forces (logged, not a gate)", "-", "; ".join(hubs), "-", "impeller*Split")
+    tr = torque_ratios(case, t_end, 0.5, N)
+    if tr:
+        warn = [imp for imp, (_, r) in tr.items() if abs(r - 1) > TORQUE_WARN]
+        row("torque check (warning only)", "per-impeller N_p within +-25 % of ungassed rung 3 L1, last 0.5 s",
+            "; ".join(f"{imp.lower()} N_p {v[0]:.4f} = {v[1]:.3f} x ungassed" for imp, v in tr.items()),
+            ("**WARNING**: " + ", ".join(warn)) if warn else "ok", "impeller*Forces (pure-water ref.)")
+    ng, hg = dat(case, "hubGas", "hubGas.dat")
+    if hg is not None:
+        row("gas pockets under hubs (logged)", "-",
+            f"latest t = {hg[-1, 0]:.3f} s: lower alpha_max {hg[-1, 1]:.3f}, V_gas {hg[-1, 2]:.2e} m^3; "
+            f"upper alpha_max {hg[-1, 3]:.3f}, V_gas {hg[-1, 4]:.2e} m^3", "-", "hubGas")
+    # G-arrive and G-balance
+    t_arr = None
+    if tg is not None:
+        qo = tg[:, column(n_t, "sum(alphaPhi.air)")]
+        hit = np.nonzero(qo > G_ARRIVE * qin)[0]
+        t_arr = tg[hit[0], 0] if len(hit) else None
+        row("G-arrive", "top outflow > 50 % of inflow", f"t = {t_arr:.3f} s" if t_arr is not None
+            else f"not yet (top outflow now {qo[-1] / qin * 100:.1f} % of inflow)",
+            "reached" if t_arr is not None else "not yet", "topGas, spargerGas")
+        if t_arr is not None and t_end - 0.5 >= t_arr:
+            m = tg[:, 0] >= t_end - 0.5
+            r = qo[m].mean() / qin
+            row("G-balance", "out/in within 8 %, last 0.5 s", f"out/in = {r:.3f}", yes(abs(r - 1) < G_BAL),
+                "topGas, spargerGas")
+        else:
+            row("G-balance", "out/in within 8 %, last 0.5 s", "needs 0.5 s after G-arrive", "NOT EVALUABLE", "")
+    # G-drift
+    n_a, ta = dat(case, "tankAverage", "volFieldValue.dat")
+    qty = {}
+    if ta is not None:
+        qty["holdup"] = (ta[:, 0], ta[:, column(n_a, "volAverage(alpha.air)")])
+        qty["mean eps"] = (ta[:, 0], ta[:, column(n_a, "volAverage(epsilon.water)")])
+    for imp in ("Lower", "Upper"):
+        nm, m = dat(case, f"impeller{imp}Forces", "moment.dat")
+        if m is not None:
+            qty[f"M_z {imp.lower()}"] = (m[:, 0], m[:, column(nm, "total_z")])
+    for w in (0.5, 2.0):
+        vals, ok, ev = [], True, True
+        for k, (t, y) in qty.items():
+            s = window_stats(t, y, t_end, w)
+            if s is None:
+                ev = False
+                break
+            vals.append(f"{k} {s['drift']:+.2f} %")
+            ok &= abs(s["drift"]) < G_DRIFT
+        row(f"G-drift ({w:g} s)", f"holdup, mean eps, M_z per impeller change < 5 % over the last {w:g} s "
+            "(second half vs first half)", "; ".join(vals) if ev else f"run shorter than {w:g} s",
+            yes(ok) if ev else "NOT EVALUABLE", "tankAverage, impeller*Forces")
+    # G-gassed
+    vals = []
+    for w in (2.0, 0.5):
+        nps = {}
+        for imp in ("Lower", "Upper"):
+            if f"M_z {imp.lower()}" in qty:
+                s = window_stats(*qty[f"M_z {imp.lower()}"], t_end, w)
+                if s:
+                    nps[imp] = 2 * math.pi * N * abs(s["mean"]) / (RHO_W * N**3 * D_IMP**5)
+        if len(nps) == 2:
+            tot = sum(nps.values())
+            vals = [f"lower {nps['Lower'] / RUNG3['Np_impellerLower']:.3f}",
+                    f"upper {nps['Upper'] / RUNG3['Np_impellerUpper']:.3f}",
+                    f"total {tot / RUNG3['Np_total']:.3f} (last {w:g} s)"]
+            break
+    row("G-gassed", f"gassed / ungassed N_p, same mesh ({RUNG3_MESH}); expect ~1",
+        "; ".join(vals) if vals else "run shorter than 0.5 s", "reported" if vals else "NOT EVALUABLE",
+        "impeller*Forces vs rung 3 L1 ladder rows")
+    out.append("")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("case", nargs="?", default=str(REPO / "cases" / "rung4_ambrBlades2p"))
-    ap.add_argument("--window", type=float, default=2.0, help="averaging window, s of simulated time")
+    ap.add_argument("--window", type=float, default=0.5, help="averaging window, s of simulated time")
     ap.add_argument("--out", default=str(REPO / "results" / "rung4_report.md"))
     ap.add_argument("--csv", nargs="?", const=str(REPO / "results" / "ladder.csv"))
     ap.add_argument("--figdir", help="figure folder (default results/figures/<case name>)")
@@ -285,6 +464,9 @@ def main():
     if wt["seconds"] and t_end > 0:
         md.append(f"Cost: {wt['seconds'] / t_end:,.0f} s wall per simulated second "
                   f"({wt['seconds'] / t_end / 3600:.1f} h/s).\n")
+
+    # ---------- gates ----------
+    md += gates(case, t_end, N)
 
     # ---------- convergence ----------
     md.append("## Convergence\n")
@@ -354,16 +536,30 @@ def main():
         fig_series(figdir / "Fz.png", {f"{k.lower()} impeller": v for k, v in fz.items()}, "F_z (N)",
                    "axial force of the fluid on each impeller (> 0 = pumps down)")
         md.append(f"![F_z]({rel(figdir / 'Fz.png').replace('results/', '')})\n")
-        md.append("| impeller | F_z mean (window) | min F_z after first 10 % | M_z mean | sign as rung 3 (M_z < 0) |"
-                  "\n|---|---|---|---|---|")
+        md.append("Blades-only F_z (`impeller*Split`, pure-water reference) is the pumping check. Total F_z includes "
+                  "the hub, which gas pockets under the hub can push negative without any change in pumping "
+                  "(results/rung4_fz_split.md), so it is reported but not judged.\n")
+        md.append("| impeller | F_z total incl. hub, mean (window) | blades-only F_z, mean (window) | "
+                  "min blades-only F_z after first 10 % | M_z mean | sign as rung 3 (M_z < 0) |"
+                  "\n|---|---|---|---|---|---|")
         for imp in fz:
             t, y = fz[imp]
             s = window_stats(t, y, t_end, win)
-            i0 = int(0.1 * len(t))
             sm = window_stats(*mz[imp], t_end, win)
             mmean = sm["mean"] if sm else mz[imp][1][len(t) // 2:].mean()
-            md.append(f"| {imp.lower()} | {fnum(s['mean'] if s else None, '+.3e')} N | {y[i0:].min():+.3e} N "
-                      f"({'> 0 OK' if y[i0:].min() > 0 else 'REVERSED'}) | {mmean:+.3e} N m | "
+            ns, sp = dat(case, f"impeller{imp}Split", "split.dat")
+            if sp is not None:
+                tb, yb = sp[:, 0], sp[:, column(ns, "blades_Fz")]
+                keep = keep_mask(tb, start_times(case, f"impeller{imp}Split"))
+                tb, yb = tb[keep], yb[keep]
+                sb = window_stats(tb, yb, t_end, win)
+                i0 = int(0.1 * len(tb))
+                bmin = yb[i0:].min()
+                bcol = (f"{fnum(sb['mean'] if sb else None, '+.3e')} N | {bmin:+.3e} N "
+                        f"({'> 0 OK' if bmin > 0 else 'REVERSED'})")
+            else:
+                bcol = "n/a | n/a (no impeller*Split record)"
+            md.append(f"| {imp.lower()} | {fnum(s['mean'] if s else None, '+.3e')} N | {bcol} | {mmean:+.3e} N m | "
                       f"{'yes' if mmean < 0 else 'NO'} |")
         md.append("")
     disc = {}
@@ -404,12 +600,12 @@ def main():
             nps[imp] = 2 * math.pi * N * abs(s["mean"]) / (RHO_W * N**3 * D_IMP**5)
     if len(nps) == 2:
         tot = sum(nps.values())
-        md.append("| | gassed N_p (CFD, rung 4) | ungassed N_p (rung 3, L2) | change | vs 1.34 (total) |\n"
+        md.append("| | gassed N_p (CFD, rung 4) | ungassed N_p (rung 3, L1, same mesh) | gassed/ungassed | vs 1.34 (total) |\n"
                   "|---|---|---|---|---|")
         for imp in ("Lower", "Upper"):
             r3 = RUNG3[f"Np_impeller{imp}"]
-            md.append(f"| {imp.lower()} | {nps[imp]:.4f} | {r3:.4f} | {(nps[imp] / r3 - 1) * 100:+.1f} % | - |")
-        md.append(f"| **total** | **{tot:.4f}** | {RUNG3['Np_total']:.4f} | {(tot / RUNG3['Np_total'] - 1) * 100:+.1f} % "
+            md.append(f"| {imp.lower()} | {nps[imp]:.4f} | {r3:.4f} | {nps[imp] / r3:.3f} | - |")
+        md.append(f"| **total** | **{tot:.4f}** | {RUNG3['Np_total']:.4f} | {tot / RUNG3['Np_total']:.3f} "
                   f"| {(tot / NP_REF_TOTAL - 1) * 100:+.1f} % |\n")
         md.append(f"N_p = 2 pi N |M_z| / (rho N^3 D^5), rho = {RHO_W:g} kg/m^3 (water), D = {D_IMP} m, "
                   f"M_z averaged over the last {win:g} s.\n")
@@ -443,7 +639,7 @@ def main():
         md.append("NOT EVALUABLE: no reconstructed time folder with alpha.air and epsilon.water.\n")
 
     # ---------- ladder ----------
-    common = dict(mesh="rung 3 L2 (blade level 2)", n_cells=n_cells(case), iterations=st["steps"],
+    common = dict(mesh=RUNG3_MESH, n_cells=n_cells(case), iterations=st["steps"],
                   avg_window=f"{max(t_end - win, 0):.3g}-{t_end:.3g} s", rpm=f"{rpm:.0f}")
     prov = "PROVISIONAL (MRF energy artifact)"
     if len(nps) == 2:

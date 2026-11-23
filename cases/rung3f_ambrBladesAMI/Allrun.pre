@@ -1,0 +1,22 @@
+#!/bin/sh
+# RUNG 3f preparation (on the Mac, before packaging). Run with:  openfoam ./Allrun.pre
+#   1. mesh: the Phase 1 mesh (mesh/, Allmesh there) -> rotor faceZones to cyclicAMI pairs (createBaffles), split
+#      the baffle points so the rotors can move (mergeOrSplitBaffles -split, as the v2606 mixerVesselAMI tutorial)
+#   2. 0/: 0.orig BCs + internal fields copied from the converged rung 3e solution (same cells, same order)
+#   3. decomposePar for 6 ranks (system/decomposeParDict, hierarchical), so the Windows PC need not decompose
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+E=../rung3e_conformingMRF
+
+[ -f mesh/constant/polyMesh/faces ] || (cd mesh && ./Allmesh) || exit 1
+rm -rf constant/polyMesh 0 processor* log.createBaffles log.mergeOrSplitBaffles log.checkMesh log.decomposePar
+cp -r mesh/constant/polyMesh constant/ && rm -rf constant/polyMesh/sets
+runApplication createBaffles -dict system/createBafflesDict.AMI -overwrite || exit 1
+runApplication mergeOrSplitBaffles -split -overwrite || exit 1
+runApplication checkMesh || exit 1                       # also prints the AMI weights
+cp -r 0.orig 0
+src=$(ls -d $E/[1-9]* 2>/dev/null | sort -t/ -k3 -g | tail -1)
+[ -n "$src" ] || { echo "no converged rung 3e solution in $E"; exit 1; }
+python3 ../../scripts/copy_internal_fields.py "$src" . > log.copyFields 2>&1 || { cat log.copyFields; exit 1; }
+echo "initial fields from $src" >> log.copyFields
+runApplication decomposePar -force || exit 1
