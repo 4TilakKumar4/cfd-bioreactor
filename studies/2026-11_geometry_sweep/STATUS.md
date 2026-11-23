@@ -1,21 +1,23 @@
 # Status: studies/2026-11_geometry_sweep
 
-_Updated 2026-11-22 21:45_
+_Updated 2026-11-23 12:30_
 
 ## Running
-- **Isolation test B continued 1.0 -> 2.8 s** (user 2026-11-22 evening; started 21:28; watcher on; ~5 h at ~9,900 s wall per
-  simulated s, expected ~02:30-03:30). `scripts/chain_isolationB_ext.sh` (pid logs/chain_isolationB_ext.pid) then reconstructs,
-  runs flowmon and regenerates results/twophase_isolation.md (stability and offset section), and sends a phone message.
+- Nothing. Queue empty.
 
-- **Queued: impeller-height sensitivity test 17/47 mm** (user 2026-11-22 ~22:00; `scripts/chain_z17_ami.sh`, pid
-  logs/chain_z17_ami.pid). Starts when the B chain has ended (~02:00): build + mesh + steady MRF (~40 min) -> AMI case (writeInterval
-  0.5 s, purgeWrite 0, flow monitors shifted with the impellers: config/flowPattern_v2_z17_47) -> 0.1 s cost test -> phone message with
-  the estimate; goes ahead only if the expected finish (settle 6.6 s as at 24/54 + tracer to the 12 s cap) is before 2026-11-23 15:00
-  (at the 24/54 cost: ~13:00; worst case if the settle also hits its 12 s cap ~15:40) -> settle (2 %, cap 12 s) -> tracer (cap 12 s,
-  2 s hold) -> results/ami_heights_sensitivity.md (side by side with 24/54; labelled a sensitivity test, not a geometry estimate).
-  Code: geometry_v2.py V2_ZIMP / set_zimp / flow_pattern_file; build_case_v2.py --zimp; mesh_v2.py reads zimp from case.json;
-  build_ami_v2.py --write-interval. Regression: a 24/54 rebuild is identical to the original candidate (cases/_buildtest/, test only;
-  can be removed). Cancel before it starts: `kill $(cat logs/chain_z17_ami.pid)`.
+## Finished 2026-11-23
+- **Impeller-height sensitivity test 17/47 mm** (`scripts/chain_z17_ami.sh`; steady 01:50-02:14, AMI 02:17-12:10; cost
+  2,005 s wall per simulated s). Report `results/ami_heights_sensitivity.md` (a sensitivity test, not a geometry estimate;
+  PROVISIONAL); 4 ladder rows (rungG_candidateAMI_z17_47). 17/47 vs 24/54 mm:
+  - steady N_p 1.201 vs 1.337 (-10 %); discharge lower 39° vs 64°; M 0.875 vs 0.872;
+  - AMI settled at 6.15 s; N_p after settling 1.376 vs 1.512 (-9 %; vs 1.34 +2.7 %, vs 1.47 -6.4 %; trend +0.16 %/s over 10.6 s);
+  - M snapshots mean 0.746 vs 0.820, below 0.8 in 70 % vs 33 % of snapshots; torque-M r -0.68 vs -0.74 per revolution;
+  - theta95 volume 8.48 / 8.82 s vs 8.57 / 8.94 s (Sc_t 0.7 / 0.9; reference 4.4 s); probes floor 7.08 vs 9.40, between
+    5.68 vs 6.89, surface 8.62 vs 8.83 s. Tracer stopped on the mixing rule (all values held >= 2 s) at 10.8 s.
+  - The report step first failed (case.foam missing; error log row 2026-11-23 12:20); fixed and rerun 12:19.
+- **Isolation test B to 2.8 s** (01:47): standard k-epsilon stays stable (N_p, nu_t, k change < 0.5 % 1.8-2.0 -> 2.6-2.8 s;
+  M 0.97-0.98); the offset against rung 3t persists (-7.7 % first revolution, -9.0 % at 2.6-2.8 s). results/twophase_isolation.md.
+- `cases/_buildtest/` (two test builds for the 17/47 code, 20 MB) removed 2026-11-23 on your word.
 
 ## Finished 2026-11-22 afternoon/evening
 - AMI tracer rerun (17:21): report `results/ami_candidate_report.md` (conditional on the 24/54 mm heights); ladder rows added;

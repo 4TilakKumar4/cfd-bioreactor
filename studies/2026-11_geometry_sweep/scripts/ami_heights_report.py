@@ -119,6 +119,7 @@ def analyse(label, c):
     # fields
     L.load_case = load_decomposed
     L.set_heights(*c["zimp"])
+    (ami / "case.foam").touch(exist_ok=True)              # reader marker; build_ami_v2 does not create it
     r0 = pv.POpenFOAMReader(str(ami / "case.foam"))
     r0.case_type = "decomposed"
     rows = []
