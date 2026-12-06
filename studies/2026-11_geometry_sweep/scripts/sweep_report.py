@@ -104,7 +104,9 @@ def main():
     FIG.mkdir(parents=True, exist_ok=True)
     import os
     csv_path = Path(os.environ["SWEEP_CSV"]) if (test and os.environ.get("SWEEP_CSV")) else ST / "results" / "blade_sweep.csv"
-    rows = list(csv.DictReader(open(csv_path)))
+    allrows = list(csv.DictReader(open(csv_path)))
+    rows = [r for r in allrows if r.get("height_mm", "") in ("", "24")]          # 24/54 mm sweep only (17/47 rows kept on write-back)
+    other = [r for r in allrows if not (r.get("height_mm", "") in ("", "24"))]
     mq = {r["case"]: r for r in csv.DictReader(open(ST / "results" / "mesh_quality.csv"))}
     # 1. sanity pass
     san = []
@@ -123,9 +125,9 @@ def main():
         san.append((r["id"], c["status"], c["fails"], c["marks"]))
     if not test:
         with open(ST / "results" / "blade_sweep.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w = csv.DictWriter(f, fieldnames=list(allrows[0].keys()))
             w.writeheader()
-            w.writerows(rows)
+            w.writerows(rows + other)
     ok = [r for r in rows if r["checks_status"] in ("OK", "OK-WARN")]
     X = np.array([[float(r["theta"]), float(r["t_mm"]), float(r["w"])] for r in ok])
     y = np.array([float(r["Np_total"]) for r in ok])

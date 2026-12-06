@@ -1,0 +1,48 @@
+{
+ "time": "2026-12-04 19:25",
+ "rule": "pass: |err| <= 10 % vs 1.58 (no probe) and vs 2.12 (probe); stop C/D/F if the better outline is beyond 20 % on either",
+ "outlines": {
+  "ellipse": {
+   "noprobe": {
+    "Np": 1.414188493309541,
+    "status": "OK",
+    "trusted": true,
+    "err_pct": -10.49439915762399
+   },
+   "probe": {
+    "Np": 1.4342063704318035,
+    "status": "OK",
+    "trusted": true,
+    "err_pct": -32.34875611170739
+   },
+   "complete": true,
+   "max_abs_err": 32.34875611170739,
+   "mean_abs_err": 21.421577634665688,
+   "passes": false,
+   "within20": false
+  },
+  "segment": {
+   "noprobe": {
+    "Np": 1.6771803617570946,
+    "status": "OK",
+    "trusted": true,
+    "err_pct": 6.150655807411054
+   },
+   "probe": {
+    "Np": 1.6862843217419536,
+    "status": "OK",
+    "trusted": true,
+    "err_pct": -20.45828671028521
+   },
+   "complete": true,
+   "max_abs_err": 20.45828671028521,
+   "mean_abs_err": 13.304471258848132,
+   "passes": false,
+   "within20": false
+  }
+ },
+ "chosen": "segment",
+ "decision": "STOP C, D, F: no outline within 20 % (or no trusted results); only E runs",
+ "stop": true,
+ "flag": "power gate failed: best outline 'segment' 20.5 % off"
+}

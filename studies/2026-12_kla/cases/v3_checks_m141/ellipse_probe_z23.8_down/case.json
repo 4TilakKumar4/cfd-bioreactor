@@ -1,0 +1,108 @@
+{
+ "label": "v3 ellipse_probe_z23.8_down: 250 mL, 441 rpm, mesh 1.41",
+ "blades": "ear_v3",
+ "planform": "ellipse",
+ "probe": true,
+ "pump": "down",
+ "D": 0.0262,
+ "W": 0.0118,
+ "alpha": 30,
+ "hardware": [
+  "shaft",
+  "boss",
+  "sparge",
+  "phProbe"
+ ],
+ "r_out": 0.008,
+ "mesh_scale": 1.41,
+ "zone_r": 0.016,
+ "zimp": [
+  0.0238,
+  0.0538
+ ],
+ "fill_mL": 250.0,
+ "single_impeller": false,
+ "theta": 30,
+ "t": 0.0015,
+ "w": 0.8016001446048353,
+ "rpm": 441,
+ "omega": 46.18141200776996,
+ "nu": 6.96e-07,
+ "rho": 993.3,
+ "derived": {
+  "H": 0.08440147669190015,
+  "V_frustum": 0.0002529,
+  "W": 0.0118,
+  "chord": 0.021001923788646685,
+  "worst_half": 0.0059,
+  "lowest_blade": 0.017900000000000003,
+  "highest_blade": 0.0597,
+  "zone_lower": [
+   0.0164,
+   0.031200000000000002
+  ],
+  "zone_upper": [
+   0.0464,
+   0.061200000000000004
+  ],
+  "zone_r": 0.016,
+  "z_out": 0.013650000000000002,
+  "z_bend": 0.013650000000000002,
+  "tube_top": 0.015150000000000002,
+  "surface_clearance": 0.023201476691900147,
+  "gap_between_zones": 0.015199999999999995,
+  "probe_tip": 0.03798066451135507,
+  "probe_r_clear": 0.0034999999999999996
+ },
+ "blade_report": {
+  "stl_closed": [
+   true,
+   true,
+   true
+  ],
+  "planform": "ellipse",
+  "alpha": 30,
+  "t_mm": 1.5,
+  "W_mm": 11.799999999999999,
+  "D_mm": 26.200000000000003,
+  "chord_mm": 21.001923788646685,
+  "chord_over_D": 0.8016001446048353,
+  "root_half_width_mm": 1.2010007619446,
+  "root_chord_mm": 2.4020015238892,
+  "r_root_mm": 2.0,
+  "r_m_mm": 3.0,
+  "R_tip_mm": 13.085668386078206,
+  "swept_r_mm": 13.100000000000001,
+  "area_mm2": 180.5853973476491,
+  "a_tip_mm": 10.085668386078206,
+  "impellerLower_zmin_mm": 17.900000000000002,
+  "impellerUpper_zmin_mm": 47.9,
+  "impellerLower_zmax_mm": 29.7,
+  "impellerUpper_zmax_mm": 59.7,
+  "impellerLower_rmax_mm": 13.100000000000001,
+  "impellerUpper_rmax_mm": 13.100000000000001,
+  "vertical_extent_mm": 11.799999999999997,
+  "gap_blade_blade_mm": 1.5957962302148454,
+  "gap_blade_blade_at": {
+   "rho_mm": 3.182922738845854,
+   "dz_mm": 0.522554310998645
+  },
+  "blade_points_inside_shaft": 0,
+  "gap_blade_shaft_mm": 0.5000703368959535,
+  "gap_blade_shaft_beyond_hub_height_mm": 1.6043984991680431,
+  "root_inside_hub": true,
+  "root_rmax_mm": 2.4499999999999997,
+  "root_dz_max_mm": 1.2500194338106279,
+  "zone_radial_clearance_mm": 2.900020610206307,
+  "blades": "v3 elephant ear (ellipse)",
+  "blade_phase_deg": 0.0
+ },
+ "hardware_report": [
+  "shaft r 2.0 mm, z -1 .. 87.40 mm; boss cone r 6 mm, h 10 mm; hubs r 2.5 mm x 5 mm",
+  "rotor zones r 16 mm: lower z 16.40-31.20, upper z 46.40-61.20 mm",
+  "sparge outlet centre radius r_out = 8.0 mm",
+  "sparge tube: outlet centre z 13.65 mm at r 8.0 mm; highest tube point under the zone footprint z 15.150 mm -> clearance 1.250 mm (need >= 1.0); radial clearance of the parts beside the zones 8.49 mm; tube r range 6.50-27.50 mm",
+  "pH probe: d 5.0 mm, axis r 22.0 mm, azimuth 135 deg, tip z 37.98 mm (0.45 H_L, H_L 84.40 mm), top z 88.40 mm; clearance to the rotor zones 3.50 mm (need >= 1.0); to the wall 6.29 mm at the tip; to the nearest baffle plane 13.06 mm",
+  "wrote STLs to /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks_m141/ellipse_probe_z23.8_down/constant/triSurface"
+ ]
+}

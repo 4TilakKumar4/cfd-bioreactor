@@ -31,8 +31,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts" / "post"))
 import geometry_v2 as G  # noqa: E402
 from build_case_v2 import hdr  # noqa: E402
+from foamio import read_field_text  # noqa: E402
 
 SC, SCT = 700.0, (0.7, 0.9)
 PROBES = {"floor_DO": (0.020, 135, 0.0015), "between_impellers": (0.008, 0, 0.039), "surface_wall": (None, 225, None)}
@@ -68,7 +70,7 @@ def setup(case, tend):
     z0 = tr / "0"
     z0.mkdir()
     for f in ("U", "nut", "phi"):
-        t = (td / f).read_text()
+        t = read_field_text(td / f)
         # boundary values: keep the converged ones (MRF wall velocities); the field is frozen
         t = t.replace('location    "%s";' % td.name, 'location    "0";')
         if f == "nut":      # frozen: wall functions would need a turbulence model; keep their converged values

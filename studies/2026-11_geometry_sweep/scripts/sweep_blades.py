@@ -36,12 +36,14 @@ SW = ST / "cases" / "sweep"
 CSV = ST / "results" / "blade_sweep.csv"
 ERR = ST / "logs" / "error_log.md"
 RUN = ST / "logs" / "run_log.md"
-COLS = ("id theta t_mm w r_out_mm H_mm V_liquid_mL cells mesh_flag Np_lower Np_upper Np_total P_shaft_mW P_eps_mW P_ratio M_streamfunction "
+COLS = ("id theta t_mm w height_mm r_out_mm H_mm V_liquid_mL cells mesh_flag Np_lower Np_upper Np_total P_shaft_mW P_eps_mW P_ratio M_streamfunction "
         "M_disc_v2 disch_lower_deg disch_upper_deg Np_shaft wall_time_h iterations converged checks_status notes").split()
 LOCK = threading.Lock()
 DEADLINE = None       # datetime: no new case starts after it (user: nothing new after 09:30)
 R_OUT = None          # sparge outlet radius (m) for all sweep cases; None = config (8 mm, B2 hardware)
 ERRCOUNT = {}
+ZIMP = None           # impeller centres (m) for --zimp (17/47 mm sweep, user 2026-12-03); None = config 24/54 mm
+WATCH = False         # --watch: a watcher with phone alerts on every case (user 2026-12-03)
 STOP = threading.Event()
 
 
@@ -70,8 +72,10 @@ def error(case_id, err, cls):
 def write_row(row):
     with LOCK:
         old = list(csv.DictReader(open(CSV))) if CSV.exists() else []
+        for r in old:
+            r["height_mm"] = r.get("height_mm") or "24"          # rows from before the column (all 24/54 mm)
         old = [r for r in old if r["id"] != row["id"]] + [row]
-        old.sort(key=lambda r: (float(r["t_mm"]), float(r["w"]), float(r["theta"])))
+        old.sort(key=lambda r: (-float(r["height_mm"] or 24), float(r["t_mm"]), float(r["w"]), float(r["theta"])))
         with open(CSV, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=COLS)
             w.writeheader()
@@ -83,10 +87,14 @@ def run(cmd, cwd, log):
         return subprocess.run(cmd, cwd=cwd, stdout=f, stderr=subprocess.STDOUT).returncode
 
 
+def ztag():
+    return f"z{ZIMP[0]*1e3:g}_{ZIMP[1]*1e3:g}" if ZIMP else ""
+
+
 def one(th, t, w):
-    i = cid(th, t, w)
-    case = SW / i
-    row = dict(id=i, theta=th, t_mm=t * 1e3, w=w)
+    i = cid(th, t, w) + (f"_{ztag()}" if ZIMP else "")       # CSV / mesh_quality id; the folder name stays cid
+    case = (ST / "cases" / f"sweep_{ztag()}" if ZIMP else SW) / cid(th, t, w)
+    row = dict(id=i, theta=th, t_mm=t * 1e3, w=w, height_mm=f"{ZIMP[0]*1e3:g}" if ZIMP else "24")
     t0 = time.time()
     if STOP.is_set():
         return i, "not started (sweep stopped)"
@@ -97,7 +105,8 @@ def one(th, t, w):
     say(f"{i}: build + mesh")
     r = subprocess.run([sys.executable, str(ST / "scripts" / "build_case_v2.py"), "--case", str(case), "--blades", "ear",
                         "--theta", str(th), "--t", str(t), "--w", str(w), "--label", f"sweep {i}"]
-                       + (["--r-out", str(R_OUT)] if R_OUT is not None else []), capture_output=True, text=True)
+                       + (["--r-out", str(R_OUT)] if R_OUT is not None else [])
+                       + (["--zimp", repr(ZIMP[0]), repr(ZIMP[1])] if ZIMP else []), capture_output=True, text=True)
     if r.returncode:
         error(i, f"build failed: {r.stderr.strip().splitlines()[-1] if r.stderr.strip() else r.returncode}", "build")
         write_row({**row, "checks_status": "FAILED", "notes": "build failed"})
@@ -126,12 +135,29 @@ def one(th, t, w):
         write_row({**row, "checks_status": "FAILED", "notes": f"mesh {flag}: {reason}"})
         return i, "mesh FAIL"
     say(f"{i}: mesh {flag} ({row['cells']} cells); solving")
+    token = watcher = None
+    if WATCH:                                              # driver token: the watcher's "finished" alert comes after the checks
+        token = subprocess.Popen(["sleep", "86400"])
+        (case / ".driver.pid").write_text(str(token.pid))
+        watcher = subprocess.Popen([sys.executable, "-u", str(ST / "scripts" / "watch_run.py"), str(case), "--driver-pid",
+                                    str(case / ".driver.pid"), "--interval", "60"], stdout=open(case / "watch.out", "w"),
+                                   stderr=subprocess.STDOUT)
+
+    def stop_watch():
+        if token:
+            token.kill()
+            try:
+                watcher.wait(timeout=600)
+            except subprocess.TimeoutExpired:
+                watcher.kill()
     if run(["openfoam", "./Allrun"], case, case / "run.out"):
         error(i, "Allrun failed (see run.out, log.simpleFoam)", "solve")
         write_row({**row, "checks_status": "FAILED", "notes": "solver failed"})
+        stop_watch()
         return i, "solve failed"
     run([sys.executable, str(ST / "scripts" / "mesh_quality_v2.py"), str(case), "--id", i, "--yplus"], ST, case / "mesh_quality.out")
     run([sys.executable, str(ST / "scripts" / "check_case_v2.py"), str(case), "--id", i], ST, case / "checks.out")
+    threading.Thread(target=stop_watch, daemon=True).start()
     c = json.loads((case / "checks.json").read_text())
     conv_ok = all(v < 0.5 for v in c["convergence_pct"].values())
     row.update(Np_lower=round(c["Np_lower"], 5), Np_upper=round(c["Np_upper"], 5), Np_total=round(c["Np_total"], 5),
@@ -161,20 +187,28 @@ def main():
     ap.add_argument("--extra", nargs="*", metavar="TH:TMM:W",
                     help="run these (theta deg, t mm, w/D) instead of the configured levels, e.g. 45:1.2:0.15 "
                          "(extension cases requested by the user; the config levels stay unchanged)")
+    ap.add_argument("--zimp", nargs=2, type=float, metavar=("ZL", "ZU"),
+                    help="impeller centres, m (17/47 mm sweep: 0.017 0.047): folder cases/sweep_z17_47, ids <id>_z17_47, height_mm 17")
+    ap.add_argument("--watch", action="store_true", help="watcher with phone alerts on every case")
+    ap.add_argument("--add", nargs="*", metavar="TH:TMM:W", help="like --extra, but appended to the configured levels")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     lev = G.CFG["blades_ear"]
     combos = [(th, t, w) for t in lev["t"]["levels"] for w in lev["w_over_D"]["levels"] for th in lev["theta_deg"]["levels"]]
     if a.extra:
         combos = [(float(x.split(":")[0]), float(x.split(":")[1]) * 1e-3, float(x.split(":")[2])) for x in a.extra]
+    if a.add:                                            # appended to the configured levels (one batch: 36 + 3)
+        combos += [(float(x.split(":")[0]), float(x.split(":")[1]) * 1e-3, float(x.split(":")[2])) for x in a.add]
     if a.only:
         combos = [c for c in combos if cid(*c) in a.only]
     if a.skip:
         combos = combos[a.skip:]
     if a.first:
         combos = combos[:a.first]
-    global R_OUT, DEADLINE
+    global R_OUT, DEADLINE, ZIMP, WATCH
     R_OUT = a.r_out
+    ZIMP = a.zimp
+    WATCH = a.watch
     if a.deadline:
         from datetime import timedelta
         hh, mm = map(int, a.deadline.split(":"))
@@ -185,8 +219,8 @@ def main():
     print(f"{len(combos)} cases, {a.jobs} jobs:", ", ".join(cid(*c) for c in combos))
     if a.dry_run:
         return
-    SW.mkdir(parents=True, exist_ok=True)
-    say(f"sweep: start {len(combos)} cases, {a.jobs} serial jobs side by side, sparge outlet r = "
+    (ST / "cases" / f"sweep_{ztag()}" if ZIMP else SW).mkdir(parents=True, exist_ok=True)
+    say(f"sweep: start {len(combos)} cases{' at impeller heights ' + ztag() if ZIMP else ''}, {a.jobs} serial jobs side by side, sparge outlet r = "
         f"{(a.r_out if a.r_out is not None else G.v('sparge_tube.r_out')) * 1e3:.0f} mm")
     with ThreadPoolExecutor(max_workers=a.jobs) as ex:
         futs = [ex.submit(one, *c) for c in combos]

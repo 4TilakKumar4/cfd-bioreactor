@@ -204,6 +204,8 @@ def main():
     ap.add_argument("--zone-half", type=float, help="rotor zones = impeller centre +- this, m (bridge control B2b_zones: 0.008 as rung 3e); default: the fixed study zones")
     ap.add_argument("--zimp", nargs=2, type=float, metavar=("ZL", "ZU"),
                     help="impeller centres, m (sensitivity test, user 2026-11-22: 0.017 0.047); zones, tube and monitors move with them")
+    ap.add_argument("--zone-r", type=float, help="rotor-zone radius, m (sensitivity 2026-12-03: 0.0195 = 1.5 D); default config 16 mm")
+    ap.add_argument("--blade-phase", type=float, default=0.0, help="turn both impellers' blades about +z by this, deg (frozen-rotor position; ear blades)")
     ap.add_argument("--pbt-hubs", action="store_true", help="keep make_pbt_stl's hubs (r 2.5 mm, height = blade width W, as rung 3e) instead of the 5 mm collars (old blades only)")
     a = ap.parse_args()
     case = Path(a.case).resolve()
@@ -212,6 +214,8 @@ def main():
     check_r3e_initial()
     if a.zimp:
         G.set_zimp(a.zimp)                                   # here and (V2_ZIMP) in the STL / blockMesh subprocesses
+    if a.zone_r:
+        os.environ["V2_ZONE_R"] = repr(a.zone_r)            # read by geometry_v2.derived() here and in make_hardware_stl_v2.py
     if a.zone_half:
         os.environ["V2_ZONE_HALF"] = repr(a.zone_half)      # read by geometry_v2.derived() here and in make_hardware_stl_v2.py
     if a.pbt_hubs and a.blades != "old":
@@ -248,8 +252,10 @@ def main():
     else:
         from make_elephant_ear_stl import make
         rep, _, _ = make(tri, a.theta, a.t, a.w, z=G.v("impeller.z")[:1] if a.no_upper else None,
-                         names=("impellerLower",) if a.no_upper else ("impellerLower", "impellerUpper"))
+                         names=("impellerLower",) if a.no_upper else ("impellerLower", "impellerUpper"),
+                         phase=math.radians(a.blade_phase))
         rep["blades"] = "elephant ear"
+        rep["blade_phase_deg"] = a.blade_phase
     hw = tuple(h for h, off in (("shaft", a.no_shaft), ("boss", a.no_boss), ("sparge", a.no_tube)) if not off)
     hargs = [f for f, off in (("--no-shaft", a.no_shaft), ("--no-boss", a.no_boss), ("--no-tube", a.no_tube)) if off]
     if a.r_out is not None:

@@ -21,7 +21,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from foamio import column, read_dat_named, read_internal, time_dirs  # noqa: E402
+from foamio import column, field_exists, read_dat_named, read_field_text, read_internal, time_dirs  # noqa: E402
 
 RHO = 1000.0
 
@@ -65,7 +65,7 @@ def wall_cells(case):
 
 
 def read_vectors(path):
-    txt = Path(path).read_text()
+    txt = read_field_text(path)
     m = re.search(r"internalField\s+nonuniform\s+List<vector>\s*\n?\s*(\d+)\s*\(", txt)
     if m is None:                                       # uniform (x y z)
         u = re.search(r"internalField\s+uniform\s+\(([^)]*)\)", txt).group(1).split()
@@ -89,7 +89,7 @@ def energy(case, time=None, V=None, zones=None, window=0.2, t0=None, t1=None):
     case = Path(case)
     td = case / time if time else time_dirs(case)[-1]
     td = Path(td)
-    Vf = next((p for p in (td / "V", case / "0" / "V", Path(V) if V else None) if p and p.exists()), None)
+    Vf = next((p for p in (td / "V", case / "0" / "V", Path(V) if V else None) if p and field_exists(p)), None)
     if Vf is None:
         raise SystemExit(f"no cell volumes for {case} (write them: postProcess -latestTime -func writeCellVolumes)")
     Vol = read_internal(Vf)

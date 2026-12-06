@@ -96,7 +96,7 @@ def derived():
         h = float(os.environ["V2_ZONE_HALF"])  # the tube position stays tied to the standard zones above
         z_lo, z_up = (zl - h, zl + h), (zu - h, zu + h)
     return dict(H=H, V_frustum=frustum_volume(H), worst_half=half, lowest_blade=zl - half, highest_blade=zu + half,
-                zone_lower=z_lo, zone_upper=z_up, zone_r=v("rotor_zones.r"), z_out=z_out, z_bend=z_out,
+                zone_lower=z_lo, zone_upper=z_up, zone_r=float(os.environ.get("V2_ZONE_R") or v("rotor_zones.r")), z_out=z_out, z_bend=z_out,
                 tube_top=z_out + tube["od"]["value"] / 2, surface_clearance=H - z_up[1],
                 gap_between_zones=z_up[0] - z_lo[1])
 

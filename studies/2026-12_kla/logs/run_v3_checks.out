@@ -1,0 +1,96 @@
+2026-12-04 18:37:54  v3 checks: start: 12 steady cases + 4 tracers, 4 jobs at a time
+2026-12-04 18:40:15  v3 checks: segment_noprobe_z23.8_down: final H = 84.739 mm, liquid 249.9864 mL (-0.005 %) (rc 0)
+2026-12-04 18:40:16  v3 checks: ellipse_noprobe_z23.8_down: final H = 84.686 mm, liquid 249.9875 mL (-0.005 %) (rc 0)
+2026-12-04 18:40:24  v3 checks: ellipse_probe_z23.8_down: final H = 84.974 mm, liquid 249.9825 mL (-0.007 %) (rc 0)
+2026-12-04 18:40:25  v3 checks: segment_noprobe_z23.8_down: mesh PASS  (343546 cells)
+2026-12-04 18:40:25  v3 checks: segment_noprobe_z23.8_down: solving (3000 iterations)
+2026-12-04 18:40:25  v3 checks: segment_probe_z23.8_down: final H = 85.027 mm, liquid 249.9809 mL (-0.008 %) (rc 0)
+2026-12-04 18:40:26  v3 checks: ellipse_noprobe_z23.8_down: mesh PASS  (336498 cells)
+2026-12-04 18:40:26  v3 checks: ellipse_noprobe_z23.8_down: solving (3000 iterations)
+2026-12-04 18:40:39  v3 checks: ellipse_probe_z23.8_down: mesh PASS  (367076 cells)
+2026-12-04 18:40:39  v3 checks: ellipse_probe_z23.8_down: solving (3000 iterations)
+2026-12-04 18:40:40  v3 checks: segment_probe_z23.8_down: mesh PASS  (373182 cells)
+2026-12-04 18:40:40  v3 checks: segment_probe_z23.8_down: solving (3000 iterations)
+2026-12-04 19:19:50  v3 checks: segment_noprobe_z23.8_down: OK, N_p 1.677 (lower 0.959, upper 0.718), P_eps/P_shaft 0.64, discharge lower 60 deg, 0.70 h
+2026-12-04 19:20:20  v3 checks: ellipse_noprobe_z23.8_down: OK, N_p 1.414 (lower 0.789, upper 0.625), P_eps/P_shaft 0.66, discharge lower 58 deg, 0.71 h
+2026-12-04 19:22:07  v3 checks: ellipse_noprobe_z23.8_up: final H = 84.686 mm, liquid 249.9875 mL (-0.005 %) (rc 0)
+2026-12-04 19:22:16  v3 checks: ellipse_noprobe_z23.8_up: mesh PASS  (336498 cells)
+2026-12-04 19:22:16  v3 checks: ellipse_noprobe_z23.8_up: solving (3000 iterations)
+2026-12-04 19:22:45  v3 checks: ellipse_probe_z23.8_up: final H = 84.974 mm, liquid 249.9825 mL (-0.007 %) (rc 0)
+2026-12-04 19:22:57  v3 checks: ellipse_probe_z23.8_up: mesh PASS  (367076 cells)
+2026-12-04 19:22:57  v3 checks: ellipse_probe_z23.8_up: solving (3000 iterations)
+2026-12-04 19:24:06  v3 checks: ellipse_probe_z23.8_down: OK, N_p 1.434 (lower 0.800, upper 0.634), P_eps/P_shaft 0.66, discharge lower 58 deg, 0.77 h
+2026-12-04 19:25:02  v3 checks: segment_probe_z23.8_down: OK, N_p 1.686 (lower 0.961, upper 0.725), P_eps/P_shaft 0.64, discharge lower 60 deg, 0.79 h
+2026-12-04 19:26:27  v3 checks: segment_noprobe_z23.8_up: final H = 84.739 mm, liquid 249.9864 mL (-0.005 %) (rc 0)
+2026-12-04 19:26:38  v3 checks: segment_noprobe_z23.8_up: mesh PASS  (343546 cells)
+2026-12-04 19:26:38  v3 checks: segment_noprobe_z23.8_up: solving (3000 iterations)
+2026-12-04 19:27:40  v3 checks: segment_probe_z23.8_up: final H = 85.027 mm, liquid 249.9809 mL (-0.008 %) (rc 0)
+2026-12-04 19:27:53  v3 checks: segment_probe_z23.8_up: mesh PASS  (373182 cells)
+2026-12-04 19:27:53  v3 checks: segment_probe_z23.8_up: solving (3000 iterations)
+2026-12-04 20:02:36  v3 checks: ellipse_noprobe_z23.8_up: not converged at 3000 (not converged: torque_lower 1.06 %, torque_upper 0.77 %); fix attempt 1: restart to 6000
+2026-12-04 20:07:46  v3 checks: ellipse_probe_z23.8_up: not converged at 3000 (not converged: torque_upper 1.52 %, mean_magU 0.58 %, mean_eps 1.04 %); fix attempt 1: restart to 6000
+2026-12-04 20:08:52  v3 checks: segment_noprobe_z23.8_up: not converged at 3000 (not converged: torque_lower 1.27 %, mean_eps 0.59 %); fix attempt 1: restart to 6000
+2026-12-04 20:14:51  v3 checks: segment_probe_z23.8_up: not converged at 3000 (not converged: torque_lower 1.40 %); fix attempt 1: restart to 6000
+Exception in thread Thread-7 (<lambda>):
+Traceback (most recent call last):
+  File "/opt/miniconda3/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/miniconda3/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/run_v3_checks.py", line 159, in <lambda>
+    threading.Thread(target=lambda: (w.wait(timeout=900) if True else None), daemon=True).start()
+                                     ~~~~~~^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/subprocess.py", line 1280, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/subprocess.py", line 2058, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/opt/miniconda3/bin/python3', '-u', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/watch_run.py', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks/ellipse_probe_z23.8_up', '--driver-pid', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks/ellipse_probe_z23.8_up/.driver.pid', '--interval', '60']' timed out after 900 seconds
+Exception in thread Thread-9 (<lambda>):
+Traceback (most recent call last):
+  File "/opt/miniconda3/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/miniconda3/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/run_v3_checks.py", line 159, in <lambda>
+    threading.Thread(target=lambda: (w.wait(timeout=900) if True else None), daemon=True).start()
+                                     ~~~~~~^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/subprocess.py", line 1280, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/subprocess.py", line 2058, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/opt/miniconda3/bin/python3', '-u', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/watch_run.py', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks/segment_probe_z23.8_up', '--driver-pid', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks/segment_probe_z23.8_up/.driver.pid', '--interval', '60']' timed out after 900 seconds
+2026-12-04 20:43:43  v3 checks: ellipse_noprobe_z23.8_up: FAILED-CHECKS, N_p 1.418 (lower 0.652, upper 0.766), P_eps/P_shaft 0.67, discharge lower 3 deg, 1.40 h
+2026-12-04 20:46:07  v3 checks: ellipse_noprobe_z17_down: final H = 84.701 mm, liquid 249.9872 mL (-0.005 %) (rc 0)
+2026-12-04 20:46:17  v3 checks: ellipse_noprobe_z17_down: mesh PASS  (341360 cells)
+2026-12-04 20:46:17  v3 checks: ellipse_noprobe_z17_down: solving (3000 iterations)
+2026-12-04 20:51:01  v3 checks: segment_noprobe_z23.8_up: OK, N_p 1.682 (lower 0.745, upper 0.938), P_eps/P_shaft 0.64, discharge lower 4 deg, 1.45 h
+2026-12-04 20:52:59  v3 checks: ellipse_probe_z23.8_up: FAILED-CHECKS, N_p 1.455 (lower 0.687, upper 0.768), P_eps/P_shaft 0.64, discharge lower 5 deg, 1.54 h
+2026-12-04 20:53:48  v3 checks: ellipse_probe_z17_down: final H = 84.989 mm, liquid 249.9821 mL (-0.007 %) (rc 0)
+2026-12-04 20:54:02  v3 checks: ellipse_probe_z17_down: mesh PASS  (367613 cells)
+2026-12-04 20:54:02  v3 checks: ellipse_probe_z17_down: solving (3000 iterations)
+2026-12-04 20:55:38  v3 checks: segment_noprobe_z17_down: final H = 84.754 mm, liquid 249.9866 mL (-0.005 %) (rc 0)
+2026-12-04 20:55:49  v3 checks: segment_noprobe_z17_down: mesh WARN 24 skewed faces (343062 cells)
+2026-12-04 20:55:49  v3 checks: segment_noprobe_z17_down: solving (3000 iterations)
+2026-12-04 21:01:14  v3 checks: segment_probe_z23.8_up: FAILED-CHECKS, N_p 1.726 (lower 0.759, upper 0.967), P_eps/P_shaft 0.64, discharge lower 12 deg, 1.60 h
+2026-12-04 21:04:10  v3 checks: segment_probe_z17_down: final H = 85.042 mm, liquid 249.9803 mL (-0.008 %) (rc 0)
+2026-12-04 21:04:25  v3 checks: segment_probe_z17_down: mesh PASS  (374564 cells)
+2026-12-04 21:04:25  v3 checks: segment_probe_z17_down: solving (3000 iterations)
+2026-12-04 21:25:38  v3 checks: ellipse_noprobe_z17_down: OK, N_p 1.227 (lower 0.577, upper 0.650), P_eps/P_shaft 0.68, discharge lower 33 deg, 0.70 h
+2026-12-04 21:25:38  v3 checks: ellipse_noprobe_z23.8_down: frozen-flow tracer (feed r 25 mm, 3 mm below the surface; 15 s)
+2026-12-04 21:37:00  v3 checks: segment_noprobe_z17_down: OK-WARN, N_p 1.448 (lower 0.703, upper 0.745), P_eps/P_shaft 0.65, discharge lower 36 deg, 0.73 h
+2026-12-04 21:37:01  v3 checks: ellipse_probe_z23.8_down: frozen-flow tracer (feed r 25 mm, 3 mm below the surface; 15 s)
+2026-12-04 21:37:50  v3 checks: ellipse_probe_z17_down: OK, N_p 1.240 (lower 0.580, upper 0.660), P_eps/P_shaft 0.68, discharge lower 33 deg, 0.78 h
+2026-12-04 21:37:51  v3 checks: segment_noprobe_z23.8_down: frozen-flow tracer (feed r 25 mm, 3 mm below the surface; 15 s)
+2026-12-04 21:50:05  v3 checks: segment_probe_z17_down: OK, N_p 1.463 (lower 0.703, upper 0.760), P_eps/P_shaft 0.65, discharge lower 34 deg, 0.81 h
+2026-12-04 21:50:06  v3 checks: segment_probe_z23.8_down: frozen-flow tracer (feed r 25 mm, 3 mm below the surface; 15 s)
+2026-12-04 22:29:50  v3 checks: ellipse_noprobe_z23.8_down tracer: N t_m (paper criterion) 46.0, N theta95 CoV 38.2 (Sc_t 0.7; paper 37.8)
+2026-12-04 22:42:14  v3 checks: segment_noprobe_z23.8_down tracer: N t_m (paper criterion) 41.6, N theta95 CoV 34.4 (Sc_t 0.7; paper 37.8)
+2026-12-04 22:45:55  v3 checks: ellipse_probe_z23.8_down tracer: N t_m (paper criterion) 48.2, N theta95 CoV 40.4 (Sc_t 0.7; paper 57.6)
+2026-12-04 22:58:12  v3 checks: segment_probe_z23.8_down tracer: N t_m (paper criterion) 42.0, N theta95 CoV 34.5 (Sc_t 0.7; paper 57.6)
+2026-12-04 22:58:12  v3 checks: all done: ellipse_noprobe_z23.8_down OK; ellipse_probe_z23.8_down OK; segment_noprobe_z23.8_down OK; segment_probe_z23.8_down OK; ellipse_noprobe_z23.8_up FAILED-CHECKS; ellipse_probe_z23.8_up FAILED-CHECKS; segment_noprobe_z23.8_up OK; segment_probe_z23.8_up FAILED-CHECKS; ellipse_noprobe_z17_down OK; ellipse_probe_z17_down OK; segment_noprobe_z17_down OK-WARN; segment_probe_z17_down OK; ellipse_noprobe_z23.8_down_tracer OK; ellipse_probe_z23.8_down_tracer OK; segment_noprobe_z23.8_down_tracer OK; segment_probe_z23.8_down_tracer OK

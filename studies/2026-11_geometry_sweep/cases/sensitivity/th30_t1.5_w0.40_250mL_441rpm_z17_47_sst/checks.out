@@ -1,0 +1,38 @@
+case                         th30_t1.5_w0.40_250mL_441rpm_z17_47_sst
+theta                        30.0
+t                            0.0015
+w                            0.4
+rho                          993.3
+rpm                          441.0
+mesh_flag                    PASS
+Fz_lower_N                   0.009128806478355555
+Fz_upper_N                   0.004091972882549999
+mean_magU                    0.07471657412277778
+mean_eps                     0.010701447044333331
+convergence_pct              {'torque_lower': np.float64(1.90488458328292), 'torque_upper': np.float64(0.7829002287153624), 'mean_magU': np.float64(2.913015767794449), 'mean_eps': np.float64(1.2206566189424208)}
+iterations                   9000
+Np_lower                     0.7132425182837985
+Np_upper                     0.5710722428023512
+Np_total                     1.2843147610861498
+P_shaft_W                    0.0060183947042254556
+single_impeller              False
+P_eps_W                      0.002662709179092693
+P_ratio                      0.4424284730317257
+latest_time                  9000
+M_shaft_Nm                   -2.722687538166667e-07
+Np_shaft                     0.002683217133557925
+V_err_pct                    -0.003
+yplus_blades_avg             5.622
+yplus_blades_max             22.746
+yplus_walls_avg              10.068
+yplus_walls_max              32.326
+cells                        287882
+M_streamfunction             0.8346843856345804
+M_disc_v2                    0.8147959773434923
+disc_Fl                      {'11': np.float64(0.11341732019303777), '23': np.float64(0.42760210180249253), '32': np.float64(0.3805373242702324), '41': np.float64(0.46703387700920107), '53': np.float64(0.20856947363071185)}
+discharge_angle_lower_deg    55.86887825337646
+discharge_angle_upper_deg    2.0046250596975246
+wall_time_h                  None
+status                       FAILED-CHECKS
+fails                        ['not converged: torque_lower 1.90 %, torque_upper 0.78 %, mean_magU 2.91 %, mean_eps 1.22 %']
+marks                        []

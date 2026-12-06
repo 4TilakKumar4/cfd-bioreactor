@@ -21,11 +21,12 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from foamio import append_ladder, ladder_row, latest_time, mrf_rpm, n_cells, read_internal, rel  # noqa: E402
+from foamio import (append_ladder, field_exists, ladder_row, latest_time, mrf_rpm, n_cells, read_field_text,  # noqa: E402
+                    read_internal, rel)
 
 
 def read_vector_internal(path):
-    txt = Path(path).read_text()
+    txt = read_field_text(path)
     m = re.search(r"internalField\s+nonuniform\s+List<vector>\s*\n?\s*(\d+)\s*\(", txt)
     n, start = int(m.group(1)), m.end()
     vals = re.findall(r"\(([-\deE.+]+) ([-\deE.+]+) ([-\deE.+]+)\)", txt[start:])[:n]
@@ -43,10 +44,10 @@ def main():
     a = ap.parse_args()
 
     t = latest_time(a.case)
-    if not (t / "V").exists():
+    if not field_exists(t / "V"):
         sys.exit(f"{t}/V missing: run  openfoam -c 'postProcess -latestTime -func writeCellVolumes'  in {a.case}")
     V = read_internal(t / "V")
-    magU = read_internal(t / "mag(U)") if (t / "mag(U)").exists() else \
+    magU = read_internal(t / "mag(U)") if field_exists(t / "mag(U)") else \
         np.linalg.norm(read_vector_internal(t / "U"), axis=1)
     eps = read_internal(t / "epsilon")
     # a uniform internalField (e.g. U = 0 everywhere) is read as a single float

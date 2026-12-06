@@ -1,0 +1,14 @@
+2026-12-04 19:52:13  mesh_coarse: main rate with E 272.8, without 301.6 'Time' lines/min -> slowdown +9.5 %
+2026-12-04 20:25:34  zones: main rate with E 264.2, without 286.8 'Time' lines/min -> slowdown +7.9 %
+2026-12-04 21:17:23  mesh_medium: main rate with E 275.4, without 316.2 'Time' lines/min -> slowdown +12.9 %
+2026-12-04 22:12:12  mesh_fine: main rate with E 431.2, without 485.4 'Time' lines/min -> slowdown +11.2 %
+2026-12-04 22:47:13  mesh_fine: no comparable main jobs (on 3, off 2 logs); E runs
+2026-12-04 23:28:31  sst: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 00:06:48  sst: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 13:19:53  mesh4_s141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 13:29:41  mesh4_s200: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 13:54:54  mesh4_s141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 14:04:43  mesh4_s200: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 14:39:44  mesh4_s200: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 15:14:45  mesh4_s200: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-05 15:49:47  mesh4_s200: no comparable main jobs (on 0, off 0 logs); E runs

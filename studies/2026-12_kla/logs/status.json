@@ -1,0 +1,25 @@
+{
+ "state": "running",
+ "batch": "v3 power-number + mixing checks",
+ "total": 4,
+ "done": 0,
+ "failed": 0,
+ "running": [
+  "ellipse_noprobe_z23.8_down",
+  "ellipse_probe_z23.8_down",
+  "segment_noprobe_z23.8_down",
+  "segment_probe_z23.8_down"
+ ],
+ "next": "",
+ "eta": "22:04 (1.1 h from now; estimate per steady case 65 min, tracer 45 min)",
+ "expected_silence_s": 1800,
+ "driver_pid": 21488,
+ "cases": [
+  "ellipse_noprobe_z23.8_down: running",
+  "ellipse_probe_z23.8_down: running",
+  "segment_noprobe_z23.8_down: running",
+  "segment_probe_z23.8_down: running"
+ ],
+ "updated": "2026-12-05 20:59:11",
+ "updated_epoch": 1796522351.023867
+}

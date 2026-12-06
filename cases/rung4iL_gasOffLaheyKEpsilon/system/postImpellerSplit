@@ -1,0 +1,146 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2606                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      postImpellerSplit;
+}
+// One-off post-processing (2026-11-20): F_z per surface (hub bottom end, hub top end, hub side, blades) for
+// both impellers, with two pressure references, plus gas near the hubs. Run serially on saved times:
+//   openfoam reactingTwoPhaseEulerFoam -postProcess -dict system/postImpellerSplit -time '0.1:'
+// Output: lines starting with "SPLIT" (F_z) / "MOMENT" (M_z) / "GAS" in the log (parsed by scripts/post/rung4_fz_split.py).
+//
+//   pressure, p_rgh reference : f = S_f (p_rgh - 1e5)                 (as impellerForces2p; p_rgh = p - rho_m gh,
+//                                                                     rho_m = mixture density, pEqn.H)
+//   pressure, water reference : f = S_f (p - rho_w (g . x) - 1e5)     (absolute p minus pure-water hydrostatics;
+//                                                                     rho_w = volume mean of thermo:rho.water)
+//   viscous                   : f = S_f . [-alpha_w (mu_w + rho_w nut_w) devTwoSymm(grad U.water)]
+// S_f points out of the fluid (into the solid), so f is the force of the fluid on the surface.
+// Hub faces: |n_z| > 0.9 are end faces (bottom / top by face-centre z vs the hub mid-height), the rest side.
+
+functions
+{
+    impellerSplit
+    {
+        type            coded;
+        libs            (utilityFunctionObjects);
+        name            impellerSplit;
+
+        codeInclude
+        #{
+            #include "fvcGrad.H"
+        #};
+
+        codeExecute
+        #{
+            const word imps[2] = {"impellerLower", "impellerUpper"};
+            const scalar pRef = 1e5, muW = 1.027e-3, rHub = 2.5e-3;
+            const auto& p      = mesh().lookupObject<volScalarField>("p");
+            const auto& prgh   = mesh().lookupObject<volScalarField>("p_rgh");
+            const auto& Uw     = mesh().lookupObject<volVectorField>("U.water");
+            const auto& nutW   = mesh().lookupObject<volScalarField>("nut.water");
+            const auto& alphaW = mesh().lookupObject<volScalarField>("alpha.water");
+            const auto& alphaA = mesh().lookupObject<volScalarField>("alpha.air");
+            const auto& rhoW   = mesh().lookupObject<volScalarField>("thermo:rho.water");
+            const vector gv(0, 0, -9.81);   // constant/g (not registered in -postProcess mode)
+            const volTensorField gradU(fvc::grad(Uw));
+            const scalarField& V = mesh().V();
+            const vectorField& C = mesh().C();
+            const scalar rhoWm = gSum(rhoW.primitiveField()*V)/gSum(V);
+            const scalar t = mesh().time().value();
+            Info<< "RHOW " << t << " " << rhoWm << endl;
+
+            for (const word& imp : imps)
+            {
+                // group: 0 hub bottom, 1 hub top, 2 hub side, 3 blades
+                vector fRgh[4], fWat[4], fVis[4], mRgh[4], mWat[4], mVis[4];
+                scalar aMax[4];
+                for (label k = 0; k < 4; ++k)
+                {
+                    fRgh[k] = fWat[k] = fVis[k] = mRgh[k] = mWat[k] = mVis[k] = Zero;
+                    aMax[k] = 0;
+                }
+
+                const label hubI = mesh().boundaryMesh().findPatchID(imp + "_hub");
+                const scalarField hz(mesh().Cf().boundaryField()[hubI].component(2));
+                const scalar zMin = gMin(hz), zMax = gMax(hz), zMid = 0.5*(zMin + zMax);
+
+                const wordList pnames({imp + "_hub", imp + "_blades", imp + "_blades_slave"});
+                for (const word& pn : pnames)
+                {
+                    const label pi = mesh().boundaryMesh().findPatchID(pn);
+                    const vectorField& Sf = mesh().Sf().boundaryField()[pi];
+                    const vectorField& Cf = mesh().Cf().boundaryField()[pi];
+                    const scalarField muEff
+                    (
+                        alphaW.boundaryField()[pi]*(muW + rhoW.boundaryField()[pi]*nutW.boundaryField()[pi])
+                    );
+                    const vectorField fv(Sf & (-muEff*devTwoSymm(gradU.boundaryField()[pi])));
+                    const scalarField& pb = p.boundaryField()[pi];
+                    const scalarField& prb = prgh.boundaryField()[pi];
+                    const scalarField& ab = alphaA.boundaryField()[pi];
+                    forAll(Sf, fi)
+                    {
+                        label k = 3;
+                        if (pn == imp + "_hub")
+                        {
+                            const scalar nz = Sf[fi].z()/mag(Sf[fi]);
+                            k = (mag(nz) > 0.9) ? (Cf[fi].z() < zMid ? 0 : 1) : 2;
+                        }
+                        const vector a(Sf[fi]*(prb[fi] - pRef));
+                        const vector b(Sf[fi]*(pb[fi] - rhoWm*(gv & Cf[fi]) - pRef));
+                        fRgh[k] += a;
+                        fWat[k] += b;
+                        fVis[k] += fv[fi];
+                        mRgh[k] += Cf[fi] ^ a;
+                        mWat[k] += Cf[fi] ^ b;
+                        mVis[k] += Cf[fi] ^ fv[fi];
+                        aMax[k] = max(aMax[k], ab[fi]);
+                    }
+                }
+                for (label k = 0; k < 4; ++k)
+                {
+                    reduce(fRgh[k], sumOp<vector>());
+                    reduce(fWat[k], sumOp<vector>());
+                    reduce(fVis[k], sumOp<vector>());
+                    reduce(aMax[k], maxOp<scalar>());
+                    reduce(mRgh[k], sumOp<vector>());
+                    reduce(mWat[k], sumOp<vector>());
+                    reduce(mVis[k], sumOp<vector>());
+                    Info<< "MOMENT " << t << " " << imp << " " << k << " "
+                        << mRgh[k].z() << " " << mWat[k].z() << " " << mVis[k].z() << endl;
+                    Info<< "SPLIT " << t << " " << imp << " " << k << " "
+                        << fRgh[k].z() << " " << fWat[k].z() << " " << fVis[k].z() << " " << aMax[k] << endl;
+                }
+
+                // gas under the hub (cell centres r <= hub radius): max alpha 0-1 mm below the bottom face,
+                // gas volume 0-2 mm below it
+                scalar aMax1 = 0, vGas2 = 0, vCell2 = 0;
+                forAll(C, ci)
+                {
+                    const scalar r = Foam::sqrt(sqr(C[ci].x()) + sqr(C[ci].y()));
+                    const scalar dz = zMin - C[ci].z();
+                    if (r <= rHub && dz > 0)
+                    {
+                        if (dz <= 1e-3) aMax1 = max(aMax1, alphaA[ci]);
+                        if (dz <= 2e-3) { vGas2 += alphaA[ci]*V[ci]; vCell2 += V[ci]; }
+                    }
+                }
+                reduce(aMax1, maxOp<scalar>());
+                reduce(vGas2, sumOp<scalar>());
+                reduce(vCell2, sumOp<scalar>());
+                Info<< "GAS " << t << " " << imp << " " << zMin << " " << zMax << " "
+                    << aMax1 << " " << vGas2 << " " << vCell2 << endl;
+            }
+        #};
+    }
+}
+
+// ************************************************************************* //

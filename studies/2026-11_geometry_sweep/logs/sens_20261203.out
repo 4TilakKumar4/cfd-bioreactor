@@ -1,0 +1,28 @@
+2026-12-03 23:19:37  sensitivity 2026-12-03: start 8 cases, 4 serial jobs side by side
+2026-12-03 23:19:39  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: mesh (4 volume passes)
+2026-12-03 23:19:39  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: mesh (4 volume passes)
+2026-12-03 23:19:47  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_sst: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:19:47  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:21:43  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:21:54  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:52:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_sst: ERROR checks failed: not converged: torque_lower 0.59 %, mean_magU 3.33 %, mean_eps 0.74 %
+2026-12-03 23:52:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_sst: done, N_p 1.3344 (lower 0.7359, upper 0.5985), P_eps/P_shaft 0.422, M 0.834, FAILED-CHECKS, 0.54 h
+2026-12-03 23:52:32  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: ERROR checks failed: not converged: torque_lower 1.52 %, mean_magU 2.28 %, mean_eps 1.92 %
+2026-12-03 23:52:32  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: done, N_p 1.2487 (lower 0.6774, upper 0.5713), P_eps/P_shaft 0.448, M 0.803, FAILED-CHECKS, 0.55 h
+2026-12-03 23:53:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: done, N_p 1.3525 (lower 0.7502, upper 0.6023), P_eps/P_shaft 0.646, M 0.869, OK, 0.56 h
+2026-12-03 23:55:07  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: done, N_p 1.3564 (lower 0.7426, upper 0.6138), P_eps/P_shaft 0.663, M 0.869, OK, 0.59 h
+2026-12-04 00:02:03  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot20: mesh (4 volume passes)
+2026-12-04 00:02:33  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: mesh (4 volume passes)
+2026-12-04 00:03:03  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot40: mesh (4 volume passes)
+2026-12-04 00:03:38  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot20: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:04:14  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:04:38  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot40: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:05:08  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: mesh (4 volume passes)
+2026-12-04 00:07:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:33:04  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot20: done, N_p 1.3408 (lower 0.7509, upper 0.5899), P_eps/P_shaft 0.643, M 0.877, OK, 0.52 h
+2026-12-04 00:34:41  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot40: done, N_p 1.3477 (lower 0.7462, upper 0.6015), P_eps/P_shaft 0.638, M 0.871, OK, 0.53 h
+2026-12-04 00:34:44  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: done, N_p 1.2089 (lower 0.6017, upper 0.6072), P_eps/P_shaft 0.674, M 0.881, OK, 0.54 h
+2026-12-04 00:37:09  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: ERROR checks failed: not converged: torque_lower 9.81 %, mean_magU 1.06 %, mean_eps 3.80 %
+2026-12-04 00:37:09  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: done, N_p 1.3104 (lower 0.7052, upper 0.6052), P_eps/P_shaft 0.669, M 0.869, FAILED-CHECKS, 0.53 h
+2026-12-04 00:47:09  sensitivity 2026-12-03: batch finished
+wrote /Users/saros/research/cfd-bioreactor/studies/2026-11_geometry_sweep/results/sensitivities_20261203.md

@@ -1,0 +1,12 @@
+2026-12-04 19:27:13  E uncertainty: mesh_coarse: solving (nice 10, governed)
+2026-12-04 19:57:38  E uncertainty: mesh_coarse: OK, N_p 1.7794, 209557 cells, 0.50 h
+2026-12-04 20:00:34  E uncertainty: zones: solving (nice 10, governed)
+2026-12-04 20:49:28  E uncertainty: zones: OK, N_p 1.8096, 368302 cells, 0.81 h
+2026-12-04 20:52:22  E uncertainty: mesh_medium: solving (nice 10, governed)
+2026-12-04 21:42:04  E uncertainty: mesh_medium: OK, N_p 1.7877, 344712 cells, 0.82 h
+2026-12-04 21:47:11  E uncertainty: mesh_fine: solving (nice 10, governed)
+2026-12-04 23:03:30  E uncertainty: mesh_fine: OK, N_p 1.8657, 576780 cells, 1.26 h
+2026-12-04 23:03:30  E uncertainty: waiting for the medium mesh case cases/uncertainty/mesh_medium
+2026-12-04 23:03:30  E uncertainty: sst: solving (nice 10, governed)
+2026-12-05 00:20:03  E uncertainty: sst: FAILED-CHECKS, N_p 1.8557, 344712 cells, 1.27 h
+2026-12-05 00:20:03  E uncertainty: finished: /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/results/uncertainty_v3.md

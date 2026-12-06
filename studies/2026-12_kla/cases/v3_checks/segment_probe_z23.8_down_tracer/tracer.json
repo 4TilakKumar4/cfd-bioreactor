@@ -1,0 +1,80 @@
+{
+ "source": "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks/segment_probe_z23.8_down",
+ "source_time": "3000",
+ "H": 0.08502650538625976,
+ "nu": 6.96e-07,
+ "Sc": 700.0,
+ "Sct": [
+  0.7,
+  0.9
+ ],
+ "slug_origin": "(0.0176847 -0.0176847 0.0820265)",
+ "plane_normal": [
+  0.7071067811865477,
+  0.7071067811865474,
+  0
+ ],
+ "probes": {
+  "floor_DO": [
+   -0.014142135623730949,
+   0.014142135623730952,
+   0.0015
+  ],
+  "between_impellers": [
+   0.008,
+   0.0,
+   0.039
+  ],
+  "surface_wall": [
+   -0.020300247635846303,
+   -0.020300247635846296,
+   0.08202650538625976
+  ]
+ },
+ "tend": 15.0,
+ "results": {
+  "C07": {
+   "C_inf": 0.001014343,
+   "mass_drift_pct": 0.0012816341821819677,
+   "theta95_volume_CoV": 4.7,
+   "t_m_paper": 5.72,
+   "frac_mixed_end": 1.0,
+   "t_end": 15.0,
+   "N_t_m_paper": 42.041999999999994,
+   "N_theta95_volume_CoV": 34.545,
+   "theta95_floor_DO": 4.08,
+   "theta95_between_impellers": 3.36,
+   "theta95_surface_wall": 4.22
+  },
+  "C09": {
+   "C_inf": 0.001014335,
+   "mass_drift_pct": 0.0004929362239280977,
+   "theta95_volume_CoV": 5.0,
+   "t_m_paper": 6.14,
+   "frac_mixed_end": 1.0,
+   "t_end": 15.0,
+   "N_t_m_paper": 45.129,
+   "N_theta95_volume_CoV": 36.75,
+   "theta95_floor_DO": 4.46,
+   "theta95_between_impellers": 3.46,
+   "theta95_surface_wall": 4.38
+  }
+ },
+ "N": 7.35,
+ "plane": {
+  "C07": {
+   "n_points": 7672,
+   "not_mixed_frac": 0.0,
+   "theta95_median_upper_third": 4.1499999999999995,
+   "theta95_median_lower_third": 3.9499999999999997,
+   "theta95_p95": 5.3
+  },
+  "C09": {
+   "n_points": 7672,
+   "not_mixed_frac": 0.0,
+   "theta95_median_upper_third": 4.25,
+   "theta95_median_lower_third": 4.25,
+   "theta95_p95": 5.55
+  }
+ }
+}

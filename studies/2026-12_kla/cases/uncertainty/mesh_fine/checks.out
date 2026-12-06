@@ -1,0 +1,43 @@
+case                         E_mesh_fine
+theta                        30
+t                            0.0015
+w                            0.8016001446048353
+rho                          993.3
+rpm                          300.0
+planform                     segment
+probe                        True
+pump                         down
+zimp                         [0.0238, 0.0538]
+D                            0.0262
+mesh_flag                    PASS
+Fz_lower_N                   0.0066430465726
+Fz_upper_N                   0.0015256072719166667
+mean_magU                    0.06051372909333332
+mean_eps                     0.010026316931666668
+convergence_pct              {'torque_lower': np.float64(0.004605450383099926), 'torque_upper': np.float64(0.010171633572852428), 'mean_magU': np.float64(0.00216495022817875), 'mean_eps': np.float64(0.002529372795377658)}
+iterations                   3000
+Np_lower                     1.0633491638290116
+Np_upper                     0.802312448998996
+Np_total                     1.8656616128280077
+P_shaft_W                    0.002859761274241634
+single_impeller              False
+P_eps_W                      0.001991640186200059
+P_ratio                      0.6964358193598563
+latest_time                  3000
+M_shaft_Nm                   -1.6021570811666667e-07
+Np_shaft                     0.00328365908211349
+V_err_pct                    -0.007
+yplus_blades_avg             4.05
+yplus_blades_max             15.358
+yplus_walls_avg              7.947
+yplus_walls_max              21.24
+cells                        576780
+M_streamfunction             0.8795296747656801
+M_disc_v2                    0.9340385453372729
+disc_Fl                      {'18': np.float64(0.1710667884288294), '30': np.float64(0.43479960489330616), '39': np.float64(0.4180771091764774), '48': np.float64(0.4476015591257141), '60': np.float64(0.31835469438151326)}
+discharge_angle_lower_deg    62.877449699803286
+discharge_angle_upper_deg    3.453311968457847
+wall_time_h                  1.2608333333333333
+status                       OK
+fails                        []
+marks                        []

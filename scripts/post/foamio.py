@@ -5,6 +5,7 @@ Not a script; imported by np_from_torque.py, energy_balance.py, flow_stats.py, s
 """
 import csv
 import datetime as dt
+import gzip
 import math
 import re
 from pathlib import Path
@@ -37,9 +38,34 @@ def latest_time(case):
     return time_dirs(case)[-1]
 
 
+def field_path(path):
+    """The file that holds field PATH: PATH itself if it exists, else PATH.gz if that exists (gzip-compressed fields,
+    as OpenFOAM reads them), else PATH (so a caller's 'missing file' error still names the plain path)."""
+    p = Path(path)
+    if p.exists():
+        return p
+    gz = p.with_name(p.name + ".gz")
+    return gz if gz.exists() else p
+
+
+def field_exists(path):
+    """True if field PATH exists as plain text or as PATH.gz."""
+    return field_path(path).exists()
+
+
+def read_field_text(path, errors="strict"):
+    """Text of field PATH, read from PATH.gz when only the compressed file exists, else from the plain file."""
+    p = field_path(path)
+    if p.suffix == ".gz" and not Path(path).exists():
+        with gzip.open(p, "rt", errors=errors) as f:
+            return f.read()
+    return p.read_text(errors=errors)
+
+
 def read_internal(path):
-    """internalField of an ASCII volScalarField -> float (uniform) or np.ndarray (nonuniform)."""
-    txt = Path(path).read_text()
+    """internalField of an ASCII volScalarField -> float (uniform) or np.ndarray (nonuniform). Reads PATH.gz if only
+    the compressed file exists."""
+    txt = read_field_text(path)
     m = re.search(r"internalField\s+nonuniform\s+List<scalar>\s*\n?\s*(\d+)\s*\(", txt)
     if m is None:
         return float(re.search(r"internalField\s+uniform\s+([-\deE.+]+)", txt).group(1))

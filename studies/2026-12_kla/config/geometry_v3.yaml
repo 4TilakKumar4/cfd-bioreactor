@@ -1,0 +1,104 @@
+# Geometry v3 inputs (studies/2026-12_kla; user 2026-12-04, after Miranda et al. 2026). Lengths in metres unless noted.
+# Every entry has a value and a source:
+#   paper    = Miranda et al. (2026), Chem. Eng. Res. Des. 226:597-610, Fig. 1c (T = 61 mm) or Fig. 7
+#   spec     = the study spec / user instruction (studies/2026-11_geometry_sweep/GEOMETRY_SWEEP.md, user 2026-12-04)
+#   assumed  = my choice, not measured
+#   derived  = computed by scripts/geometry_v3.py or scripts/make_ear_v3.py (not set here)
+#   v2       = unchanged from studies/2026-11_geometry_sweep/config/geometry_v2.yaml (with its original source)
+# Not edited: config/geometry_v2.yaml of the 2026-11 study and every existing case.
+
+fluid:                       # v2: water at 37 C
+  rho:   {value: 993.3,    unit: kg/m3, source: "v2 (table value at 37 C, spec)"}
+  mu:    {value: 0.691e-3, unit: Pa s,  source: "v2 (spec)"}
+  nu:    {value: 6.96e-7,  unit: m2/s,  source: "v2 (mu/rho)"}
+  sigma: {value: 0.070,    unit: N/m,   source: "v2 (spec); unused in single phase"}
+
+vessel:
+  R0:     {value: 0.030,        source: "v2 (professor's case, 60 mm floor width)"}
+  slope:  {value: 0.0208333333, note: "dR/dz = 2.5 mm per 120 mm", source: "v2 (professor's case)"}
+  baffles: {n: 4, width: 0.00635, r_avg: 0.03125, planes: cardinal,
+            source: "width: paper (B_W = 6.35 mm; v2 had 6.25 mm); number, planes, r_avg: v2 (professor's case)"}
+  fill:   {value: 2.50e-4, unit: m3, note: "power and mixing checks at 250 mL (as the paper); kLa runs later at 200 mL", source: "spec (user 2026-12-04)"}
+  H:      {value: 0.0845, note: "first guess of the flat free surface for 250 mL; set per case for the liquid volume (mesh_v3.py)", source: "derived"}
+
+impeller:
+  D:      {value: 0.0262, note: "D/T 0.43 with T = 61 mm", source: "paper (Fig. 1c)"}
+  blades: {value: 3, source: "paper; spec"}
+  pump:   {value: down, note: "down-pumping at omega > 0 about +z; up-pumping = reverse rotation (same blades)", source: "spec (Xu; paper's DP case)"}
+  z:      {value: [0.0238, 0.0538], note: "impeller centres = mid-height of the blades; lower C/T 0.39 (C = 23.8 mm); 30 mm spacing",
+           source: "lower: paper (C/T 0.39); spacing: spec (30 mm, the paper does not give S)"}
+  z_sensitivity: {value: [0.017, 0.047], source: "spec (Ambr manual heights; sensitivity case)"}
+  rpm:    {value: 441, note: "power and mixing checks (Re = N D^2 / nu = 7,250: on the paper's plateau, Re > 3000)", source: "spec (user 2026-12-04)"}
+
+blades:                      # elephant-ear blades specified by the impeller height W and the blade angle alpha (user 2026-12-04)
+  alpha_deg: {value: 30, note: "angle of the blade plane to the horizontal", source: "paper"}
+  W:         {value: 0.0118, note: "overall impeller height = vertical extent of the blades incl. thickness, W/D 0.45", source: "paper (Fig. 1b, 1c)"}
+  t:         {value: 0.0015, source: "spec (user 2026-12-04)"}
+  chord_rule: "max chord c from W = c sin(alpha) + t cos(alpha), i.e. c = (W - t cos(alpha)) / sin(alpha) (derived, reported)"
+  planforms:
+    ellipse: "current half-ellipse ear (v2 generator): neck from the root, widest chord c at r_m, half-ellipse tip; R_tip set for swept radius D/2 (assumed shape)"
+    segment: "broader ear: same neck to r_m, then the full chord c held until the outline meets the swept circle, then the outline follows the swept circle r^2 + (b cos(alpha) + t/2 sin(alpha))^2 = (D/2)^2 to the tip, so the top view is close to a circular segment (assumed shape)"
+  neck: {value: 0.0010, note: "radial length over which the half-width grows from b0 to c/2 (sin profile)", source: "assumed (v2 minimum of 1 mm)"}
+  r_root: {value: 0.0020, note: "root 0.5 mm inside the hub side wall", source: "v2 (assumed)"}
+  root_rule: "root half-width b0 set so the whole root edge (incl. thickness) lies inside the hub, 0.05 mm inside its side wall (derived, reported)"
+
+hardware:                    # v2, all assumed from photos
+  shaft: {r: 0.002, source: "v2 (assumed, photos): Ø4 mm, floor to free surface"}
+  hub:   {r: 0.0025, h: 0.005, source: "v2 (assumed, photos): Ø5 x 5 mm collar centred on each impeller"}
+  boss:  {r_base: 0.006, h: 0.010, source: "v2 (assumed, photos): cone on the floor"}
+
+rotor_zones:
+  r:            {value: 0.016, source: "v2 (rung 3e zone radius 16 mm)"}
+  margin_axial: {value: 0.0015, note: "zone faces 1.5 mm beyond the blades (both planforms have the same W)", source: "v2 (spec)"}
+
+sparge_tube:                 # v2 geometry (user 2026-11-20 / 21), all assumed; moves with the lower zone
+  od:          {value: 0.003, source: "v2 (assumed)"}
+  id:          {value: 0.002, source: "v2 (assumed)"}
+  r_vertical:  {value: 0.026, source: "v2 (assumed)"}
+  azimuth_deg: {value: 45,    note: "midway between the baffles at 0 and 90 deg", source: "v2 (assumed)"}
+  r_out:       {value: 0.008, source: "v2 (assumed)"}
+  clearance_to_zone: {value: 0.001, source: "v2 (spec rule, checked on the mesh)"}
+  clearance_design:  {value: 0.00125, source: "v2 (user 2026-11-21)"}
+  outlet_cut_deg: {value: 45, source: "v2 (assumed)"}
+  bend_radius: {value: 0.003, source: "v2 (assumed)"}
+
+ph_probe:                    # optional element (build_case_v3.py --probe), user 2026-12-04
+  d:           {value: 0.005, source: "assumed (user 2026-12-04)"}
+  r_axis:      {value: 0.022, source: "spec (user 2026-12-04, as the paper's Fig. 7)"}
+  azimuth_deg: {value: 135, note: "midway between the baffles at 90 and 180 deg; the sparge tube is at 45 deg", source: "assumed"}
+  tip_frac_HL: {value: 0.45, note: "tip (flat, closed) at z = 0.45 H_L, H_L = the case's free-surface height", source: "spec (user 2026-12-04, paper Fig. 7)"}
+  top:         "from 4 mm above the free surface (outside the domain) down to the tip"
+  clearance_to_zone: {value: 0.001, note: "same rule as the sparge tube: >= 1 mm from both rotor zones", source: "spec (as for the tube)"}
+
+injection:                   # mixing check like the paper (surface addition)
+  r_over_T:    {value: 0.41, note: "r = 0.41 x 61 mm = 25.0 mm", source: "paper"}
+  T_paper:     {value: 0.061, source: "paper"}
+  azimuth_deg: {value: 315, note: "between the baffles at 270 and 0 deg, opposite the pH probe (the plane 135/315 deg holds the probe and the feed)", source: "assumed"}
+  depth:       {value: 0.003, note: "slug centre 3 mm below the free surface, C = 1 in a 4 mm sphere (as the v2 frozen-flow and AMI runs)", source: "v2 (assumed)"}
+
+mixing_criterion:
+  paper: "t_m = time when 95 % of the liquid volume is within +-5 % of the final concentration (the paper's pixel criterion, applied to cell volumes)"
+  also:  "whole-volume CoV <= 5 % (theta95_volume_CoV) and the v2 probes (floor DO spot, between the impellers, surface by the wall)"
+  targets: {no_probe: 37.8, with_probe: 57.6, note: "N t_m, baffled, down-pumping, 250 mL, turbulent plateau", source: "paper (Fig. 5)"}
+
+np_targets:                  # paper, 250 mL, turbulent plateau, air-bearing torque
+  down: {no_internals: 1.58, probe_and_line: 2.12, source: "paper (Fig. 2, 5)"}
+  up:   {no_internals: 1.34, probe_and_line: 1.90, source: "paper (Fig. 2, 5)"}
+  note: "the model always has the sparge tube ('line'); the 'no probe' cases are therefore tube-only, between the paper's two states"
+
+mesh:
+  background: {generator: scripts/make_target_mesh_v3.py, n_core: 24, n_rad: 10, dz: 1.45e-3, source: "v2 (rung 2/3 O-grid)"}
+  levels: {zones: 1, blades: 2, hubs: 2, shaft: 1, boss: 1, tube: 2, sparger: 2, probe: 2, source: "v2; probe as the tube (assumed)"}
+  nCellsBetweenLevels: 3
+
+solver:
+  application: simpleFoam
+  turbulence: "standard k-epsilon, wall functions (v2 / rung 3e)"
+  iterations: 3000
+  convergence: "torque, mean |U|, mean epsilon change < 0.5 % over the last 20 % of iterations (v2)"
+
+mesh_checks:                 # v2
+  interface_frac01_rung3e: {lower: 0.00816, upper: 0.00659, source: "v2"}
+  interface_warn_factor: {value: 2.0, source: "v2 (user)"}
+  volume_tolerance: {value: 0.001, source: "v2 (user 2026-11-20)"}
+  volume_fail: {value: 0.01, source: "v2 (user)"}

@@ -1,0 +1,125 @@
+// STUDY 2026-11_geometry_sweep: flowPattern_v2 = copy of cases/common/flowPattern with the planes at the v2 heights
+// (impellers 24 / 54 mm): discs at z = 19, 29 (below / above the lower impeller), 39 (mid-height), 49, 59 mm
+// (below / above the upper). M_disc_v2 = Q_down(39) / Q_down(49). The objects are renamed (disc18 ...; uzDiscV2 ...;
+// gapProbesV2 at z = 33, 39, 45 mm) so they sit beside the shared ones (which stay at the rung 3 heights) without clashing.
+// Flow-pattern monitors (added 2026-11-20). Function objects only: they do not change the solution.
+// Single-phase version (velocity field U); the two-phase version is flowPattern.twoPhase (U.water).
+//
+// Use: inside the functions { } of system/controlDict:   #include "../../common/flowPattern"
+// (rung 3f inlines a copy, as its controlDict is self-contained).
+//
+// 1. Volume flow through horizontal DISCS r <= 13 mm (= D/2) at
+//      z = 12, 42 mm  (5 mm below each impeller centre: discharge),
+//      z = 22, 52 mm  (5 mm above each impeller centre: inflow),
+//      z = 32 mm      (mid-height between the impellers),
+//    as Q = integral of U_z dA over the disc, split into the downward (U_z < 0) and upward (U_z > 0) parts.
+//    Computed from the cell velocity on a sampled cutting plane (interpolate false: cell values on the cut
+//    faces), NOT from the mesh flux phi, so it means the same in MRF (absolute U) and AMI runs. The disc is the
+//    set of cut faces whose cell centre is within 13 mm of the axis, so its edge is stepped by about one cell
+//    (0.3-0.4 mm). Planes are offset 10 um so they never lie on a mesh face plane.
+//    Output: postProcessing/disc<z>/<t0>/surfaceFieldValue.dat, areaIntegrate(uzDownV2) [m^3/s, < 0],
+//    areaIntegrate(uzUpV2) [> 0], areaIntegrate(uzDiscV2) [net]. Every 5 steps.
+// 2. Probes between the impellers at r = 0, 6, 12 mm (x axis and y axis), z = 26, 32, 38 mm, every 5 steps.
+// 3. Merging index from the monitors (scripts/post/flowmon.py):
+//        M_disc = |Q_down(32 mm)| / min(|Q_down(12 mm)|, |Q_down(42 mm)|)
+//    (the downward core flow left at mid-gap, relative to the weaker impeller's discharge), and the inflow to
+//    each impeller = |Q_down| through the disc above it (22 mm lower, 52 mm upper). loops.py computes the same
+//    disc quantities from saved fields, next to its stream-function index M, to tie the two together.
+//
+// Keywords checked against v2606: exprField (field, expression, dimensions, executeControl, writeControl):
+//   compressible/rhoSimpleFoam/squareBend/system/derivedFields; surfaceFieldValue regionType sampledSurface +
+//   sampledSurfaceDict: incompressible/simpleFoam/squareBend/system/sampling; cuttingPlane interpolate false,
+//   probes: as ../common/functions.twoPhase.
+
+uzDiscV2
+{
+    type            exprField;
+    libs            (fieldFunctionObjects);
+    field           uzDiscV2;
+    useNamePrefix   false;
+    executeControl  timeStep;
+    executeInterval 5;              // same steps as the disc integrals
+    writeControl    none;
+    expression      "(sqr(pos().x()) + sqr(pos().y()) <= 1.69e-4) ? U.z() : 0";
+    dimensions      [0 1 -1 0 0 0 0];
+}
+uzDownV2
+{
+    ${uzDiscV2}
+    field           uzDownV2;
+    expression      "(sqr(pos().x()) + sqr(pos().y()) <= 1.69e-4 && U.z() < 0) ? U.z() : 0";
+}
+uzUpV2
+{
+    ${uzDiscV2}
+    field           uzUpV2;
+    expression      "(sqr(pos().x()) + sqr(pos().y()) <= 1.69e-4 && U.z() > 0) ? U.z() : 0";
+}
+
+disc18
+{
+    type            surfaceFieldValue;
+    libs            (fieldFunctionObjects);
+    regionType      sampledSurface;
+    name            disc18;
+    sampledSurfaceDict
+    {
+        type        cuttingPlane;
+        point       (0 0 0.01801);
+        normal      (0 0 1);
+        interpolate false;
+    }
+    operation       areaIntegrate;
+    fields          (uzDownV2 uzUpV2 uzDiscV2);
+    writeFields     false;
+    surfaceFormat   null;
+    executeControl  timeStep;
+    executeInterval 5;
+    writeControl    timeStep;
+    writeInterval   5;
+    log             false;
+}
+disc30
+{
+    ${disc18}
+    name            disc30;
+    sampledSurfaceDict { type cuttingPlane; point (0 0 0.03001); normal (0 0 1); interpolate false; }
+}
+disc39
+{
+    ${disc18}
+    name            disc39;
+    sampledSurfaceDict { type cuttingPlane; point (0 0 0.03901); normal (0 0 1); interpolate false; }
+}
+disc48
+{
+    ${disc18}
+    name            disc48;
+    sampledSurfaceDict { type cuttingPlane; point (0 0 0.04801); normal (0 0 1); interpolate false; }
+}
+disc60
+{
+    ${disc18}
+    name            disc60;
+    sampledSurfaceDict { type cuttingPlane; point (0 0 0.06001); normal (0 0 1); interpolate false; }
+}
+
+// Order: z = 26, 32, 38 mm; at each z: (0,0), (6,0), (12,0), (0,6), (0,12) mm.
+// r = 0 is offset 10 um (the O-grid axis).
+gapProbesV2
+{
+    type            probes;
+    libs            (sampling);
+    executeControl  timeStep;
+    executeInterval 5;
+    writeControl    timeStep;
+    writeInterval   5;
+    fixedLocations  true;
+    fields          (U k epsilon nut p);
+    probeLocations
+    (
+        (1e-5 1e-5 0.033) (0.006 1e-5 0.033) (0.012 1e-5 0.033) (1e-5 0.006 0.033) (1e-5 0.012 0.033)
+        (1e-5 1e-5 0.039) (0.006 1e-5 0.039) (0.012 1e-5 0.039) (1e-5 0.006 0.039) (1e-5 0.012 0.039)
+        (1e-5 1e-5 0.045) (0.006 1e-5 0.045) (0.012 1e-5 0.045) (1e-5 0.006 0.045) (1e-5 0.012 0.045)
+    );
+}

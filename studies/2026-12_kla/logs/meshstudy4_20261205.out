@@ -1,0 +1,8 @@
+2026-12-05 12:49:12  E uncertainty: four-mesh study started (scales 0.71 / 1.0 reused / 1.41 / 2.0; 3 serial jobs at once); free disk 24.3 GB
+2026-12-05 12:50:29  E uncertainty: mesh4_s071: solving (nice 10, governed)
+2026-12-05 12:54:52  E uncertainty: mesh4_s141: solving (nice 10, governed)
+2026-12-05 13:04:40  E uncertainty: mesh4_s200: solving (nice 10, governed)
+2026-12-05 13:10:41  E uncertainty: mesh4_s071: OK, N_p 1.7071, 163300 cells, 0.33 h
+2026-12-05 14:19:03  E uncertainty: mesh4_s141: OK, N_p 1.8787, 800706 cells, 1.39 h
+2026-12-05 16:13:54  E uncertainty: mesh4_s200: OK, N_p 1.9000, 1921213 cells, 3.13 h
+2026-12-05 16:13:54  E uncertainty: four-mesh study finished: mesh4_s071: N_p 1.707 (163300 cells); mesh_medium (E): N_p 1.788 (344712 cells); mesh4_s141: N_p 1.879 (800706 cells); mesh4_s200: N_p 1.900 (1921213 cells); mesh4_s071..: divergent; mesh_medium (E)..: monotonic, GCI medium 1.8 %

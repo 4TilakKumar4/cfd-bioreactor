@@ -92,7 +92,8 @@ def blade_solid(z0, ang, theta, t, r, b):
     return tris
 
 
-def make(out, theta, t, w, z=None, names=("impellerLower", "impellerUpper"), nblades=3):
+def make(out, theta, t, w, z=None, names=("impellerLower", "impellerUpper"), nblades=3, phase=0.0):
+    """phase: rotation of all blades about +z (right-handed, i.e. counter-clockwise seen from above), rad."""
     D = G.v("impeller.D")
     cfg = G.CFG["blades_ear"]
     r, b, info = planform(theta, w, D, cfg["root_chord_ratio"]["value"], cfg["r_root"]["value"], t)
@@ -103,7 +104,7 @@ def make(out, theta, t, w, z=None, names=("impellerLower", "impellerUpper"), nbl
     for name, z0 in zip(names, z):
         tris = []
         for k in range(nblades):
-            tris += blade_solid(z0, 2 * math.pi * k / nblades, theta, t, r, b)
+            tris += blade_solid(z0, phase + 2 * math.pi * k / nblades, theta, t, r, b)
         write_stl(out / f"{name}_blades.stl", [(f"{name}_blades", tris)])
         allpts[name] = np.array([p for tr in tris for p in tr])
     # one-face area of one blade (planform area: integral of 2 b dr along r)

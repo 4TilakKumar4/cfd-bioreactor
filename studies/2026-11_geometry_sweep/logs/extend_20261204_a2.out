@@ -1,0 +1,5 @@
+2026-12-04 10:37:25  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: fix attempt 2 (2026-12-04): restarted to 9000 iterations, under-relaxation 0.7 -> 0.5
+2026-12-04 10:37:25  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_sst: fix attempt 2 (2026-12-04): restarted to 9000 iterations, under-relaxation 0.7 -> 0.5
+2026-12-04 11:05:12  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_sst: done at 9000 iterations, N_p 1.3386 (lower 0.7380), P_eps/P_shaft 0.441, FAILED-CHECKS; change over last 20 %: torque_lower 0.42 %, torque_upper 0.93 %, mean_magU 0.30 %, mean_eps 1.86 %; 0.46 h
+2026-12-04 11:05:40  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: done at 9000 iterations, N_p 1.2843 (lower 0.7132), P_eps/P_shaft 0.442, FAILED-CHECKS; change over last 20 %: torque_lower 1.90 %, torque_upper 0.78 %, mean_magU 2.91 %, mean_eps 1.22 %; 0.47 h
+2026-12-04 11:05:40  extend 2026-12-04: all done: th30_t1.5_w0.40_250mL_441rpm_sst FAILED-CHECKS; th30_t1.5_w0.40_250mL_441rpm_z17_47_sst FAILED-CHECKS

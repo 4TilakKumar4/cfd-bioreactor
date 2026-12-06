@@ -71,7 +71,7 @@ def gp_fit_sd(X, y):
 
 
 def main():
-    rows = [r for r in csv.DictReader(open(R / "blade_sweep.csv")) if r["checks_status"].startswith("OK")]
+    rows = [r for r in csv.DictReader(open(R / "blade_sweep.csv")) if r["checks_status"].startswith("OK") and r.get("height_mm", "") in ("", "24")]
     X = np.array([[float(r["theta"]), float(r["t_mm"]), float(r["w"])] for r in rows])
     y = np.array([float(r["Np_total"]) for r in rows])
     ids = [r["id"] for r in rows]

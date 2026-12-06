@@ -1,0 +1,38 @@
+case                         th45_t1.5_w0.30_z17_47_it9000
+theta                        45.0
+t                            0.0015
+w                            0.3
+rho                          993.3
+rpm                          300
+mesh_flag                    WARN
+Fz_lower_N                   0.0032435205272055554
+Fz_upper_N                   0.0019170986768888892
+mean_magU                    0.06259243764777778
+mean_eps                     0.011010343492777777
+convergence_pct              {'torque_lower': np.float64(2.1217219459158152e-05), 'torque_upper': np.float64(3.136772620328261e-05), 'mean_magU': np.float64(5.108888551811838e-06), 'mean_eps': np.float64(3.5320325243808273e-06)}
+iterations                   9000
+Np_lower                     1.0439157815406124
+Np_upper                     0.9516152282312954
+Np_total                     1.995531009771908
+P_shaft_W                    0.0029438499454133025
+single_impeller              False
+P_eps_W                      0.0021871368545781254
+P_ratio                      0.7429512017030004
+latest_time                  9000
+M_shaft_Nm                   -1.317070141111111e-07
+Np_shaft                     0.002804797996116755
+V_err_pct                    -0.008
+yplus_blades_avg             4.2
+yplus_blades_max             22.375
+yplus_walls_avg              10.251
+yplus_walls_max              28.784
+cells                        260326
+M_streamfunction             0.9292033723231434
+M_disc_v2                    0.9005859942322602
+disc_Fl                      {'11': np.float64(0.18461421230948097), '23': np.float64(0.4696338576012313), '32': np.float64(0.535135060347626), '41': np.float64(0.594207620121633), '53': np.float64(0.3010461480366472)}
+discharge_angle_lower_deg    44.65268565363281
+discharge_angle_upper_deg    -0.9943633110396045
+wall_time_h                  None
+status                       OK-WARN
+fails                        []
+marks                        ['mesh WARN (upper interface: 1.32 % of its area has |n.theta| > 0.1 (> 2 x rung 3e 0.66 %))']

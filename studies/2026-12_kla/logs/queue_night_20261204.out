@@ -1,0 +1,4 @@
+2026-12-04 18:42:20  night queue: started; waiting for the 4 baseline cases of A for the power gate
+2026-12-04 19:25:20  night queue: gate: STOP C, D, F: no outline within 20 % (or no trusted results); only E runs -> segment
+2026-12-04 19:25:20  night queue: E started (pid 31340, outline segment)
+2026-12-04 19:25:20  night queue: gate stopped C, D, F; only E runs

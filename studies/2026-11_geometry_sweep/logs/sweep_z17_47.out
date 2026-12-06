@@ -1,0 +1,122 @@
+39 cases, 4 jobs: th30_t1_w0.30, th35_t1_w0.30, th40_t1_w0.30, th45_t1_w0.30, th30_t1_w0.40, th35_t1_w0.40, th40_t1_w0.40, th45_t1_w0.40, th30_t1_w0.50, th35_t1_w0.50, th40_t1_w0.50, th45_t1_w0.50, th30_t1.2_w0.30, th35_t1.2_w0.30, th40_t1.2_w0.30, th45_t1.2_w0.30, th30_t1.2_w0.40, th35_t1.2_w0.40, th40_t1.2_w0.40, th45_t1.2_w0.40, th30_t1.2_w0.50, th35_t1.2_w0.50, th40_t1.2_w0.50, th45_t1.2_w0.50, th30_t1.5_w0.30, th35_t1.5_w0.30, th40_t1.5_w0.30, th45_t1.5_w0.30, th30_t1.5_w0.40, th35_t1.5_w0.40, th40_t1.5_w0.40, th45_t1.5_w0.40, th30_t1.5_w0.50, th35_t1.5_w0.50, th40_t1.5_w0.50, th45_t1.5_w0.50, th45_t1.2_w0.15, th45_t1.2_w0.20, th45_t1.2_w0.25
+2026-12-04 00:48:10  sweep: start 39 cases at impeller heights z17_47, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-12-04 00:48:10  th30_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:48:10  th35_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:48:10  th40_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:48:10  th45_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:49:44  th40_t1_w0.30_z17_47: mesh PASS (259741 cells); solving
+2026-12-04 00:49:44  th45_t1_w0.30_z17_47: mesh PASS (259374 cells); solving
+2026-12-04 00:49:45  th35_t1_w0.30_z17_47: mesh PASS (259434 cells); solving
+2026-12-04 00:49:46  th30_t1_w0.30_z17_47: mesh PASS (260015 cells); solving
+2026-12-04 01:14:22  th45_t1_w0.30_z17_47: done, N_p 1.86718, P_eps/P_shaft 0.748, M 0.9354, OK, 0.44 h
+2026-12-04 01:14:22  th30_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:14:24  th40_t1_w0.30_z17_47: done, N_p 1.57195, P_eps/P_shaft 0.7215, M 0.9436, OK, 0.44 h
+2026-12-04 01:14:24  th35_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:14:35  th35_t1_w0.30_z17_47: done, N_p 1.28449, P_eps/P_shaft 0.6926, M 0.926, OK, 0.44 h
+2026-12-04 01:14:35  th40_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:14:59  th30_t1_w0.30_z17_47: done, N_p 1.02825, P_eps/P_shaft 0.6528, M 0.9098, OK, 0.45 h
+2026-12-04 01:14:59  th45_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:16:02  th30_t1_w0.40_z17_47: mesh PASS (268252 cells); solving
+2026-12-04 01:16:03  th35_t1_w0.40_z17_47: mesh WARN (267187 cells); solving
+2026-12-04 01:16:13  th40_t1_w0.40_z17_47: mesh PASS (267942 cells); solving
+2026-12-04 01:16:39  th45_t1_w0.40_z17_47: mesh WARN (266692 cells); solving
+2026-12-04 01:41:57  th35_t1_w0.40_z17_47: done, N_p 1.40954, P_eps/P_shaft 0.7184, M 0.9486, OK-WARN, 0.46 h
+2026-12-04 01:41:57  th30_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:42:07  th40_t1_w0.40_z17_47: done, N_p 1.74722, P_eps/P_shaft 0.7487, M 0.9569, OK, 0.46 h
+2026-12-04 01:42:07  th35_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:42:17  th30_t1_w0.40_z17_47: done, N_p 1.0928, P_eps/P_shaft 0.6787, M 0.9213, OK, 0.47 h
+2026-12-04 01:42:17  th40_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:42:20  th45_t1_w0.40_z17_47: done, N_p 2.10334, P_eps/P_shaft 0.7687, M 0.9927, OK-WARN, 0.46 h
+2026-12-04 01:42:20  th45_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:43:44  th30_t1_w0.50_z17_47: mesh WARN (272466 cells); solving
+2026-12-04 01:43:50  th35_t1_w0.50_z17_47: mesh WARN (271163 cells); solving
+2026-12-04 01:44:02  th40_t1_w0.50_z17_47: mesh WARN (271111 cells); solving
+2026-12-04 01:44:03  th45_t1_w0.50_z17_47: mesh WARN (270239 cells); solving
+2026-12-04 02:10:28  th45_t1_w0.50_z17_47: done, N_p 2.25975, P_eps/P_shaft 0.7778, M 0.9843, OK-WARN, 0.47 h
+2026-12-04 02:10:28  th30_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:10:32  th35_t1_w0.50_z17_47: done, N_p 1.4841, P_eps/P_shaft 0.7314, M 0.9561, OK-WARN, 0.47 h
+2026-12-04 02:10:32  th35_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:10:35  th40_t1_w0.50_z17_47: done, N_p 1.87511, P_eps/P_shaft 0.7598, M 0.9723, OK-WARN, 0.47 h
+2026-12-04 02:10:35  th40_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:10:48  th30_t1_w0.50_z17_47: done, N_p 1.13517, P_eps/P_shaft 0.6886, M 0.9283, OK-WARN, 0.48 h
+2026-12-04 02:10:48  th45_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:12:04  th30_t1.2_w0.30_z17_47: mesh PASS (260351 cells); solving
+2026-12-04 02:12:06  th35_t1.2_w0.30_z17_47: mesh PASS (260102 cells); solving
+2026-12-04 02:12:09  th40_t1.2_w0.30_z17_47: mesh PASS (259985 cells); solving
+2026-12-04 02:12:20  th45_t1.2_w0.30_z17_47: mesh WARN (259721 cells); solving
+2026-12-04 02:37:07  th35_t1.2_w0.30_z17_47: done, N_p 1.35055, P_eps/P_shaft 0.692, M 0.9205, OK, 0.44 h
+2026-12-04 02:37:07  th30_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:37:14  th45_t1.2_w0.30_z17_47: done, N_p 1.9161, P_eps/P_shaft 0.748, M 0.926, OK-WARN, 0.44 h
+2026-12-04 02:37:14  th35_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:37:14  th40_t1.2_w0.30_z17_47: done, N_p 1.61628, P_eps/P_shaft 0.7202, M 0.9334, OK, 0.44 h
+2026-12-04 02:37:14  th40_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:38:34  th30_t1.2_w0.30_z17_47: ERROR checks failed: not converged: torque_lower 2.26 %, mean_eps 0.89 %
+2026-12-04 02:38:34  th30_t1.2_w0.30_z17_47: done, N_p 1.10358, P_eps/P_shaft 0.6543, M 0.905, FAILED-CHECKS, 0.47 h
+2026-12-04 02:38:34  th45_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:38:50  th30_t1.2_w0.40_z17_47: mesh PASS (268598 cells); solving
+2026-12-04 02:38:55  th40_t1.2_w0.40_z17_47: mesh WARN (267894 cells); solving
+2026-12-04 02:38:56  th35_t1.2_w0.40_z17_47: mesh PASS (267754 cells); solving
+2026-12-04 02:40:18  th45_t1.2_w0.40_z17_47: mesh PASS (267334 cells); solving
+2026-12-04 03:04:48  th40_t1.2_w0.40_z17_47: done, N_p 1.79016, P_eps/P_shaft 0.7471, M 0.9418, OK-WARN, 0.46 h
+2026-12-04 03:04:48  th30_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:04:57  th35_t1.2_w0.40_z17_47: done, N_p 1.45312, P_eps/P_shaft 0.7151, M 0.9271, OK, 0.46 h
+2026-12-04 03:04:57  th35_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:05:11  th30_t1.2_w0.40_z17_47: done, N_p 1.14515, P_eps/P_shaft 0.6742, M 0.9126, OK, 0.47 h
+2026-12-04 03:05:11  th40_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:06:02  th45_t1.2_w0.40_z17_47: done, N_p 2.14946, P_eps/P_shaft 0.7689, M 0.976, OK, 0.46 h
+2026-12-04 03:06:02  th45_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:06:34  th30_t1.2_w0.50_z17_47: mesh PASS (273122 cells); solving
+2026-12-04 03:06:45  th35_t1.2_w0.50_z17_47: mesh PASS (271795 cells); solving
+2026-12-04 03:06:57  th40_t1.2_w0.50_z17_47: mesh PASS (271550 cells); solving
+2026-12-04 03:07:48  th45_t1.2_w0.50_z17_47: mesh PASS (270628 cells); solving
+2026-12-04 03:33:41  th35_t1.2_w0.50_z17_47: done, N_p 1.52124, P_eps/P_shaft 0.7289, M 0.9367, OK, 0.48 h
+2026-12-04 03:33:41  th30_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:33:41  th40_t1.2_w0.50_z17_47: done, N_p 1.90227, P_eps/P_shaft 0.7571, M 0.9605, OK, 0.47 h
+2026-12-04 03:33:41  th35_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:33:48  th30_t1.2_w0.50_z17_47: done, N_p 1.17987, P_eps/P_shaft 0.6858, M 0.9112, OK, 0.48 h
+2026-12-04 03:33:48  th40_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:34:16  th45_t1.2_w0.50_z17_47: done, N_p 2.2927, P_eps/P_shaft 0.7756, M 0.9844, OK, 0.47 h
+2026-12-04 03:34:16  th45_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:35:17  th35_t1.5_w0.30_z17_47: mesh WARN (261055 cells); solving
+2026-12-04 03:35:17  th30_t1.5_w0.30_z17_47: mesh PASS (260945 cells); solving
+2026-12-04 03:35:24  th40_t1.5_w0.30_z17_47: mesh WARN (260936 cells); solving
+2026-12-04 03:35:52  th45_t1.5_w0.30_z17_47: mesh WARN (260326 cells); solving
+2026-12-04 04:01:00  th35_t1.5_w0.30_z17_47: done, N_p 1.44057, P_eps/P_shaft 0.6909, M 0.8889, OK-WARN, 0.46 h
+2026-12-04 04:01:00  th30_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:01:04  th45_t1.5_w0.30_z17_47: done, N_p 1.99553, P_eps/P_shaft 0.743, M 0.9292, OK-WARN, 0.45 h
+2026-12-04 04:01:04  th35_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:01:12  th40_t1.5_w0.30_z17_47: done, N_p 1.72264, P_eps/P_shaft 0.7188, M 0.9166, OK-WARN, 0.46 h
+2026-12-04 04:01:12  th40_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:02:28  th30_t1.5_w0.30_z17_47: done, N_p 1.28811, P_eps/P_shaft 0.633, M 0.8695, OK, 0.48 h
+2026-12-04 04:02:28  th45_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:02:44  th30_t1.5_w0.40_z17_47: mesh PASS (264338 cells); solving
+2026-12-04 04:02:46  th35_t1.5_w0.40_z17_47: mesh PASS (264544 cells); solving
+2026-12-04 04:02:52  th40_t1.5_w0.40_z17_47: mesh WARN (263601 cells); solving
+2026-12-04 04:04:13  th45_t1.5_w0.40_z17_47: mesh WARN (263021 cells); solving
+2026-12-04 04:28:36  th40_t1.5_w0.40_z17_47: done, N_p 1.84953, P_eps/P_shaft 0.7411, M 0.9427, OK-WARN, 0.46 h
+2026-12-04 04:28:36  th30_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:28:55  th35_t1.5_w0.40_z17_47: done, N_p 1.53188, P_eps/P_shaft 0.713, M 0.9114, OK, 0.46 h
+2026-12-04 04:28:55  th35_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:29:13  th30_t1.5_w0.40_z17_47: done, N_p 1.22906, P_eps/P_shaft 0.6688, M 0.8643, OK, 0.47 h
+2026-12-04 04:29:13  th40_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:29:47  th45_t1.5_w0.40_z17_47: done, N_p 2.20324, P_eps/P_shaft 0.7658, M 0.9641, OK-WARN, 0.46 h
+2026-12-04 04:29:47  th45_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:30:24  th30_t1.5_w0.50_z17_47: mesh PASS (272938 cells); solving
+2026-12-04 04:30:43  th35_t1.5_w0.50_z17_47: mesh PASS (273440 cells); solving
+2026-12-04 04:30:58  th40_t1.5_w0.50_z17_47: mesh PASS (272412 cells); solving
+2026-12-04 04:31:34  th45_t1.5_w0.50_z17_47: mesh PASS (271799 cells); solving
+2026-12-04 04:57:54  th30_t1.5_w0.50_z17_47: done, N_p 1.24421, P_eps/P_shaft 0.6788, M 0.8858, OK, 0.49 h
+2026-12-04 04:57:54  th45_t1.2_w0.15_z17_47: build + mesh
+2026-12-04 04:57:55  th35_t1.5_w0.50_z17_47: done, N_p 1.56827, P_eps/P_shaft 0.7254, M 0.9122, OK, 0.48 h
+2026-12-04 04:57:55  th45_t1.2_w0.20_z17_47: build + mesh
+2026-12-04 04:57:59  th40_t1.5_w0.50_z17_47: done, N_p 1.94053, P_eps/P_shaft 0.7533, M 0.9543, OK, 0.48 h
+2026-12-04 04:57:59  th45_t1.2_w0.25_z17_47: build + mesh
+2026-12-04 04:58:23  th45_t1.5_w0.50_z17_47: done, N_p 2.32778, P_eps/P_shaft 0.7755, M 0.9748, OK, 0.48 h
+2026-12-04 04:59:18  th45_t1.2_w0.15_z17_47: mesh PASS (248259 cells); solving
+2026-12-04 04:59:21  th45_t1.2_w0.20_z17_47: mesh PASS (252142 cells); solving
+2026-12-04 04:59:28  th45_t1.2_w0.25_z17_47: mesh PASS (255663 cells); solving
+2026-12-04 05:21:27  th45_t1.2_w0.25_z17_47: done, N_p 1.76734, P_eps/P_shaft 0.7269, M 0.9247, OK, 0.39 h
+2026-12-04 05:21:46  th45_t1.2_w0.15_z17_47: ERROR checks failed: not converged: torque_lower 1.53 %, mean_magU 3.58 %, mean_eps 2.35 %
+2026-12-04 05:21:46  th45_t1.2_w0.15_z17_47: done, N_p 1.53792, P_eps/P_shaft 0.6552, M 0.8482, FAILED-CHECKS, 0.40 h
+2026-12-04 05:21:50  th45_t1.2_w0.20_z17_47: done, N_p 1.58207, P_eps/P_shaft 0.7062, M 0.8826, OK, 0.40 h
+2026-12-04 05:21:50  sweep: finished

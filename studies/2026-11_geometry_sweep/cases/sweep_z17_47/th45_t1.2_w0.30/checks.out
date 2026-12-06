@@ -1,0 +1,38 @@
+case                         th45_t1.2_w0.30_z17_47
+theta                        45.0
+t                            0.0012
+w                            0.3
+rho                          993.3
+rpm                          300
+mesh_flag                    WARN
+Fz_lower_N                   0.0034161898392
+Fz_upper_N                   0.0022701223552000003
+mean_magU                    0.06252420053999999
+mean_eps                     0.010644105343333333
+convergence_pct              {'torque_lower': np.float64(0.000631505263597885), 'torque_upper': np.float64(0.0012526672733833475), 'mean_magU': np.float64(7.450983250678352e-05), 'mean_eps': np.float64(6.68288917867593e-05)}
+iterations                   3000
+Np_lower                     0.9837269513586225
+Np_upper                     0.9323699055584882
+Np_total                     1.9160968569171106
+P_shaft_W                    0.0028266669873933848
+single_impeller              False
+P_eps_W                      0.0021143921894602024
+P_ratio                      0.748016019888495
+latest_time                  3000
+M_shaft_Nm                   -1.2873369741666666e-07
+Np_shaft                     0.0027414790243620478
+V_err_pct                    -0.008
+yplus_blades_avg             4.231
+yplus_blades_max             21.184
+yplus_walls_avg              10.395
+yplus_walls_max              28.755
+cells                        259721
+M_streamfunction             0.9259841585247142
+M_disc_v2                    0.9261374200768601
+disc_Fl                      {'11': np.float64(0.25594207296888627), '23': np.float64(0.5022195818552507), '32': np.float64(0.5632663084986408), '41': np.float64(0.6081886945588435), '53': np.float64(0.30347669458798254)}
+discharge_angle_lower_deg    39.99448125494273
+discharge_angle_upper_deg    -1.0693823048647153
+wall_time_h                  0.4113888888888889
+status                       OK-WARN
+fails                        []
+marks                        ['mesh WARN (upper interface: 1.38 % of its area has |n.theta| > 0.1 (> 2 x rung 3e 0.66 %))']

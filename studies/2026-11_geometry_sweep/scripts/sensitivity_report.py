@@ -54,7 +54,7 @@ def grid_slope(sim, x, i):
 def main():
     lev = S.LEV
     std = {(float(th), round(t * 1e3, 6), float(w)) for th in lev["theta_deg"]["levels"] for t in lev["t"]["levels"] for w in lev["w_over_D"]["levels"]}
-    rows = [r for r in csv.DictReader(open(R / "blade_sweep.csv")) if r["checks_status"] in ("OK", "OK-WARN")
+    rows = [r for r in csv.DictReader(open(R / "blade_sweep.csv")) if r["checks_status"] in ("OK", "OK-WARN") and r.get("height_mm", "") in ("", "24")
             and (float(r["theta"]), round(float(r["t_mm"]), 6), float(r["w"])) in std]      # the 36 sweep cases only (not the added ones)
     X = np.array([[float(r["theta"]), float(r["t_mm"]), float(r["w"])] for r in rows])
     y = np.array([float(r["Np_total"]) for r in rows])

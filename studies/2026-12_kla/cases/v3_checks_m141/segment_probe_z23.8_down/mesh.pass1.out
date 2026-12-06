@@ -1,0 +1,4 @@
+Running blockMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks_m141/segment_probe_z23.8_down
+Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks_m141/segment_probe_z23.8_down
+Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks_m141/segment_probe_z23.8_down
+/Volumes/OpenFOAM-v2606/bin/tools/RunFunctions: line 235: 23296 Terminated: 15          $appRun $appArgs "$@" > "$logFile" 2>&1

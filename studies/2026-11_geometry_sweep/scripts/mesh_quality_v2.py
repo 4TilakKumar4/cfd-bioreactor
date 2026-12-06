@@ -39,7 +39,7 @@ REPO = STUDY.parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(REPO / "scripts" / "post"))
 from mesh_interface_check import face_geometry, read_faces, read_labels, read_points, read_zones  # noqa: E402
-from foamio import read_internal  # noqa: E402
+from foamio import field_exists, read_field_text, read_internal  # noqa: E402
 
 CSV = STUDY / "results" / "mesh_quality.csv"
 COLS = ("case theta t w fill_mL cells V_liquid_mL V_err_pct nonortho_max nonortho_mean n_gt65 n_gt70 skew_max n_skew "
@@ -61,7 +61,7 @@ def boundary(P):
 
 
 def read_vec_field(p):
-    t = Path(p).read_text()
+    t = read_field_text(p)
     m = re.search(r"internalField\s+nonuniform\s+List<vector>\s*\n?\s*(\d+)\s*\(", t)
     n = int(m.group(1))
     body = t[m.end():]
@@ -69,7 +69,7 @@ def read_vec_field(p):
 
 
 def cell_centres(case):
-    t = (case / "0" / "C").read_text()
+    t = read_field_text(case / "0" / "C")
     m = re.search(r"internalField\s+nonuniform\s+List<vector>\s*\n?\s*(\d+)\s*\(", t)
     n = int(m.group(1))
     body = t[m.end():]
@@ -107,7 +107,7 @@ def main():
     der = info.get("derived", {})
     target = a.target_mL or info.get("fill_mL", 200.0)
     P = case / "constant" / "polyMesh"
-    if not ((case / "0" / "C").exists() and (case / "0" / "V").exists()):
+    if not (field_exists(case / "0" / "C") and field_exists(case / "0" / "V")):
         (case / "0").mkdir(exist_ok=True)
         subprocess.run(["openfoam", "-c", "postProcess -func writeCellCentres -time 0 > log.writeCellCentres 2>&1 && "
                         "postProcess -func writeCellVolumes -time 0 > log.writeCellVolumes0 2>&1"], cwd=case, check=True)

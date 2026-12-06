@@ -1,9 +1,69 @@
 # Status: studies/2026-11_geometry_sweep
 
-_Updated 2026-11-23 12:30_
+_Updated 2026-12-03 23:40_
+
+## Plan of 2026-12-03 (queued 23:09; limit 2026-12-04 11:00, extended by you to 15:00 at 10:02, then to 22:00 at 12:40)
+Driver: `scripts/chain_plan_20261203.sh` (pid logs/chain_plan_20261203.pid). Phone alert after each step; a watcher on
+every run. Nothing is committed (user: commits at the end). Order 1 -> 2 -> 3 -> 4 -> 5; never two 4-rank jobs at once.
+Disk at the start: 53 GB free; expected new output ~10 GB.
+
+| item | what | state |
+|---|---|---|
+| 1 | mixing-time map from the saved AMI tracer fields | **done 23:18**: `results/mixing_map.md` |
+| 1 | commit; remove cases/_buildtest | skipped: already done (commits 313502d, 54b061a; _buildtest removed 2026-11-23); no new commit (your word) |
+| 2 | steady sensitivities (zones 1.5 D, rotor +20/+40°, k-ω SST) at 24/54 and 17/47 mm, 8 cases | done 00:48: 5 OK; SST (both heights) and rot40 @17/47 failed **only** the convergence check -> fix attempt 1 running (below) |
+| 3 | injection-position test (AMI tracer restart) | skipped overnight (01:00 limit); **queued 12:32 on your word**, starts when the state check ends (~13:55): `scripts/chain_inject_20261204.sh`, case `cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI_injLow`; 6-12 s of AMI = ~3.3-6.5 h -> ends ~17:15 at the earliest, ~20:30 at the 12 s cap; hard stop at 21:55 if still running (`scripts/guard_2200_20261204.sh`) |
+| 4 | 17/47 mm blade sweep (36 + 3) + GP with height | done 05:21: 37 OK; th30_t1.2_w0.30 and th45_t1.2_w0.15 failed only the convergence check -> fix attempt 1 running; GP refit after |
+| 5 | LaheyKEpsilon gas-off check to 1.0 s | done 07:52: behaves like test B -> `results/twophase_lahey_check.md` |
+
+Choices made (no decision was needed; say if you want them changed):
+- "011:00" read as 11:00 on 2026-12-04.
+- Item 2 zones: radius 19.5 mm; axial extent kept (13.26 mm = 2.0 blade heights of this 6.5 mm blade, >= 1.5 asked). Taller
+  zones (1.5 blade heights above and below) are impossible: the tube would reach the floor and the boss enter the zone.
+- Item 2 rotation: +20/+40° about +z (counter-clockwise from above), both impellers, baffles and tube fixed.
+- Item 2 SST: on the baseline's mesh; epsilon = 0.09 k omega computed each iteration for the monitors and the energy balance.
+- Item 5: LaheyKEpsilon with laminar air stops at step 1 on a floating-point trap (it divides the gas k-epsilon, 0/0); the
+  term is multiplied by zero without gas, so the case runs with FOAM_SIGFPE=false (tested: no NaN). See its README.
+- blade_sweep.csv: new column height_mm (24 for the old rows); every older reader (sweep/sensitivity/iso/collapse/finish
+  reports) now keeps only the 24/54 rows, so their results are unchanged.
+
+Chain notes (newest first):
+<!-- plan 2026-12-03 chain notes -->
+- 2026-12-04 18:37 item 3 finished: theta95 volume Sc_t 0.7 5.56 s, 0.9 5.62 s (surface 8.57 / 8.94 s); results/injection_position_20261204.md.
+- 2026-12-04 14:22 item 3 cost 1866 s wall per simulated s; latest end (12 s cap) ~20:26, earlier if the mixing criterion is met.
+- 2026-12-04 14:12 item 3 started (your word, 12:30): injection-position test, cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI_injLow, 6-12 s of AMI (~3.3-6.5 h).
+- 2026-12-04 07:52 item 5 finished: without gas, LaheyKEpsilon behaves like test B; results/twophase_lahey_check.md.
+- 2026-12-04 05:21 item 5 started: cases/rung4iL_gasOffLaheyKEpsilon to 1.0 s (4 ranks).
+- 2026-12-04 05:21 item 4 finished (sweep rc 0): 37 OK, 2 FAILED, 0 skipped of 39; GP LOO RMSE total 1.35 %, lower 2.39 %. results/blade_sweep.csv (height_mm column), results/gp_heights.md.
+- 2026-12-04 00:48 item 4 started: 17/47 mm blade sweep, 39 cases (cases/sweep_z17_47/), projected end 05:55.
+- 2026-12-04 00:48 item 3 SKIPPED: the injection-position test could not finish by its 01:00 limit (queue reached at 00:48; the tracer needs at least 6 s of AMI = ~3.3 h, up to 12 s = ~6.5 h). Waiting for your word on when to run it.
+- 2026-12-04 00:48 item 2 finished: 8 of 8 done, FAILED: sst@24/54, sst@17/47, rot40@17/47; results/sensitivities_20261203.md.
 
 ## Running
-- Nothing. Queue empty.
+- **Item 3, injection-position test** (started 14:12, `scripts/chain_inject_20261204.sh`, 4 ranks, watcher): case
+  `cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI_injLow` (copy; slug at r 8 mm, azimuth 225°, z 16.87 mm, 912 cells; the
+  surface slug had 718). Ends when mixed + 2 s hold (>= 6 s) or at the 12 s cap: ~17:30 earliest, ~20:45 at the cap; guard stops
+  it at 21:55 (limit 22:00). -> `results/injection_position_20261204.md`.
+
+## Done 2026-12-04 (afternoon)
+- **State check, 17/47 mm** (11:09-14:12; `results/state_check_20261204.md`): 12 copies run 3000 -> 9000 iterations;
+  **0 of 12 changed** (all quantities to 4 figures). The low state (lower discharge 30-45°) is a converged second steady solution,
+  not a slow transient. 35 of 37 passing 17/47 sweep rows and the 17/47 baseline are in it; the 17/47 AMI run (N_p 1.34-1.38)
+  matches the high state instead. So the 17/47 steady sweep (and the GP refit with height) mixes two solution branches.
+  **Decision for you:** re-run the 17/47 sweep from a high-state start, or use 17/47 with AMI only, or leave as is (flagged).
+
+## Done 2026-12-04 (morning)
+- **Fix attempts for the 5 convergence failures** (`scripts/extend_20261204.py`; errors and counters in logs/error_log.md):
+  | case | attempt 1: 3000 -> 6000 it. | attempt 2: relaxation 0.7 -> 0.5, to 9000 it. | result |
+  |---|---|---|---|
+  | th30_t1.2_w0.30_z17_47 | OK (N_p 1.104 -> 1.176; lower discharge 49 -> 62°, low -> high state) | – | OK |
+  | th45_t1.2_w0.15_z17_47 | OK (N_p 1.538 -> 1.550) | – | OK |
+  | rot40 @17/47 | OK (N_p total 1.338, lower 0.732; high state) | – | OK |
+  | SST @24/54 | failed (torque oscillates ~2 %) | failed: torque_upper 0.93 %, mean_eps 1.86 % | **FAILED** (2 attempts used); N_p 1.339 (+0.1 % vs k-ε) |
+  | SST @17/47 | failed | failed: torque_lower 1.90 %, mean_magU 2.91 % | **FAILED** (2 attempts used); N_p 1.284 |
+  SST also gives P_ε/P_shaft 0.44 against 0.64–0.67 with k-ε (ε = 0.09 k ω under-predicts tank dissipation by ~30 %).
+- `results/sensitivities_20261203.md` and `results/gp_heights.md` rebuilt at 11:05 with these results.
+- Item 3 (injection test): queued at 12:32 on your word, after the state check (see the plan table).
 
 ## Finished 2026-11-23
 - **Impeller-height sensitivity test 17/47 mm** (`scripts/chain_z17_ami.sh`; steady 01:50-02:14, AMI 02:17-12:10; cost

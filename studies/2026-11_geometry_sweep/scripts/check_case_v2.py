@@ -30,7 +30,7 @@ STUDY = Path(__file__).resolve().parents[1]
 REPO = STUDY.parents[1]
 sys.path.insert(0, str(REPO / "scripts" / "post"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from foamio import column, read_dat_named, read_internal, time_dirs, wall_time  # noqa: E402
+from foamio import column, field_exists, read_dat_named, read_internal, time_dirs, wall_time  # noqa: E402
 
 D = 0.026
 
@@ -99,7 +99,7 @@ def main():
     res["P_shaft_W"] = 2 * math.pi * N * sum(abs(v) for v in Mz.values())
     res["single_impeller"] = single
     td = time_dirs(case)[-1]
-    V = read_internal(td / "V") if (td / "V").exists() else read_internal(case / "0" / "V")
+    V = read_internal(td / "V") if field_exists(td / "V") else read_internal(case / "0" / "V")
     eps = read_internal(td / "epsilon")
     res["P_eps_W"] = rho * float(np.sum(eps * V))
     res["P_ratio"] = res["P_eps_W"] / res["P_shaft_W"]

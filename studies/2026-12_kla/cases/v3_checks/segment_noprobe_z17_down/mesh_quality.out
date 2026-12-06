@@ -1,0 +1,54 @@
+case                     segment_noprobe_z17_down
+theta                    30
+t                        0.0015
+w                        0.8016001446048353
+fill_mL                  250.0
+cells                    343062
+V_liquid_mL              249.9866
+V_err_pct                -0.005
+nonortho_max             65.974166
+nonortho_mean            11.306183
+n_gt65                   9
+n_gt70                   0
+skew_max                 4.2877506
+n_skew                   24
+aspect_max               10.370712
+vol_min                  2.4402708e-12
+n_small_det              0
+n_concave                15173
+n_failed                 2
+failed_checks            Concave cells (using face planes) found; Max skewness = 4.2877506
+if_lower_max             0.3388
+if_lower_mean            0.0048
+if_lower_n005            309
+if_upper_max             0.445
+if_upper_mean            0.0032
+if_upper_n005            224
+if_lower_frac01          0.01102
+if_lower_n01             166
+if_upper_frac01          0.00709
+if_upper_n01             103
+if_worst_r_mm            16.02
+if_worst_z_mm            43.37
+if_worst_dist_shaft_mm   14.02
+if_worst_dist_tube_mm    10.22
+if_worst_dist_floor_mm   43.37
+H_mm                     84.754
+blade_h_min_mm           0.1346
+blade_h_med_mm           0.2764
+blade_h_p95_mm           0.3036
+yplus_blades_avg         6.018
+yplus_blades_max         31.229
+yplus_walls_avg          12.131
+yplus_walls_max          30.783
+clr_tube_zone_mm         1.2517
+clr_tube_zone_layers     1.71
+clr_zone_surface_mm      30.349
+clr_zone_surface_layers  20.96
+clr_probe_zone_mm        
+probe_tip_mm             
+planform                 segment
+probe                    False
+pump                     down
+flag                     WARN
+flag_reasons             24 skewed faces

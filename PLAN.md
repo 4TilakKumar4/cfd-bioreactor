@@ -37,6 +37,7 @@ Each **rung** is a model one step more realistic than the last. Every rung has a
 > - **Housekeeping 2026-11-20:** rung3_report per-impeller errors vs 1.34 removed (1.34 = both impellers); `results/rung2b_omega0_report.md` written; CLAUDE.md ladder columns now match the file.
 > - **Rung 3t result (2026-11-20 15:30, PROVISIONAL):** both transient-MRF runs reached 6 s and stay merged (stream-function M staircase 0.925, cylindrical 0.982; flat after 2.8 s). Torque vs steady: staircase +4.5 % (a step in the first 2 s, then flat), cylindrical +1.6 %; nu_t +11 % / +1 %. No rung-4-like growth. On the same cells as 3f, transient MRF does not leave the merged state; AMI does. Interpretation: row 3 ruled out to 6 s; rows 1/2 wait for the gas-off control. `results/rung3t_report.md`.
 > - **Geometry sweep (rung G, from 2026-11-20):** corrected Ambr 250 geometry + 36-case elephant-ear blade sweep, all in `studies/2026-11_geometry_sweep/` (see its README, STATUS and CLAUDE.md). Gas-off control postponed until it is done.
+> - **kLa study (from 2026-12-04):** geometry v3 from Miranda et al. (2026) (D 26.2 mm, W 11.8 mm, C/T 0.39, pH probe), power and mixing checks, then the Xu (2017) kLa plan, all in `studies/2026-12_kla/` (see its README, STATUS, CLAUDE.md and KLA_PLAN_V2.md).
 > - **Next:** rung 3f / 3t results; decide whether rung 4 moves to conforming zones; k-ω SST sensitivity.
 
 > [!warning] Check with the professor before rung 3

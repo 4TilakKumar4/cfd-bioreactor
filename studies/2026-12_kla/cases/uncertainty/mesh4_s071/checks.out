@@ -1,0 +1,43 @@
+case                         E_mesh4_s071
+theta                        30
+t                            0.0015
+w                            0.8016001446048353
+rho                          993.3
+rpm                          300.0
+planform                     segment
+probe                        True
+pump                         down
+zimp                         [0.0238, 0.0538]
+D                            0.0262
+mesh_flag                    PASS
+Fz_lower_N                   0.006905409151133334
+Fz_upper_N                   0.0016085320832999997
+mean_magU                    0.060270261068333324
+mean_eps                     0.006857888868833333
+convergence_pct              {'torque_lower': np.float64(0.00010648023485629104), 'torque_upper': np.float64(0.0002169561990551443), 'mean_magU': np.float64(0.0001789825548315197), 'mean_eps': np.float64(0.00011202662966869704)}
+iterations                   3000
+Np_lower                     0.9901395929319098
+Np_upper                     0.7169798628235555
+Np_total                     1.7071194557554654
+P_shaft_W                    0.0026167414693566904
+single_impeller              False
+P_eps_W                      0.0013622660629646535
+P_ratio                      0.5205963519581314
+latest_time                  3000
+M_shaft_Nm                   -1.1668947318333334e-07
+Np_shaft                     0.0023915785343998452
+V_err_pct                    -0.009
+yplus_blades_avg             5.929
+yplus_blades_max             25.286
+yplus_walls_avg              12.01
+yplus_walls_max              30.458
+cells                        163300
+M_streamfunction             0.8879845977390692
+M_disc_v2                    0.996161058683065
+disc_Fl                      {'18': np.float64(0.12702474393409996), '30': np.float64(0.4339586525379201), '39': np.float64(0.42289208109880133), '48': np.float64(0.4245217953589442), '60': np.float64(0.3051211029443837)}
+discharge_angle_lower_deg    61.762853393417906
+discharge_angle_upper_deg    5.122071427276421
+wall_time_h                  0.2561111111111111
+status                       OK
+fails                        []
+marks                        []

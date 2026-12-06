@@ -1,0 +1,43 @@
+case                         ellipse_probe_z23.8_up
+theta                        30
+t                            0.0015
+w                            0.8016001446048353
+rho                          993.3
+rpm                          441
+planform                     ellipse
+probe                        True
+pump                         up
+zimp                         [0.0238, 0.0538]
+D                            0.0262
+mesh_flag                    PASS
+Fz_lower_N                   -0.006215746828083333
+Fz_upper_N                   -0.010602892903833334
+mean_magU                    0.07195991659583333
+mean_eps                     0.018626121346666667
+convergence_pct              {'torque_lower': np.float64(0.917564043868338), 'torque_upper': np.float64(0.7267142366644463), 'mean_magU': np.float64(0.9428050619608962), 'mean_eps': np.float64(1.3125637305554936)}
+iterations                   6000
+Np_lower                     0.6873856447333
+Np_upper                     0.7681026629768628
+Np_total                     1.4554883077101628
+P_shaft_W                    0.007086921632159942
+single_impeller              False
+P_eps_W                      0.004523589563427328
+P_ratio                      0.6383010562582776
+latest_time                  6000
+M_shaft_Nm                   3.279212126583333e-07
+Np_shaft                     0.003110196365002116
+V_err_pct                    -0.007
+yplus_blades_avg             5.923
+yplus_blades_max             25.487
+yplus_walls_avg              11.558
+yplus_walls_max              35.736
+cells                        367076
+M_streamfunction             -0.0
+M_disc_v2                    0.0
+disc_Fl                      {'18': np.float64(0.014268882190663919), '30': np.float64(-0.0), '39': np.float64(-0.0), '48': np.float64(0.0010345888693369637), '60': np.float64(0.04033494351263013)}
+discharge_angle_lower_deg    4.601894166682671
+discharge_angle_upper_deg    53.816605174604334
+wall_time_h                  None
+status                       FAILED-CHECKS
+fails                        ['not converged: torque_lower 0.92 %, torque_upper 0.73 %, mean_magU 0.94 %, mean_eps 1.31 %']
+marks                        []

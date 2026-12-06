@@ -1,0 +1,4 @@
+Running decomposePar on /Users/saros/research/cfd-bioreactor/cases/rung4iL_gasOffLaheyKEpsilon
+Running postProcess on /Users/saros/research/cfd-bioreactor/cases/rung4iL_gasOffLaheyKEpsilon
+Running reactingTwoPhaseEulerFoam (4 processes) on /Users/saros/research/cfd-bioreactor/cases/rung4iL_gasOffLaheyKEpsilon 
+Running reconstructPar on /Users/saros/research/cfd-bioreactor/cases/rung4iL_gasOffLaheyKEpsilon

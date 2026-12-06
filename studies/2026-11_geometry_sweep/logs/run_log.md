@@ -1086,3 +1086,429 @@ wrote /Users/saros/research/cfd-bioreactor/results/twophase_isolation.md
 2026-11-23 12:10:33  ntfy sent (rc 0): CFD z17/47 AMI done; results/ami_heights_sensitivity.md written
 2026-11-23 12:10:33  z17/47 AMI chain: chain finished
 2026-11-23 12:11:12  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47_AMI: finished: N_p total 1.335; θ95 volume 8.48 / 8.82 s (Sc_t 0.7/0.9)
+2026-12-03 23:16:44  plan 2026-12-03 item 1: mixing-time map started (scripts/mixmap.py)
+2026-12-03 23:18:41  ntfy sent (rc 0): CFD plan item 1 done: mixing map results/mixing_map.md. Layer above upper impeller theta95 8.95/9.02 s vs rest 8.05/7.42 s (24/54 vs 17/47, Sc_t 0.7); volume mixed from 4.4 s on: 1 % / 0 %
+2026-12-03 23:18:41  plan 2026-12-03 item 1: mixing map written (results/mixing_map.md)
+2026-12-03 23:18:41  sensitivity 2026-12-03: start 1 cases, 4 serial jobs side by side
+2026-12-03 23:18:41  sensitivity 2026-12-03: batch finished
+2026-12-03 23:19:37  plan 2026-12-03 item 2: steady sensitivity batch started (scripts/sens_20261203.py; 8 cases, 4 serial jobs)
+2026-12-03 23:19:37  sensitivity 2026-12-03: start 8 cases, 4 serial jobs side by side
+2026-12-03 23:19:39  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: mesh (4 volume passes)
+2026-12-03 23:19:39  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: mesh (4 volume passes)
+2026-12-03 23:19:47  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_sst: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:19:47  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:20:47  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_sst: run started (simpleFoam)
+2026-12-03 23:20:47  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: run started (simpleFoam)
+2026-12-03 23:21:43  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:21:54  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-03 23:22:43  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: run started (simpleFoam)
+2026-12-03 23:22:54  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: run started (simpleFoam)
+2026-12-03 23:28:08  plan 2026-12-03 chain: waiting for the steady sensitivity batch (pid 42244)
+2026-12-03 23:52:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_sst: ERROR checks failed: not converged: torque_lower 0.59 %, mean_magU 3.33 %, mean_eps 0.74 %
+2026-12-03 23:52:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_sst: done, N_p 1.3344 (lower 0.7359, upper 0.5985), P_eps/P_shaft 0.422, M 0.834, FAILED-CHECKS, 0.54 h
+2026-12-03 23:52:32  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: ERROR checks failed: not converged: torque_lower 1.52 %, mean_magU 2.28 %, mean_eps 1.92 %
+2026-12-03 23:52:32  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: done, N_p 1.2487 (lower 0.6774, upper 0.5713), P_eps/P_shaft 0.448, M 0.803, FAILED-CHECKS, 0.55 h
+2026-12-03 23:53:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_zoneR19.5: done, N_p 1.3525 (lower 0.7502, upper 0.6023), P_eps/P_shaft 0.646, M 0.869, OK, 0.56 h
+2026-12-03 23:55:07  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_zoneR19.5: done, N_p 1.3564 (lower 0.7426, upper 0.6138), P_eps/P_shaft 0.663, M 0.869, OK, 0.59 h
+2026-12-04 00:02:03  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot20: mesh (4 volume passes)
+2026-12-04 00:02:33  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: mesh (4 volume passes)
+2026-12-04 00:03:03  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot40: mesh (4 volume passes)
+2026-12-04 00:03:38  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot20: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:04:14  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:04:38  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_rot20: run started (simpleFoam)
+2026-12-04 00:04:38  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot40: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:05:08  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: mesh (4 volume passes)
+2026-12-04 00:05:14  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: run started (simpleFoam)
+2026-12-04 00:05:38  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_rot40: run started (simpleFoam)
+2026-12-04 00:07:02  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: mesh PASS; solving (simpleFoam, serial, 3000 iterations)
+2026-12-04 00:08:02  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: run started (simpleFoam)
+2026-12-04 00:33:04  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot20: done, N_p 1.3408 (lower 0.7509, upper 0.5899), P_eps/P_shaft 0.643, M 0.877, OK, 0.52 h
+2026-12-04 00:34:41  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_rot40: done, N_p 1.3477 (lower 0.7462, upper 0.6015), P_eps/P_shaft 0.638, M 0.871, OK, 0.53 h
+2026-12-04 00:34:44  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot20: done, N_p 1.2089 (lower 0.6017, upper 0.6072), P_eps/P_shaft 0.674, M 0.881, OK, 0.54 h
+2026-12-04 00:37:09  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: ERROR checks failed: not converged: torque_lower 9.81 %, mean_magU 1.06 %, mean_eps 3.80 %
+2026-12-04 00:37:09  sensitivity 2026-12-03: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: done, N_p 1.3104 (lower 0.7052, upper 0.6052), P_eps/P_shaft 0.669, M 0.869, FAILED-CHECKS, 0.53 h
+2026-12-04 00:47:09  sensitivity 2026-12-03: batch finished
+2026-12-04 00:48:09  plan 2026-12-03 chain: item 2 done (steady sensitivities, 8 of 8 done, FAILED: sst@24/54, sst@17/47, rot40@17/47): results/sensitivities_20261203.md
+2026-12-04 00:48:10  ntfy sent (rc 0): CFD plan: item 2 done (steady sensitivities, 8 of 8 done, FAILED: sst@24/54, sst@17/47, rot40@17/47): results/sensitivities_20261203.md
+2026-12-04 00:48:10  plan 2026-12-03 chain: item 3 (injection-position test) SKIPPED: cannot finish by 01:00 (needs >= 6 s of AMI, ~3.3 h at ~1,950 s per simulated s)
+2026-12-04 00:48:10  ntfy sent (rc 0): CFD plan: item 3 (injection-position test) SKIPPED: cannot finish by 01:00 (needs >= 6 s of AMI, ~3.3 h at ~1,950 s per simulated s)
+2026-12-04 00:48:10  plan 2026-12-03 chain: item 4: 17/47 mm sweep started (39 cases, 4 serial jobs, watcher per case; projected end 05:55; no new case after 10:25)
+2026-12-04 00:48:10  sweep: start 39 cases at impeller heights z17_47, 4 serial jobs side by side, sparge outlet r = 8 mm
+2026-12-04 00:48:10  th30_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:48:10  th35_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:48:10  th40_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:48:10  th45_t1_w0.30_z17_47: build + mesh
+2026-12-04 00:49:44  th40_t1_w0.30_z17_47: mesh PASS (259741 cells); solving
+2026-12-04 00:49:44  th45_t1_w0.30_z17_47: mesh PASS (259374 cells); solving
+2026-12-04 00:49:45  th35_t1_w0.30_z17_47: mesh PASS (259434 cells); solving
+2026-12-04 00:49:46  th30_t1_w0.30_z17_47: mesh PASS (260015 cells); solving
+2026-12-04 00:50:45  ntfy sent (rc 0): CFD th40_t1_w0.30: run started (simpleFoam)
+2026-12-04 00:50:45  ntfy sent (rc 0): CFD th45_t1_w0.30: run started (simpleFoam)
+2026-12-04 00:50:46  ntfy sent (rc 0): CFD th35_t1_w0.30: run started (simpleFoam)
+2026-12-04 00:50:46  ntfy sent (rc 0): CFD th30_t1_w0.30: run started (simpleFoam)
+2026-12-04 01:14:22  th45_t1_w0.30_z17_47: done, N_p 1.86718, P_eps/P_shaft 0.748, M 0.9354, OK, 0.44 h
+2026-12-04 01:14:22  th30_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:14:24  th40_t1_w0.30_z17_47: done, N_p 1.57195, P_eps/P_shaft 0.7215, M 0.9436, OK, 0.44 h
+2026-12-04 01:14:24  th35_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:14:35  th35_t1_w0.30_z17_47: done, N_p 1.28449, P_eps/P_shaft 0.6926, M 0.926, OK, 0.44 h
+2026-12-04 01:14:35  th40_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:14:59  th30_t1_w0.30_z17_47: done, N_p 1.02825, P_eps/P_shaft 0.6528, M 0.9098, OK, 0.45 h
+2026-12-04 01:14:59  th45_t1_w0.40_z17_47: build + mesh
+2026-12-04 01:16:02  th30_t1_w0.40_z17_47: mesh PASS (268252 cells); solving
+2026-12-04 01:16:03  th35_t1_w0.40_z17_47: mesh WARN (267187 cells); solving
+2026-12-04 01:16:13  th40_t1_w0.40_z17_47: mesh PASS (267942 cells); solving
+2026-12-04 01:16:39  th45_t1_w0.40_z17_47: mesh WARN (266692 cells); solving
+2026-12-04 01:17:02  ntfy sent (rc 0): CFD th30_t1_w0.40: run started (simpleFoam)
+2026-12-04 01:17:03  ntfy sent (rc 0): CFD th35_t1_w0.40: run started (simpleFoam)
+2026-12-04 01:17:14  ntfy sent (rc 0): CFD th40_t1_w0.40: run started (simpleFoam)
+2026-12-04 01:17:39  ntfy sent (rc 0): CFD th45_t1_w0.40: run started (simpleFoam)
+2026-12-04 01:41:57  th35_t1_w0.40_z17_47: done, N_p 1.40954, P_eps/P_shaft 0.7184, M 0.9486, OK-WARN, 0.46 h
+2026-12-04 01:41:57  th30_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:42:07  th40_t1_w0.40_z17_47: done, N_p 1.74722, P_eps/P_shaft 0.7487, M 0.9569, OK, 0.46 h
+2026-12-04 01:42:07  th35_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:42:17  th30_t1_w0.40_z17_47: done, N_p 1.0928, P_eps/P_shaft 0.6787, M 0.9213, OK, 0.47 h
+2026-12-04 01:42:17  th40_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:42:20  th45_t1_w0.40_z17_47: done, N_p 2.10334, P_eps/P_shaft 0.7687, M 0.9927, OK-WARN, 0.46 h
+2026-12-04 01:42:20  th45_t1_w0.50_z17_47: build + mesh
+2026-12-04 01:43:44  th30_t1_w0.50_z17_47: mesh WARN (272466 cells); solving
+2026-12-04 01:43:50  th35_t1_w0.50_z17_47: mesh WARN (271163 cells); solving
+2026-12-04 01:44:02  th40_t1_w0.50_z17_47: mesh WARN (271111 cells); solving
+2026-12-04 01:44:03  th45_t1_w0.50_z17_47: mesh WARN (270239 cells); solving
+2026-12-04 01:44:44  ntfy sent (rc 0): CFD th30_t1_w0.50: run started (simpleFoam)
+2026-12-04 01:44:50  ntfy sent (rc 0): CFD th35_t1_w0.50: run started (simpleFoam)
+2026-12-04 01:45:02  ntfy sent (rc 0): CFD th40_t1_w0.50: run started (simpleFoam)
+2026-12-04 01:45:04  ntfy sent (rc 0): CFD th45_t1_w0.50: run started (simpleFoam)
+2026-12-04 02:10:28  th45_t1_w0.50_z17_47: done, N_p 2.25975, P_eps/P_shaft 0.7778, M 0.9843, OK-WARN, 0.47 h
+2026-12-04 02:10:28  th30_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:10:32  th35_t1_w0.50_z17_47: done, N_p 1.4841, P_eps/P_shaft 0.7314, M 0.9561, OK-WARN, 0.47 h
+2026-12-04 02:10:32  th35_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:10:35  th40_t1_w0.50_z17_47: done, N_p 1.87511, P_eps/P_shaft 0.7598, M 0.9723, OK-WARN, 0.47 h
+2026-12-04 02:10:35  th40_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:10:48  th30_t1_w0.50_z17_47: done, N_p 1.13517, P_eps/P_shaft 0.6886, M 0.9283, OK-WARN, 0.48 h
+2026-12-04 02:10:48  th45_t1.2_w0.30_z17_47: build + mesh
+2026-12-04 02:12:04  th30_t1.2_w0.30_z17_47: mesh PASS (260351 cells); solving
+2026-12-04 02:12:06  th35_t1.2_w0.30_z17_47: mesh PASS (260102 cells); solving
+2026-12-04 02:12:09  th40_t1.2_w0.30_z17_47: mesh PASS (259985 cells); solving
+2026-12-04 02:12:20  th45_t1.2_w0.30_z17_47: mesh WARN (259721 cells); solving
+2026-12-04 02:13:05  ntfy sent (rc 0): CFD th30_t1.2_w0.30: run started (simpleFoam)
+2026-12-04 02:13:06  ntfy sent (rc 0): CFD th35_t1.2_w0.30: run started (simpleFoam)
+2026-12-04 02:13:09  ntfy sent (rc 0): CFD th40_t1.2_w0.30: run started (simpleFoam)
+2026-12-04 02:13:21  ntfy sent (rc 0): CFD th45_t1.2_w0.30: run started (simpleFoam)
+2026-12-04 02:37:07  th35_t1.2_w0.30_z17_47: done, N_p 1.35055, P_eps/P_shaft 0.692, M 0.9205, OK, 0.44 h
+2026-12-04 02:37:07  th30_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:37:14  th45_t1.2_w0.30_z17_47: done, N_p 1.9161, P_eps/P_shaft 0.748, M 0.926, OK-WARN, 0.44 h
+2026-12-04 02:37:14  th35_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:37:14  th40_t1.2_w0.30_z17_47: done, N_p 1.61628, P_eps/P_shaft 0.7202, M 0.9334, OK, 0.44 h
+2026-12-04 02:37:14  th40_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:38:34  th30_t1.2_w0.30_z17_47: ERROR checks failed: not converged: torque_lower 2.26 %, mean_eps 0.89 %
+2026-12-04 02:38:34  th30_t1.2_w0.30_z17_47: done, N_p 1.10358, P_eps/P_shaft 0.6543, M 0.905, FAILED-CHECKS, 0.47 h
+2026-12-04 02:38:34  th45_t1.2_w0.40_z17_47: build + mesh
+2026-12-04 02:38:50  th30_t1.2_w0.40_z17_47: mesh PASS (268598 cells); solving
+2026-12-04 02:38:55  th40_t1.2_w0.40_z17_47: mesh WARN (267894 cells); solving
+2026-12-04 02:38:56  th35_t1.2_w0.40_z17_47: mesh PASS (267754 cells); solving
+2026-12-04 02:39:50  ntfy sent (rc 0): CFD th30_t1.2_w0.40: run started (simpleFoam)
+2026-12-04 02:39:56  ntfy sent (rc 0): CFD th40_t1.2_w0.40: run started (simpleFoam)
+2026-12-04 02:39:56  ntfy sent (rc 0): CFD th35_t1.2_w0.40: run started (simpleFoam)
+2026-12-04 02:40:18  th45_t1.2_w0.40_z17_47: mesh PASS (267334 cells); solving
+2026-12-04 02:41:18  ntfy sent (rc 0): CFD th45_t1.2_w0.40: run started (simpleFoam)
+2026-12-04 03:04:48  th40_t1.2_w0.40_z17_47: done, N_p 1.79016, P_eps/P_shaft 0.7471, M 0.9418, OK-WARN, 0.46 h
+2026-12-04 03:04:48  th30_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:04:57  th35_t1.2_w0.40_z17_47: done, N_p 1.45312, P_eps/P_shaft 0.7151, M 0.9271, OK, 0.46 h
+2026-12-04 03:04:57  th35_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:05:11  th30_t1.2_w0.40_z17_47: done, N_p 1.14515, P_eps/P_shaft 0.6742, M 0.9126, OK, 0.47 h
+2026-12-04 03:05:11  th40_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:06:02  th45_t1.2_w0.40_z17_47: done, N_p 2.14946, P_eps/P_shaft 0.7689, M 0.976, OK, 0.46 h
+2026-12-04 03:06:02  th45_t1.2_w0.50_z17_47: build + mesh
+2026-12-04 03:06:34  th30_t1.2_w0.50_z17_47: mesh PASS (273122 cells); solving
+2026-12-04 03:06:45  th35_t1.2_w0.50_z17_47: mesh PASS (271795 cells); solving
+2026-12-04 03:06:57  th40_t1.2_w0.50_z17_47: mesh PASS (271550 cells); solving
+2026-12-04 03:07:35  ntfy sent (rc 0): CFD th30_t1.2_w0.50: run started (simpleFoam)
+2026-12-04 03:07:45  ntfy sent (rc 0): CFD th35_t1.2_w0.50: run started (simpleFoam)
+2026-12-04 03:07:48  th45_t1.2_w0.50_z17_47: mesh PASS (270628 cells); solving
+2026-12-04 03:07:58  ntfy sent (rc 0): CFD th40_t1.2_w0.50: run started (simpleFoam)
+2026-12-04 03:08:48  ntfy sent (rc 0): CFD th45_t1.2_w0.50: run started (simpleFoam)
+2026-12-04 03:33:41  th35_t1.2_w0.50_z17_47: done, N_p 1.52124, P_eps/P_shaft 0.7289, M 0.9367, OK, 0.48 h
+2026-12-04 03:33:41  th30_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:33:41  th40_t1.2_w0.50_z17_47: done, N_p 1.90227, P_eps/P_shaft 0.7571, M 0.9605, OK, 0.47 h
+2026-12-04 03:33:41  th35_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:33:48  th30_t1.2_w0.50_z17_47: done, N_p 1.17987, P_eps/P_shaft 0.6858, M 0.9112, OK, 0.48 h
+2026-12-04 03:33:48  th40_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:34:16  th45_t1.2_w0.50_z17_47: done, N_p 2.2927, P_eps/P_shaft 0.7756, M 0.9844, OK, 0.47 h
+2026-12-04 03:34:16  th45_t1.5_w0.30_z17_47: build + mesh
+2026-12-04 03:35:17  th35_t1.5_w0.30_z17_47: mesh WARN (261055 cells); solving
+2026-12-04 03:35:17  th30_t1.5_w0.30_z17_47: mesh PASS (260945 cells); solving
+2026-12-04 03:35:24  th40_t1.5_w0.30_z17_47: mesh WARN (260936 cells); solving
+2026-12-04 03:35:52  th45_t1.5_w0.30_z17_47: mesh WARN (260326 cells); solving
+2026-12-04 03:36:17  ntfy sent (rc 0): CFD th35_t1.5_w0.30: run started (simpleFoam)
+2026-12-04 03:36:18  ntfy sent (rc 0): CFD th30_t1.5_w0.30: run started (simpleFoam)
+2026-12-04 03:36:24  ntfy sent (rc 0): CFD th40_t1.5_w0.30: run started (simpleFoam)
+2026-12-04 03:36:53  ntfy sent (rc 0): CFD th45_t1.5_w0.30: run started (simpleFoam)
+2026-12-04 04:01:00  th35_t1.5_w0.30_z17_47: done, N_p 1.44057, P_eps/P_shaft 0.6909, M 0.8889, OK-WARN, 0.46 h
+2026-12-04 04:01:00  th30_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:01:04  th45_t1.5_w0.30_z17_47: done, N_p 1.99553, P_eps/P_shaft 0.743, M 0.9292, OK-WARN, 0.45 h
+2026-12-04 04:01:04  th35_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:01:12  th40_t1.5_w0.30_z17_47: done, N_p 1.72264, P_eps/P_shaft 0.7188, M 0.9166, OK-WARN, 0.46 h
+2026-12-04 04:01:12  th40_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:02:28  th30_t1.5_w0.30_z17_47: done, N_p 1.28811, P_eps/P_shaft 0.633, M 0.8695, OK, 0.48 h
+2026-12-04 04:02:28  th45_t1.5_w0.40_z17_47: build + mesh
+2026-12-04 04:02:44  th30_t1.5_w0.40_z17_47: mesh PASS (264338 cells); solving
+2026-12-04 04:02:46  th35_t1.5_w0.40_z17_47: mesh PASS (264544 cells); solving
+2026-12-04 04:02:52  th40_t1.5_w0.40_z17_47: mesh WARN (263601 cells); solving
+2026-12-04 04:03:44  ntfy sent (rc 0): CFD th30_t1.5_w0.40: run started (simpleFoam)
+2026-12-04 04:03:46  ntfy sent (rc 0): CFD th35_t1.5_w0.40: run started (simpleFoam)
+2026-12-04 04:03:52  ntfy sent (rc 0): CFD th40_t1.5_w0.40: run started (simpleFoam)
+2026-12-04 04:04:13  th45_t1.5_w0.40_z17_47: mesh WARN (263021 cells); solving
+2026-12-04 04:05:13  ntfy sent (rc 0): CFD th45_t1.5_w0.40: run started (simpleFoam)
+2026-12-04 04:28:36  th40_t1.5_w0.40_z17_47: done, N_p 1.84953, P_eps/P_shaft 0.7411, M 0.9427, OK-WARN, 0.46 h
+2026-12-04 04:28:36  th30_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:28:55  th35_t1.5_w0.40_z17_47: done, N_p 1.53188, P_eps/P_shaft 0.713, M 0.9114, OK, 0.46 h
+2026-12-04 04:28:55  th35_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:29:13  th30_t1.5_w0.40_z17_47: done, N_p 1.22906, P_eps/P_shaft 0.6688, M 0.8643, OK, 0.47 h
+2026-12-04 04:29:13  th40_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:29:47  th45_t1.5_w0.40_z17_47: done, N_p 2.20324, P_eps/P_shaft 0.7658, M 0.9641, OK-WARN, 0.46 h
+2026-12-04 04:29:47  th45_t1.5_w0.50_z17_47: build + mesh
+2026-12-04 04:30:24  th30_t1.5_w0.50_z17_47: mesh PASS (272938 cells); solving
+2026-12-04 04:30:43  th35_t1.5_w0.50_z17_47: mesh PASS (273440 cells); solving
+2026-12-04 04:30:58  th40_t1.5_w0.50_z17_47: mesh PASS (272412 cells); solving
+2026-12-04 04:31:24  ntfy sent (rc 0): CFD th30_t1.5_w0.50: run started (simpleFoam)
+2026-12-04 04:31:34  th45_t1.5_w0.50_z17_47: mesh PASS (271799 cells); solving
+2026-12-04 04:31:44  ntfy sent (rc 0): CFD th35_t1.5_w0.50: run started (simpleFoam)
+2026-12-04 04:31:59  ntfy sent (rc 0): CFD th40_t1.5_w0.50: run started (simpleFoam)
+2026-12-04 04:32:34  ntfy sent (rc 0): CFD th45_t1.5_w0.50: run started (simpleFoam)
+2026-12-04 04:57:54  th30_t1.5_w0.50_z17_47: done, N_p 1.24421, P_eps/P_shaft 0.6788, M 0.8858, OK, 0.49 h
+2026-12-04 04:57:54  th45_t1.2_w0.15_z17_47: build + mesh
+2026-12-04 04:57:55  th35_t1.5_w0.50_z17_47: done, N_p 1.56827, P_eps/P_shaft 0.7254, M 0.9122, OK, 0.48 h
+2026-12-04 04:57:55  th45_t1.2_w0.20_z17_47: build + mesh
+2026-12-04 04:57:59  th40_t1.5_w0.50_z17_47: done, N_p 1.94053, P_eps/P_shaft 0.7533, M 0.9543, OK, 0.48 h
+2026-12-04 04:57:59  th45_t1.2_w0.25_z17_47: build + mesh
+2026-12-04 04:58:23  th45_t1.5_w0.50_z17_47: done, N_p 2.32778, P_eps/P_shaft 0.7755, M 0.9748, OK, 0.48 h
+2026-12-04 04:59:18  th45_t1.2_w0.15_z17_47: mesh PASS (248259 cells); solving
+2026-12-04 04:59:21  th45_t1.2_w0.20_z17_47: mesh PASS (252142 cells); solving
+2026-12-04 04:59:28  th45_t1.2_w0.25_z17_47: mesh PASS (255663 cells); solving
+2026-12-04 05:00:18  ntfy sent (rc 0): CFD th45_t1.2_w0.15: run started (simpleFoam)
+2026-12-04 05:00:22  ntfy sent (rc 0): CFD th45_t1.2_w0.20: run started (simpleFoam)
+2026-12-04 05:00:28  ntfy sent (rc 0): CFD th45_t1.2_w0.25: run started (simpleFoam)
+2026-12-04 05:21:27  th45_t1.2_w0.25_z17_47: done, N_p 1.76734, P_eps/P_shaft 0.7269, M 0.9247, OK, 0.39 h
+2026-12-04 05:21:46  th45_t1.2_w0.15_z17_47: ERROR checks failed: not converged: torque_lower 1.53 %, mean_magU 3.58 %, mean_eps 2.35 %
+2026-12-04 05:21:46  th45_t1.2_w0.15_z17_47: done, N_p 1.53792, P_eps/P_shaft 0.6552, M 0.8482, FAILED-CHECKS, 0.40 h
+2026-12-04 05:21:50  th45_t1.2_w0.20_z17_47: done, N_p 1.58207, P_eps/P_shaft 0.7062, M 0.8826, OK, 0.40 h
+2026-12-04 05:21:50  sweep: finished
+2026-12-04 05:21:51  plan 2026-12-03 chain: item 4 done (17/47 mm sweep, rc 0): 37 OK, 2 FAILED, 0 skipped of 39; GP LOO RMSE total 1.35 %, lower 2.39 %; results/gp_heights.md
+2026-12-04 05:21:51  ntfy sent (rc 0): CFD plan: item 4 done (17/47 mm sweep, rc 0): 37 OK, 2 FAILED, 0 skipped of 39; GP LOO RMSE total 1.35 %, lower 2.39 %; results/gp_heights.md
+2026-12-04 05:21:51  plan 2026-12-03 chain: item 5: LaheyKEpsilon gas-off check started (run.pid 65820)
+2026-12-04 05:22:31  ntfy sent (rc 0): CFD th45_t1.2_w0.15: finished: N_p total 1.538, P_eps/P_shaft 0.66, checks FAILED-CHECKS
+2026-12-04 05:22:35  ntfy sent (rc 0): CFD th45_t1.2_w0.20: finished: N_p total 1.582, P_eps/P_shaft 0.71, checks OK
+2026-12-04 05:22:42  ntfy sent (rc 0): CFD th45_t1.2_w0.25: finished: N_p total 1.767, P_eps/P_shaft 0.73, checks OK
+2026-12-04 05:22:51  plan 2026-12-03 chain: item 5: watcher started (pid 66598)
+2026-12-04 05:22:51  ntfy sent (rc 0): CFD rung4iL_gasOffLaheyKEpsilon: run started (reactingTwoPhaseEulerFoam)
+2026-12-04 05:22:52  ntfy sent (rc 0): CFD rung4iL_gasOffLaheyKEpsilon: max Courant 0.05 > 3x its running median 0.01
+2026-12-04 05:31:51  plan 2026-12-03 chain: item 5: cost 10531 s per simulated s (test B ~9,400); expected end ~08:33
+2026-12-04 05:31:51  ntfy sent (rc 0): CFD plan: item 5: cost 10531 s per simulated s (test B ~9,400); expected end ~08:33
+2026-12-04 05:32:52  ntfy sent (rc 0): CFD rung4iL_gasOffLaheyKEpsilon: impellerLower torque -3.71e-05 N m is outside ±50 % of its recent mean 0.000253
+2026-12-04 05:32:52  ntfy sent (rc 0): CFD rung4iL_gasOffLaheyKEpsilon: impellerUpper torque -3.43e-05 N m is outside ±50 % of its recent mean 0.000249
+2026-12-04 07:51:53  plan 2026-12-03 chain: item 5: Allrun ended; latest time 1
+2026-12-04 07:52:13  plan 2026-12-03 chain: item 5: flowmon rc 0
+2026-12-04 07:52:13  plan 2026-12-03 chain: item 5 done: without gas, LaheyKEpsilon behaves like test B (results/twophase_lahey_check.md)
+2026-12-04 07:52:14  ntfy sent (rc 0): CFD plan: item 5 done: without gas, LaheyKEpsilon behaves like test B (results/twophase_lahey_check.md)
+2026-12-04 07:52:14  plan 2026-12-03 chain: chain finished
+2026-12-04 07:53:15  ntfy sent (rc 0): CFD rung4iL_gasOffLaheyKEpsilon: finished at t = 1 s; no results file (expected for this case)
+2026-12-04 10:04:23  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: restart 3000 -> 6000 iterations (fix attempt 1)
+2026-12-04 10:04:23  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: restart 3000 -> 6000 iterations (fix attempt 1)
+2026-12-04 10:04:23  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_sst: restart 3000 -> 6000 iterations (fix attempt 1)
+2026-12-04 10:04:23  extend 2026-12-04: th30_t1.2_w0.30_z17_47: restart 3000 -> 6000 iterations (fix attempt 1)
+2026-12-04 10:31:16  extend 2026-12-04: th30_t1.2_w0.30_z17_47: done at 6000 iterations, N_p 1.1760 (lower 0.6447), P_eps/P_shaft 0.637, OK; change over last 20 %: torque_lower 0.00 %, torque_upper 0.02 %, mean_magU 0.05 %, mean_eps 0.07 %; 0.45 h
+2026-12-04 10:36:00  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40: done at 6000 iterations, N_p 1.3381 (lower 0.7319), P_eps/P_shaft 0.657, OK; change over last 20 %: torque_lower 0.00 %, torque_upper 0.00 %, mean_magU 0.00 %, mean_eps 0.00 %; 0.53 h
+2026-12-04 10:36:46  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_sst: done at 6000 iterations, N_p 1.3463 (lower 0.7372), P_eps/P_shaft 0.433, FAILED-CHECKS; change over last 20 %: torque_lower 0.31 %, torque_upper 2.84 %, mean_magU 2.25 %, mean_eps 1.76 %; 0.54 h
+2026-12-04 10:37:17  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: done at 6000 iterations, N_p 1.2740 (lower 0.7091), P_eps/P_shaft 0.436, FAILED-CHECKS; change over last 20 %: torque_lower 1.27 %, torque_upper 4.11 %, mean_magU 2.79 %, mean_eps 1.23 %; 0.55 h
+2026-12-04 10:37:25  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: fix attempt 2 (2026-12-04): restarted to 9000 iterations, under-relaxation 0.7 -> 0.5
+2026-12-04 10:37:25  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_sst: fix attempt 2 (2026-12-04): restarted to 9000 iterations, under-relaxation 0.7 -> 0.5
+2026-12-04 10:41:16  extend 2026-12-04: th45_t1.2_w0.15_z17_47: restart 3000 -> 6000 iterations (fix attempt 1)
+2026-12-04 11:03:15  extend 2026-12-04: th45_t1.2_w0.15_z17_47: done at 6000 iterations, N_p 1.5503 (lower 0.8813), P_eps/P_shaft 0.650, OK; change over last 20 %: torque_lower 0.00 %, torque_upper 0.04 %, mean_magU 0.01 %, mean_eps 0.03 %; 0.37 h
+2026-12-04 11:05:12  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_sst: done at 9000 iterations, N_p 1.3386 (lower 0.7380), P_eps/P_shaft 0.441, FAILED-CHECKS; change over last 20 %: torque_lower 0.42 %, torque_upper 0.93 %, mean_magU 0.30 %, mean_eps 1.86 %; 0.46 h
+2026-12-04 11:05:40  extend 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47_sst: done at 9000 iterations, N_p 1.2843 (lower 0.7132), P_eps/P_shaft 0.442, FAILED-CHECKS; change over last 20 %: torque_lower 1.90 %, torque_upper 0.78 %, mean_magU 2.91 %, mean_eps 1.22 %; 0.47 h
+2026-12-04 11:05:40  extend 2026-12-04: all done: th30_t1.5_w0.40_250mL_441rpm_sst FAILED-CHECKS; th30_t1.5_w0.40_250mL_441rpm_z17_47_sst FAILED-CHECKS
+2026-12-04 11:05:41  ntfy sent (rc 0): CFD extend: sst FAILED-CHECKS; z17_47_sst FAILED-CHECKS
+2026-12-04 11:07:23  state check 2026-12-04: th30_t1_w0.50_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1_w0.50)
+2026-12-04 11:07:23  state check 2026-12-04: th30_t1.5_w0.50_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1.5_w0.50)
+2026-12-04 11:07:24  state check 2026-12-04: th30_t1_w0.30_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1_w0.30)
+2026-12-04 11:07:24  state check 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1.5_w0.40_250mL_441rpm_z17_47)
+2026-12-04 11:08:24  ntfy sent (rc 0): CFD th30_t1_w0.50: FOAM FATAL in the solver log
+2026-12-04 11:08:24  ntfy sent (rc 0): CFD th30_t1.5_w0.50: FOAM FATAL in the solver log
+2026-12-04 11:08:24  ntfy sent (rc 0): CFD th30_t1_w0.30: FOAM FATAL in the solver log
+2026-12-04 11:08:24  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47: FOAM FATAL in the solver log
+2026-12-04 11:09:04  state check 2026-12-04: th30_t1_w0.50_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1_w0.50)
+2026-12-04 11:09:04  state check 2026-12-04: th30_t1.5_w0.50_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1.5_w0.50)
+2026-12-04 11:09:04  state check 2026-12-04: th30_t1_w0.30_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1_w0.30)
+2026-12-04 11:09:04  state check 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1.5_w0.40_250mL_441rpm_z17_47)
+2026-12-04 11:10:05  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_z17_47: run started (simpleFoam)
+2026-12-04 11:13:15  extend 2026-12-04: all done: th30_t1.5_w0.40_250mL_441rpm_sst FAILED-CHECKS; th30_t1.5_w0.40_250mL_441rpm_z17_47_sst FAILED-CHECKS; th30_t1.5_w0.40_250mL_441rpm_z17_47_rot40 OK; th30_t1.2_w0.30_z17_47 OK; th45_t1.2_w0.15_z17_47 OK
+2026-12-04 11:13:15  ntfy sent (rc 0): CFD extend: sst FAILED-CHECKS; z17_47_sst FAILED-CHECKS; z17_47_rot40 OK; th30_t1.2_w0.30_z17_47 OK; th45_t1.2_w0.15_z17_47 OK
+2026-12-04 12:02:03  state check 2026-12-04: th30_t1_w0.30_z17_47: done at 9000: N_p 1.0282 -> 1.0282, lower 0.4996 -> 0.4996, lower discharge 39.5 -> 39.5 deg, OK
+2026-12-04 12:05:20  state check 2026-12-04: th30_t1_w0.50_z17_47: done at 9000: N_p 1.1352 -> 1.1352, lower 0.5376 -> 0.5376, lower discharge 34.1 -> 34.1 deg, OK-WARN
+2026-12-04 12:06:02  state check 2026-12-04: th30_t1.5_w0.50_z17_47: done at 9000: N_p 1.2442 -> 1.2442, lower 0.6064 -> 0.6064, lower discharge 37.7 -> 37.7 deg, OK
+2026-12-04 12:07:10  state check 2026-12-04: th30_t1.5_w0.40_250mL_441rpm_z17_47: done at 9000: N_p 1.2015 -> 1.2015, lower 0.5937 -> 0.5937, lower discharge 39.2 -> 39.2 deg, OK
+2026-12-04 12:12:03  state check 2026-12-04: th45_t1_w0.30_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th45_t1_w0.30)
+2026-12-04 12:15:21  state check 2026-12-04: th45_t1_w0.50_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th45_t1_w0.50)
+2026-12-04 12:16:02  state check 2026-12-04: th45_t1.5_w0.30_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th45_t1.5_w0.30)
+2026-12-04 12:17:11  state check 2026-12-04: th45_t1.5_w0.50_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th45_t1.5_w0.50)
+2026-12-04 12:32:35  injection test: copied cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI -> cases/candidates/th30_t1.5_w0.40_250mL_441rpm_AMI_injLow (settled flow at t = 16.586547950014459 only)
+2026-12-04 12:32:45  injection test: waiting for the state check (pid 78828)
+2026-12-04 12:56:04  state check 2026-12-04: th45_t1_w0.30_z17_47: done at 9000: N_p 1.8672 -> 1.8672, lower 0.9468 -> 0.9468, lower discharge 37.9 -> 37.9 deg, OK
+2026-12-04 13:01:32  state check 2026-12-04: th45_t1.5_w0.30_z17_47: done at 9000: N_p 1.9955 -> 1.9955, lower 1.0439 -> 1.0439, lower discharge 44.7 -> 44.7 deg, OK-WARN
+2026-12-04 13:03:10  state check 2026-12-04: th45_t1_w0.50_z17_47: done at 9000: N_p 2.2598 -> 2.2598, lower 1.1086 -> 1.1089, lower discharge 30.6 -> 30.6 deg, OK-WARN
+2026-12-04 13:05:32  state check 2026-12-04: th45_t1.5_w0.50_z17_47: done at 9000: N_p 2.3278 -> 2.3278, lower 1.1576 -> 1.1576, lower discharge 33.4 -> 33.4 deg, OK
+2026-12-04 13:06:04  state check 2026-12-04: th35_t1.2_w0.40_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th35_t1.2_w0.40)
+2026-12-04 13:11:32  state check 2026-12-04: th40_t1.2_w0.40_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th40_t1.2_w0.40)
+2026-12-04 13:13:10  state check 2026-12-04: th45_t1.2_w0.25_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th45_t1.2_w0.25)
+2026-12-04 13:15:32  state check 2026-12-04: th30_t1.5_w0.40_z17_47: copy restarted 3000 -> 9000 iterations (cases/sensitivity/statecheck/th30_t1.5_w0.40)
+2026-12-04 13:52:06  state check 2026-12-04: th35_t1.2_w0.40_z17_47: done at 9000: N_p 1.4531 -> 1.4531, lower 0.7048 -> 0.7048, lower discharge 36.8 -> 36.8 deg, OK
+2026-12-04 13:56:52  state check 2026-12-04: th45_t1.2_w0.25_z17_47: done at 9000: N_p 1.7673 -> 1.7673, lower 0.9291 -> 0.9291, lower discharge 42.0 -> 42.0 deg, OK
+2026-12-04 13:57:49  state check 2026-12-04: th40_t1.2_w0.40_z17_47: done at 9000: N_p 1.7902 -> 1.7902, lower 0.8837 -> 0.8837, lower discharge 36.8 -> 36.8 deg, OK-WARN
+2026-12-04 14:02:26  state check 2026-12-04: th30_t1.5_w0.40_z17_47: done at 9000: N_p 1.2291 -> 1.2291, lower 0.6130 -> 0.6130, lower discharge 41.1 -> 41.1 deg, OK
+2026-12-04 14:12:26  state check 2026-12-04: all done: th30_t1.5_w0.40_250mL_441rpm_z17_47 OK; th30_t1_w0.30_z17_47 OK; th30_t1_w0.50_z17_47 OK-WARN; th30_t1.5_w0.50_z17_47 OK; th45_t1_w0.30_z17_47 OK; th45_t1_w0.50_z17_47 OK-WARN; th45_t1.5_w0.30_z17_47 OK-WARN; th45_t1.5_w0.50_z17_47 OK; th35_t1.2_w0.40_z17_47 OK; th40_t1.2_w0.40_z17_47 OK-WARN; th45_t1.2_w0.25_z17_47 OK; th30_t1.5_w0.40_z17_47 OK
+2026-12-04 14:12:26  ntfy sent (rc 0): CFD state check done: results/state_check_20261204.md
+2026-12-04 14:12:46  injection test: started (low injection at r 8 mm, z 16.87 mm; 4 ranks; ends when mixed + 2 s hold, 6-12 s of flow = ~3.3-6.5 h)
+2026-12-04 14:12:46  ntfy sent (rc 0): CFD injection test: started (low injection at r 8 mm, z 16.87 mm; 4 ranks; ends when mixed + 2 s hold, 6-12 s of flow = ~3.3-6.5 h)
+2026-12-04 14:12:49  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow inject: tracer slug set at t = 16.5865 s; running to mixed + 2 s (at least 6 s, at most 12 s)
+2026-12-04 14:14:16  injection test: watcher started (pid 98436)
+2026-12-04 14:14:17  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI_injLow: run started (pimpleFoam)
+2026-12-04 14:14:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: no tracer data yet
+2026-12-04 14:16:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.13 s; C07 CoV 9.105, C09 CoV 9.950
+2026-12-04 14:18:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.19 s; C07 CoV 5.973, C09 CoV 6.489
+2026-12-04 14:20:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.25 s; C07 CoV 4.410, C09 CoV 4.733
+2026-12-04 14:22:46  injection test: cost 1866 s wall per simulated s (surface run 1,955); end at the 12 s cap ~20:26, earlier if mixed
+2026-12-04 14:22:46  ntfy sent (rc 0): CFD injection test: cost 1866 s wall per simulated s (surface run 1,955); end at the 12 s cap ~20:26, earlier if mixed
+2026-12-04 14:22:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.31 s; C07 CoV 3.720, C09 CoV 3.988
+2026-12-04 14:24:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.38 s; C07 CoV 3.306, C09 CoV 3.571
+2026-12-04 14:26:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.44 s; C07 CoV 2.990, C09 CoV 3.254
+2026-12-04 14:28:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.51 s; C07 CoV 2.706, C09 CoV 2.963
+2026-12-04 14:30:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.57 s; C07 CoV 2.435, C09 CoV 2.676
+2026-12-04 14:32:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.64 s; C07 CoV 2.178, C09 CoV 2.399
+2026-12-04 14:34:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.70 s; C07 CoV 1.944, C09 CoV 2.143
+2026-12-04 14:36:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.76 s; C07 CoV 1.737, C09 CoV 1.913
+2026-12-04 14:38:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.83 s; C07 CoV 1.555, C09 CoV 1.709
+2026-12-04 14:40:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.89 s; C07 CoV 1.399, C09 CoV 1.535
+2026-12-04 14:42:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 0.96 s; C07 CoV 1.269, C09 CoV 1.390
+2026-12-04 14:44:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.02 s; C07 CoV 1.158, C09 CoV 1.268
+2026-12-04 14:46:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.08 s; C07 CoV 1.068, C09 CoV 1.168
+2026-12-04 14:48:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.15 s; C07 CoV 0.985, C09 CoV 1.075
+2026-12-04 14:50:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.21 s; C07 CoV 0.912, C09 CoV 0.996
+2026-12-04 14:52:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.27 s; C07 CoV 0.850, C09 CoV 0.928
+2026-12-04 14:54:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.33 s; C07 CoV 0.789, C09 CoV 0.861
+2026-12-04 14:56:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.40 s; C07 CoV 0.731, C09 CoV 0.798
+2026-12-04 14:58:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.46 s; C07 CoV 0.679, C09 CoV 0.742
+2026-12-04 15:00:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.52 s; C07 CoV 0.628, C09 CoV 0.687
+2026-12-04 15:02:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.59 s; C07 CoV 0.583, C09 CoV 0.638
+2026-12-04 15:04:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.65 s; C07 CoV 0.545, C09 CoV 0.596
+2026-12-04 15:06:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.71 s; C07 CoV 0.510, C09 CoV 0.557
+2026-12-04 15:08:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.77 s; C07 CoV 0.480, C09 CoV 0.523
+2026-12-04 15:10:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.84 s; C07 CoV 0.450, C09 CoV 0.490
+2026-12-04 15:12:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.90 s; C07 CoV 0.422, C09 CoV 0.459
+2026-12-04 15:14:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 1.96 s; C07 CoV 0.399, C09 CoV 0.434
+2026-12-04 15:16:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.02 s; C07 CoV 0.376, C09 CoV 0.408
+2026-12-04 15:18:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.08 s; C07 CoV 0.354, C09 CoV 0.383
+2026-12-04 15:20:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.14 s; C07 CoV 0.335, C09 CoV 0.362
+2026-12-04 15:22:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.20 s; C07 CoV 0.319, C09 CoV 0.345
+2026-12-04 15:24:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.25 s; C07 CoV 0.307, C09 CoV 0.331
+2026-12-04 15:26:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.31 s; C07 CoV 0.294, C09 CoV 0.317
+2026-12-04 15:28:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.36 s; C07 CoV 0.282, C09 CoV 0.304
+2026-12-04 15:30:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.41 s; C07 CoV 0.272, C09 CoV 0.293
+2026-12-04 15:32:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.45 s; C07 CoV 0.265, C09 CoV 0.284
+2026-12-04 15:34:50  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.50 s; C07 CoV 0.257, C09 CoV 0.276
+2026-12-04 15:36:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.55 s; C07 CoV 0.248, C09 CoV 0.266
+2026-12-04 15:38:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.60 s; C07 CoV 0.241, C09 CoV 0.258
+2026-12-04 15:40:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.65 s; C07 CoV 0.234, C09 CoV 0.250
+2026-12-04 15:42:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.71 s; C07 CoV 0.227, C09 CoV 0.243
+2026-12-04 15:44:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.75 s; C07 CoV 0.222, C09 CoV 0.236
+2026-12-04 15:46:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.80 s; C07 CoV 0.215, C09 CoV 0.229
+2026-12-04 15:48:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.86 s; C07 CoV 0.209, C09 CoV 0.222
+2026-12-04 15:50:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.91 s; C07 CoV 0.203, C09 CoV 0.215
+2026-12-04 15:52:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 2.96 s; C07 CoV 0.197, C09 CoV 0.210
+2026-12-04 15:54:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.01 s; C07 CoV 0.192, C09 CoV 0.204
+2026-12-04 15:56:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.06 s; C07 CoV 0.186, C09 CoV 0.197
+2026-12-04 15:58:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.11 s; C07 CoV 0.182, C09 CoV 0.192
+2026-12-04 16:00:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.16 s; C07 CoV 0.177, C09 CoV 0.187
+2026-12-04 16:02:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.21 s; C07 CoV 0.172, C09 CoV 0.182
+2026-12-04 16:04:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.26 s; C07 CoV 0.168, C09 CoV 0.177
+2026-12-04 16:06:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.31 s; C07 CoV 0.163, C09 CoV 0.172
+2026-12-04 16:08:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.36 s; C07 CoV 0.158, C09 CoV 0.167
+2026-12-04 16:10:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.43 s; C07 CoV 0.153, C09 CoV 0.161
+2026-12-04 16:12:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.49 s; C07 CoV 0.148, C09 CoV 0.156
+2026-12-04 16:14:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.55 s; C07 CoV 0.143, C09 CoV 0.150
+2026-12-04 16:16:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.61 s; C07 CoV 0.138, C09 CoV 0.145
+2026-12-04 16:18:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.67 s; C07 CoV 0.134, C09 CoV 0.141
+2026-12-04 16:20:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.72 s; C07 CoV 0.130, C09 CoV 0.136
+2026-12-04 16:22:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.78 s; C07 CoV 0.126, C09 CoV 0.132
+2026-12-04 16:24:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.83 s; C07 CoV 0.122, C09 CoV 0.128
+2026-12-04 16:26:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.89 s; C07 CoV 0.118, C09 CoV 0.124
+2026-12-04 16:28:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.93 s; C07 CoV 0.115, C09 CoV 0.121
+2026-12-04 16:30:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 3.99 s; C07 CoV 0.112, C09 CoV 0.117
+2026-12-04 16:32:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.04 s; C07 CoV 0.109, C09 CoV 0.114
+2026-12-04 16:34:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.10 s; C07 CoV 0.106, C09 CoV 0.110
+2026-12-04 16:36:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.16 s; C07 CoV 0.102, C09 CoV 0.107
+2026-12-04 16:38:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.22 s; C07 CoV 0.099, C09 CoV 0.103
+2026-12-04 16:40:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.28 s; C07 CoV 0.096, C09 CoV 0.100
+2026-12-04 16:42:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.34 s; C07 CoV 0.093, C09 CoV 0.097
+2026-12-04 16:44:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.40 s; C07 CoV 0.091, C09 CoV 0.094
+2026-12-04 16:46:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.46 s; C07 CoV 0.088, C09 CoV 0.091
+2026-12-04 16:48:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.52 s; C07 CoV 0.086, C09 CoV 0.089
+2026-12-04 16:50:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.59 s; C07 CoV 0.083, C09 CoV 0.086
+2026-12-04 16:52:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: monitor error: operands could not be broadcast together with shapes (1232,) (1231,) 
+2026-12-04 16:54:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.71 s; C07 CoV 0.078, C09 CoV 0.081
+2026-12-04 16:56:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.78 s; C07 CoV 0.075, C09 CoV 0.078
+2026-12-04 16:58:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.84 s; C07 CoV 0.073, C09 CoV 0.075
+2026-12-04 17:00:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.90 s; C07 CoV 0.070, C09 CoV 0.072
+2026-12-04 17:02:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 4.97 s; C07 CoV 0.068, C09 CoV 0.070
+2026-12-04 17:04:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.03 s; C07 CoV 0.065, C09 CoV 0.067
+2026-12-04 17:06:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.09 s; C07 CoV 0.063, C09 CoV 0.065
+2026-12-04 17:08:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.15 s; C07 CoV 0.061, C09 CoV 0.062
+2026-12-04 17:10:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.22 s; C07 CoV 0.059, C09 CoV 0.060
+2026-12-04 17:12:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.28 s; C07 CoV 0.057, C09 CoV 0.058
+2026-12-04 17:14:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.34 s; C07 CoV 0.055, C09 CoV 0.056
+2026-12-04 17:16:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.41 s; C07 CoV 0.053, C09 CoV 0.055
+2026-12-04 17:18:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.47 s; C07 CoV 0.052, C09 CoV 0.053
+2026-12-04 17:20:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.53 s; C07 CoV 0.051, C09 CoV 0.052
+2026-12-04 17:22:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.59 s; C07 CoV 0.049, C09 CoV 0.051
+2026-12-04 17:24:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.65 s; C07 CoV 0.048, C09 CoV 0.049
+2026-12-04 17:26:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.72 s; C07 CoV 0.046, C09 CoV 0.048
+2026-12-04 17:28:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.78 s; C07 CoV 0.045, C09 CoV 0.047
+2026-12-04 17:30:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.84 s; C07 CoV 0.044, C09 CoV 0.045
+2026-12-04 17:32:51  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.90 s; C07 CoV 0.042, C09 CoV 0.044
+2026-12-04 17:34:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 5.96 s; C07 CoV 0.041, C09 CoV 0.043
+2026-12-04 17:36:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.02 s; C07 CoV 0.040, C09 CoV 0.042
+2026-12-04 17:38:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.09 s; C07 CoV 0.038, C09 CoV 0.040
+2026-12-04 17:40:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.15 s; C07 CoV 0.037, C09 CoV 0.039
+2026-12-04 17:42:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.21 s; C07 CoV 0.036, C09 CoV 0.038
+2026-12-04 17:44:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.28 s; C07 CoV 0.035, C09 CoV 0.037
+2026-12-04 17:46:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.34 s; C07 CoV 0.034, C09 CoV 0.036
+2026-12-04 17:48:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.39 s; C07 CoV 0.033, C09 CoV 0.035
+2026-12-04 17:50:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.44 s; C07 CoV 0.032, C09 CoV 0.034
+2026-12-04 17:52:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.50 s; C07 CoV 0.031, C09 CoV 0.033
+2026-12-04 17:54:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.55 s; C07 CoV 0.030, C09 CoV 0.032
+2026-12-04 17:56:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.61 s; C07 CoV 0.029, C09 CoV 0.031
+2026-12-04 17:58:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.65 s; C07 CoV 0.028, C09 CoV 0.030
+2026-12-04 18:00:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.70 s; C07 CoV 0.028, C09 CoV 0.029
+2026-12-04 18:02:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.75 s; C07 CoV 0.027, C09 CoV 0.029
+2026-12-04 18:04:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.80 s; C07 CoV 0.026, C09 CoV 0.028
+2026-12-04 18:06:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.84 s; C07 CoV 0.025, C09 CoV 0.027
+2026-12-04 18:08:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.88 s; C07 CoV 0.025, C09 CoV 0.027
+2026-12-04 18:10:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 6.94 s; C07 CoV 0.024, C09 CoV 0.026
+2026-12-04 18:12:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.00 s; C07 CoV 0.023, C09 CoV 0.025
+2026-12-04 18:14:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.06 s; C07 CoV 0.023, C09 CoV 0.024
+2026-12-04 18:16:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.12 s; C07 CoV 0.022, C09 CoV 0.023
+2026-12-04 18:18:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.18 s; C07 CoV 0.021, C09 CoV 0.023
+2026-12-04 18:20:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.24 s; C07 CoV 0.020, C09 CoV 0.022
+2026-12-04 18:22:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.30 s; C07 CoV 0.020, C09 CoV 0.021
+2026-12-04 18:24:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.36 s; C07 CoV 0.019, C09 CoV 0.020
+2026-12-04 18:26:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.42 s; C07 CoV 0.018, C09 CoV 0.020
+2026-12-04 18:28:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.48 s; C07 CoV 0.018, C09 CoV 0.019
+2026-12-04 18:30:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.53 s; C07 CoV 0.017, C09 CoV 0.018
+2026-12-04 18:32:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.59 s; C07 CoV 0.017, C09 CoV 0.018
+2026-12-04 18:34:52  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.65 s; C07 CoV 0.016, C09 CoV 0.017
+2026-12-04 18:34:53  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: criterion met; stopAt writeNow
+2026-12-04 18:36:53  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: t - t_inj = 7.65 s; C07 CoV 0.016, C09 CoV 0.017
+2026-12-04 18:36:53  th30_t1.5_w0.40_250mL_441rpm_AMI_injLow tracer: pimpleFoam rc 0; stopped on the mixing criterion: True
+2026-12-04 18:37:40  ntfy sent (rc 0): CFD th30_t1.5_w0.40_250mL_441rpm_AMI_injLow: finished at t = 24.24 s; no results file (expected for this case)
+2026-12-04 18:37:51  injection test: analyse rc 0
+2026-12-04 18:37:51  injection test: done: theta95 volume Sc_t 0.7 5.56 s, 0.9 5.62 s (surface 8.57 / 8.94 s); results/injection_position_20261204.md
+2026-12-04 18:37:51  ntfy sent (rc 0): CFD injection test: done: theta95 volume Sc_t 0.7 5.56 s, 0.9 5.62 s (surface 8.57 / 8.94 s); results/injection_position_20261204.md

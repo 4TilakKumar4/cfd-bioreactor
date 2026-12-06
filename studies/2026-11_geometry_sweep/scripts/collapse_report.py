@@ -57,7 +57,7 @@ def powerfit(x, y):
 
 
 def main():
-    rows = list(csv.DictReader(open(R / "blade_sweep.csv")))
+    rows = [r for r in csv.DictReader(open(R / "blade_sweep.csv")) if r.get("height_mm", "") in ("", "24")]   # 24/54 mm sweep only
     std = {(float(t), float(w), float(th)) for th in LEV["theta_deg"]["levels"] for t in [x * 1e3 for x in LEV["t"]["levels"]]
            for w in LEV["w_over_D"]["levels"]}
     pts = []

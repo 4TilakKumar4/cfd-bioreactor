@@ -1,0 +1,17 @@
+// tracers (scripts/ami_v2.py inject): the same set-up as scripts/mixing_v2.py, on the running transient flow
+DC07 { type exprField; libs (fieldFunctionObjects); field DC07; useNamePrefix false; executeControl timeStep;
+    writeControl none; expression "9.94286e-10 + nut / 0.7"; dimensions [0 2 -1 0 0 0 0]; }
+C07 { type scalarTransport; libs (solverFunctionObjects); field C07; phi phi; nut DC07; bounded01 false;
+    schemesField C; writeControl writeTime; }
+C07sq { type exprField; libs (fieldFunctionObjects); field C07sq; useNamePrefix false; executeControl timeStep;
+    writeControl none; expression "sqr(C07)"; dimensions [0 0 0 0 0 0 0]; }
+DC09 { type exprField; libs (fieldFunctionObjects); field DC09; useNamePrefix false; executeControl timeStep;
+    writeControl none; expression "9.94286e-10 + nut / 0.9"; dimensions [0 2 -1 0 0 0 0]; }
+C09 { type scalarTransport; libs (solverFunctionObjects); field C09; phi phi; nut DC09; bounded01 false;
+    schemesField C; writeControl writeTime; }
+C09sq { type exprField; libs (fieldFunctionObjects); field C09sq; useNamePrefix false; executeControl timeStep;
+    writeControl none; expression "sqr(C09)"; dimensions [0 0 0 0 0 0 0]; }
+tracerProbes { type probes; libs (sampling); executeControl timeStep; executeInterval 10; writeControl timeStep;
+    writeInterval 10; fixedLocations true; fields (C07 C09); probeLocations ((-0.0141421 0.0141421 0.0015) (0.008 0 0.039) (-0.0202914 -0.0202914 0.0814254)); }
+tracerVolume { type volFieldValue; libs (fieldFunctionObjects); fields (C07 C09 C07sq C09sq); operation volAverage;
+    regionType all; writeFields false; executeControl timeStep; executeInterval 10; writeControl timeStep; writeInterval 10; log false; }

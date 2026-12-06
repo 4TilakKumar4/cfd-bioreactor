@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from foamio import (append_ladder, column, ladder_row, latest_time, mrf_rpm, n_cells, read_dat_named,
+from foamio import (append_ladder, column, field_exists, ladder_row, latest_time, mrf_rpm, n_cells, read_dat_named,
                     read_internal, rel)  # noqa: E402
 
 
@@ -38,7 +38,7 @@ def main():
     a = ap.parse_args()
 
     t = latest_time(a.case)
-    if not (t / "V").exists():
+    if not field_exists(t / "V"):
         sys.exit(f"{t}/V missing: run  openfoam -c 'postProcess -latestTime -func writeCellVolumes'  in {a.case}")
     V = read_internal(t / "V")
     eps = read_internal(t / "epsilon")

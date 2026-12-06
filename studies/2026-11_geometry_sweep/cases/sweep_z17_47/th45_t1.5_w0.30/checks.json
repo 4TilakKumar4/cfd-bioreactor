@@ -1,0 +1,53 @@
+{
+ "case": "th45_t1.5_w0.30_z17_47",
+ "theta": 45.0,
+ "t": 0.0015,
+ "w": 0.3,
+ "rho": 993.3,
+ "rpm": 300,
+ "mesh_flag": "WARN",
+ "Fz_lower_N": 0.003243567921733333,
+ "Fz_upper_N": 0.0019171122989166671,
+ "mean_magU": 0.06259249470666667,
+ "mean_eps": 0.011010317233333334,
+ "convergence_pct": {
+  "torque_lower": 0.0002953453788963702,
+  "torque_upper": 0.0004362286472380628,
+  "mean_magU": 0.0001787755213247393,
+  "mean_eps": 2.1858266142948303e-05
+ },
+ "iterations": 3000,
+ "Np_lower": 1.0439164822614737,
+ "Np_upper": 0.9516101710946583,
+ "Np_total": 1.995526653356132,
+ "P_shaft_W": 0.0029438435187357508,
+ "single_impeller": false,
+ "P_eps_W": 0.0021871305910635738,
+ "P_ratio": 0.7429506959673076,
+ "latest_time": "3000",
+ "M_shaft_Nm": -1.317062913e-07,
+ "Np_shaft": 0.002804782603321089,
+ "V_err_pct": -0.008,
+ "yplus_blades_avg": "4.2",
+ "yplus_blades_max": "22.375",
+ "yplus_walls_avg": "10.251",
+ "yplus_walls_max": "28.784",
+ "cells": "260326",
+ "M_streamfunction": 0.9292039757029824,
+ "M_disc_v2": 0.9005700574599452,
+ "disc_Fl": {
+  "11": 0.18461504030484327,
+  "23": 0.46962939958321276,
+  "32": 0.5351258684264142,
+  "41": 0.5942079286266022,
+  "53": 0.30104817583394616
+ },
+ "discharge_angle_lower_deg": 44.652783521061906,
+ "discharge_angle_upper_deg": -0.9940561129072737,
+ "wall_time_h": 0.4166666666666667,
+ "status": "OK-WARN",
+ "fails": [],
+ "marks": [
+  "mesh WARN (upper interface: 1.32 % of its area has |n.theta| > 0.1 (> 2 x rung 3e 0.66 %))"
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "24/54 mm": {
+  "t_end": 10.000001339973537,
+  "dt_save": 1.0000001339973537,
+  "n_saves": 11,
+  "z_layer_bottom_mm": 57.24951905283833,
+  "layer_volume_frac": 0.33853306784659304,
+  "cells": 282802,
+  "C07": {
+   "C_inf": 0.000685706867,
+   "theta95_volume_ami": 8.572185577977315,
+   "frac_mixed_from_4p4": 0.014953187737861784,
+   "frac_within_at_4p4": 0.07608412801134494,
+   "theta95_regions": {
+    "whole volume": 8.58894672921863,
+    "layer above the upper impeller": 8.951244024137603,
+    "rest (below)": 8.047935781335049
+   },
+   "cell_theta95_pct": {
+    "50": 7.28243774196875,
+    "90": 9.258046648948277,
+    "99": Infinity
+   },
+   "cells_not_mixed_at_end_frac": 0.0277427969581184
+  },
+  "C09": {
+   "C_inf": 0.000685706867,
+   "theta95_volume_ami": 8.938776707976345,
+   "frac_mixed_from_4p4": 0.010557943883801595,
+   "frac_within_at_4p4": 0.06342921706170782,
+   "theta95_regions": {
+    "whole volume": 8.939745883489408,
+    "layer above the upper impeller": 9.29836810541455,
+    "rest (below)": 8.578082049361218
+   },
+   "cell_theta95_pct": {
+    "50": 7.370162097307147,
+    "90": 9.610796796814256,
+    "99": Infinity
+   },
+   "cells_not_mixed_at_end_frac": 0.04499510012070203
+  }
+ },
+ "17/47 mm": {
+  "t_end": 10.83446857,
+  "dt_save": 0.500000067001027,
+  "n_saves": 23,
+  "z_layer_bottom_mm": 50.24951905283833,
+  "layer_volume_frac": 0.4155668429175311,
+  "cells": 287882,
+  "C07": {
+   "C_inf": 0.000685834407,
+   "theta95_volume_ami": 8.476569541013061,
+   "frac_mixed_from_4p4": 0.0006100699684508874,
+   "frac_within_at_4p4": 0.04121830187751991,
+   "theta95_regions": {
+    "whole volume": 8.477567489066713,
+    "layer above the upper impeller": 9.018683792301834,
+    "rest (below)": 7.421503078048008
+   },
+   "cell_theta95_pct": {
+    "50": 7.156837111691224,
+    "90": 9.431925955132947,
+    "99": 10.710721267275238
+   },
+   "cells_not_mixed_at_end_frac": 0.008366370402742004
+  },
+  "C09": {
+   "C_inf": 0.000685834407,
+   "theta95_volume_ami": 8.820484931013768,
+   "frac_mixed_from_4p4": 0.00028347623544954805,
+   "frac_within_at_4p4": 0.034923727427257564,
+   "theta95_regions": {
+    "whole volume": 8.820262714545398,
+    "layer above the upper impeller": 9.52209460876564,
+    "rest (below)": 7.385250487985153
+   },
+   "cell_theta95_pct": {
+    "50": 7.175287231053397,
+    "90": 10.027509384775156,
+    "99": Infinity
+   },
+   "cells_not_mixed_at_end_frac": 0.03423849045002969
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "C07": {
+  "C_inf": 0.001010136,
+  "mass_drift_pct": 0.0,
+  "theta95_volume_CoV": 4.68,
+  "t_m_paper": 5.66,
+  "frac_mixed_end": 1.0,
+  "t_end": 15.0,
+  "N_t_m_paper": 41.601,
+  "N_theta95_volume_CoV": 34.397999999999996,
+  "theta95_floor_DO": 4.1,
+  "theta95_between_impellers": 2.72,
+  "theta95_surface_wall": 3.66
+ },
+ "C09": {
+  "C_inf": 0.001010136,
+  "mass_drift_pct": 0.0,
+  "theta95_volume_CoV": 4.92,
+  "t_m_paper": 6.06,
+  "frac_mixed_end": 1.0,
+  "t_end": 15.0,
+  "N_t_m_paper": 44.541,
+  "N_theta95_volume_CoV": 36.162,
+  "theta95_floor_DO": 4.62,
+  "theta95_between_impellers": 2.94,
+  "theta95_surface_wall": 4.08
+ }
+}

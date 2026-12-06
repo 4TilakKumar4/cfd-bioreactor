@@ -15,7 +15,7 @@ from foamio import append_ladder, ladder_row  # noqa: E402
 
 
 def main():
-    rows = list(csv.DictReader(open(ST / "results" / "blade_sweep.csv"))) if (ST / "results" / "blade_sweep.csv").exists() else []
+    rows = [r for r in csv.DictReader(open(ST / "results" / "blade_sweep.csv")) if r.get("height_mm", "") in ("", "24")] if (ST / "results" / "blade_sweep.csv").exists() else []
     done = [r for r in rows if r["checks_status"].startswith("OK")]
     failed = [r for r in rows if r["checks_status"].startswith("FAILED")]
     skipped = [r for r in rows if r["checks_status"] == "SKIPPED"]

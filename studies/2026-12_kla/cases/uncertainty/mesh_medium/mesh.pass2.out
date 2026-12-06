@@ -1,0 +1,6 @@
+Running blockMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh_medium
+Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh_medium
+Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh_medium
+Running topoSet on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh_medium
+Running createBaffles on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh_medium
+Running checkMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh_medium

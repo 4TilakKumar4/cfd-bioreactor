@@ -258,7 +258,7 @@ def mixed_for(t, bad, hold):
     return not bad[t >= t[-1] - hold].any()
 
 
-def phase_inject(case, info, cap):
+def phase_inject(case, info, cap, origin=None):
     js0 = json.loads((case / "case.json").read_text())
     st = js0.get("settle", {})
     settled = bool(st.get("settled"))
@@ -276,9 +276,11 @@ def phase_inject(case, info, cap):
         for f in ("C07", "C09"):
             (d / tname / f).write_text(hdr(f, "volScalarField", tname) + f"\ndimensions [0 0 0 0 0 0 0];\ninternalField uniform 0;\nboundaryField\n{{\n{bc}}}\n")
     H = info["derived"]["H"]
+    # default: on the axis 3 mm below the free surface; --inj-origin X Y Z (m) moves the same 4 mm slug (user 2026-12-03 item 3)
+    org = " ".join(f"{v:.6g}" for v in (origin if origin else (0, 0, H - 0.003)))
     (case / "system" / "setFieldsDict").write_text(hdr("setFieldsDict", loc="system") + f"""
 defaultFieldValues ( volScalarFieldValue C07 0 volScalarFieldValue C09 0 );
-regions ( sphereToCell {{ origin (0 0 {H - 0.003:.6g}); radius 0.004; fieldValues ( volScalarFieldValue C07 1 volScalarFieldValue C09 1 ); }} );
+regions ( sphereToCell {{ origin ({org}); radius 0.004; fieldValues ( volScalarFieldValue C07 1 volScalarFieldValue C09 1 ); }} );
 """)
     rc = foam(case, f"mpirun -np 4 setFields -parallel -time {tname}", "log.setFields")
     if rc:
@@ -305,7 +307,7 @@ regions ( sphereToCell {{ origin (0 0 {H - 0.003:.6g}); radius 0.004; fieldValue
         say(f"{case.name} inject: NOT started -- tracer function objects missing from controlDict")
         raise SystemExit(3)
     js = json.loads((case / "case.json").read_text())
-    js["tracer"] = dict(t_inj=T, probes={k: list(v) for k, v in pts.items()}, Sc=MX.SC, Sct=MX.SCT, torque_settled=settled)
+    js["tracer"] = dict(origin=org, t_inj=T, probes={k: list(v) for k, v in pts.items()}, Sc=MX.SC, Sct=MX.SCT, torque_settled=settled)
     (case / "case.json").write_text(json.dumps(js, indent=1, default=float))
     say(f"{case.name} inject: tracer slug set at t = {T:g} s{lab}; running to mixed + 2 s (at least 6 s, at most {cap:g} s)")
 
@@ -396,6 +398,8 @@ def main():
     ap.add_argument("--end", type=float, default=0.1)
     ap.add_argument("--cap", type=float, default=12.0)
     ap.add_argument("--tracer-cap", type=float, default=10.0)
+    ap.add_argument("--inj-origin", nargs=3, type=float, metavar=("X", "Y", "Z"),
+                    help="inject: slug centre (m); default on the axis 3 mm below the free surface")
     ap.add_argument("--no-run", action="store_true", help="test: analyse the existing test output only")
     a = ap.parse_args()
     case = Path(a.case).resolve()
@@ -405,7 +409,7 @@ def main():
     elif a.phase == "settle":
         phase_settle(case, info, a.cap)
     elif a.phase == "inject":
-        phase_inject(case, info, a.tracer_cap)
+        phase_inject(case, info, a.tracer_cap, a.inj_origin)
     else:
         phase_analyse(case, info)
 
