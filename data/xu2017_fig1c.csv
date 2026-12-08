@@ -1,0 +1,13 @@
+rpm,direction,gas_path,q_mL_min,kla_h,reading_unc_h
+150,down,sparger,5,1.09,0.03
+350,down,sparger,5,1.69,0.03
+500,down,sparger,5,2.17,0.03
+150,up,sparger,5,1.24,0.03
+350,up,sparger,5,1.51,0.03
+500,up,sparger,5,1.67,0.03
+150,down,headspace,5,0.75,0.03
+350,down,headspace,5,1.05,0.03
+500,down,headspace,5,1.24,0.03
+150,up,headspace,5,1.0,0.03
+350,up,headspace,5,1.35,0.03
+500,up,headspace,5,1.5,0.03

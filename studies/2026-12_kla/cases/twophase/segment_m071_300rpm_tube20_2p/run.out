@@ -1,0 +1,7 @@
+Running decomposePar on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p
+Running reactingTwoPhaseEulerFoam (4 processes) on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p 
+Running reconstructPar on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p
+Running reactingTwoPhaseEulerFoam (4 processes) on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p 
+Running reconstructPar on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p
+Running reactingTwoPhaseEulerFoam (4 processes) on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p 
+Running reconstructPar on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/segment_m071_300rpm_tube20_2p

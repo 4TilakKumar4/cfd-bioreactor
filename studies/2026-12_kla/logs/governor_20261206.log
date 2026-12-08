@@ -1,0 +1,22 @@
+2026-12-05 23:50:07  segment_m071_400rpm: main rate with E 112.6, without 115.8 'Time' lines/min -> slowdown +2.8 %
+2026-12-06 00:43:34  segment_d8_r22: main rate with E 125.4, without 145.0 'Time' lines/min -> slowdown +13.5 %
+2026-12-06 01:18:35  segment_d8_r22: main rate with E 113.6, without 131.8 'Time' lines/min -> slowdown +13.8 %
+2026-12-06 01:53:36  segment_d8_r22: main rate with E 106.6, without 131.2 'Time' lines/min -> slowdown +18.8 %
+2026-12-06 01:53:36  segment_d8_r22: > 15 %: E stays paused for 60 min
+2026-12-06 03:03:36  segment_d8_r22: main rate with E 113.0, without 131.8 'Time' lines/min -> slowdown +14.3 %
+2026-12-06 03:38:37  segment_d8_r22: main rate with E 113.6, without 136.8 'Time' lines/min -> slowdown +17.0 %
+2026-12-06 03:38:37  segment_d8_r22: > 15 %: E stays paused for 60 min
+2026-12-06 05:25:47  logs: main rate with E 32.0, without 34.6 'Time' lines/min -> slowdown +7.5 %
+2026-12-06 06:00:48  logs: main rate with E 64.0, without 70.2 'Time' lines/min -> slowdown +8.8 %
+2026-12-06 06:35:49  logs: main rate with E 64.0, without 69.0 'Time' lines/min -> slowdown +7.2 %
+2026-12-06 07:10:50  logs: main rate with E 68.0, without 74.4 'Time' lines/min -> slowdown +8.6 %
+2026-12-06 07:45:51  logs: main rate with E 65.6, without 72.0 'Time' lines/min -> slowdown +8.9 %
+2026-12-06 08:20:53  logs: main rate with E 65.8, without 71.8 'Time' lines/min -> slowdown +8.4 %
+2026-12-06 10:42:03  segment_d10_r22p1: main rate with E 66.2, without 70.4 'Time' lines/min -> slowdown +6.0 %
+2026-12-06 11:17:04  segment_d10_r22p1: no comparable main jobs (on 1, off 1 logs); E runs
+2026-12-06 11:52:05  segment_d10_r22p1: main rate with E 54.8, without 64.0 'Time' lines/min -> slowdown +14.4 %
+2026-12-06 12:42:59  segment_d8_r21p1: no comparable main jobs (on 0, off 1 logs); E runs
+2026-12-06 13:18:00  segment_d8_r21p1: main rate with E 42.0, without 59.2 'Time' lines/min -> slowdown +29.1 %
+2026-12-06 13:18:00  segment_d8_r21p1: > 15 %: E stays paused for 60 min
+2026-12-06 14:28:00  segment_d8_r21p1: main rate with E 71.0, without 80.4 'Time' lines/min -> slowdown +11.7 %
+2026-12-06 15:03:02  segment_d8_r21p1: main rate with E 68.8, without 79.0 'Time' lines/min -> slowdown +12.9 %

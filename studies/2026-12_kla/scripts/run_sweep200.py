@@ -38,6 +38,7 @@ CD = ST / "cases" / "sweep200"
 RPMS = (300, 150, 200, 400, 500, 650)
 DISK_MIN_GB = 12
 LOCK = threading.Lock()
+SIDE = False              # --side (2026-12-05, 350 rpm add-on on the fifth core): no batch status snapshot / watchdog / pid file
 Z = {"z23.8": (0.0238, 0.0538), "z17": (0.017, 0.047)}
 
 
@@ -45,7 +46,10 @@ def cases():
     g = json.loads((ST / "results" / "power_gate.json").read_text()) if (ST / "results" / "power_gate.json").exists() else {}
     first = FIRST or g.get("chosen", "ellipse")
     L = []
-    for pf in (first, "segment" if first == "ellipse" else "ellipse"):
+    # --first OUTLINE (user 2026-12-05): only that outline (12 cases); the other outline's sweep is deferred.
+    # Without --first (night queue 2026-12-04): both outlines, the gate's choice first.
+    outlines = (first,) if FIRST else (first, "segment" if first == "ellipse" else "ellipse")
+    for pf in outlines:
         for zk in ("z23.8", "z17"):
             for rpm in RPMS:
                 L.append(dict(name=f"{pf}_probe_{zk}_{rpm}rpm", planform=pf, probe=True, zk=zk, pump="down", rpm=rpm, fill=200))
@@ -100,6 +104,8 @@ def progress():
 
 
 def push_status(state="running"):
+    if SIDE:                              # the main line owns logs/status.json
+        return
     with LOCK:
         e, h = eta()
         queued = [j for j in S["order"] if j not in S["done"] and j not in S["failed"] and j not in S["running"]]
@@ -366,12 +372,16 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--no-tracer", action="store_true")
     ap.add_argument("--mesh-scale", type=float, default=1.0)
-    ap.add_argument("--first", choices=["ellipse", "segment"], help="outline whose baseline 300 rpm case runs first")
+    ap.add_argument("--first", choices=["ellipse", "segment"], help="run only this outline (12 cases), its baseline 300 rpm case first")
+    ap.add_argument("--rpms", type=int, nargs="+", help="speeds to run instead of the sweep's (e.g. 350: add-on cases)")
+    ap.add_argument("--side", action="store_true", help="side run next to the main line: no status snapshot, watchdog or pid file")
     a = ap.parse_args()
-    global MESH_SCALE, FIRST
-    MESH_SCALE, FIRST = a.mesh_scale, a.first
+    global MESH_SCALE, FIRST, RPMS, SIDE
+    MESH_SCALE, FIRST, SIDE = a.mesh_scale, a.first, a.side
+    if a.rpms:
+        RPMS = tuple(a.rpms)
     CD.mkdir(parents=True, exist_ok=True)
-    (ST / "logs" / "run_sweep200.pid").write_text(str(__import__("os").getpid()))
+    (ST / "logs" / ("run_sweep200_side.pid" if SIDE else "run_sweep200.pid")).write_text(str(__import__("os").getpid()))
     L = [c for c in cases() if not a.only or c["name"] in a.only]
     done = {c["name"]: threading.Event() for c in L}
     trc = []
@@ -381,11 +391,12 @@ def main():
     S["total"] = len(S["order"])
     say(f"start: {len(L)} steady cases + {len(trc)} tracers, {a.jobs} jobs at a time")
     push_status()
-    if True:   # one watchdog per batch (it exits 10 min after the state leaves 'running')
+    if not SIDE:   # one watchdog per batch (it exits 10 min after the state leaves 'running')
         subprocess.Popen([sys.executable, str(HERE / "watchdog.py")], stdout=open(ST / "logs" / "watchdog.out", "a"),
                          stderr=subprocess.STDOUT, start_new_session=True)
     threading.Thread(target=heartbeat, daemon=True).start()
-    notify(f"Step C started: speed sweep 200 mL ({len(L)} cases)",
+    tag = f"Add-on {'/'.join(map(str, RPMS))} rpm" if SIDE else "Step C"
+    notify(f"{tag} started: speed sweep 200 mL ({len(L)} cases)",
            f"{len(L)} steady cases (150-650 rpm x 2 heights x 2 outlines, probe on), {a.jobs} at a time.\n"
            f"Estimated finish ~{eta()[0]} ({eta()[1]:.1f} h).\nQuiet updates per case; loud only for failures and the end.",
            "default", "hourglass")
@@ -395,13 +406,13 @@ def main():
             res = [f.result() for f in fs]
     except BaseException as e:
         push_status("aborted")
-        notify("Step C ABORTED: speed sweep", f"{e!r}", "urgent", "rotating_light")
+        notify(f"{tag} ABORTED: speed sweep", f"{e!r}", "urgent", "rotating_light")
         raise
     say("all done: " + "; ".join(f"{n} {s}" for n, s in res))
     R_ = json.loads(OUT.read_text()) if OUT.exists() else {}
     base = sorted((c["rpm_set"], c["Np_total"]) for n, c in R_.items() if "Np_total" in c and "z23.8" in n and n.startswith(cases()[0]["planform"]))
     push_status("finished")
-    notify(f"Step C finished: speed sweep ({len(S['done'])} ok, {len(S['failed'])} failed)",
+    notify(f"{tag} finished: speed sweep ({len(S['done'])} ok, {len(S['failed'])} failed)",
            f"baseline heights, {cases()[0]['planform']}: " + ", ".join(f"{r} rpm N_p {n:.2f}" for r, n in base)
            + "\nresults/speed_sweep_200mL.csv", "high", "tada")
 

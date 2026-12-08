@@ -1,0 +1,6 @@
+Running blockMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_500rpm_tube20
+Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_500rpm_tube20
+Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_500rpm_tube20
+Running topoSet on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_500rpm_tube20
+Running createBaffles on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_500rpm_tube20
+Running checkMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_500rpm_tube20

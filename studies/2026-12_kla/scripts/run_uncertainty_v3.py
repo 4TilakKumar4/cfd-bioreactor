@@ -229,7 +229,7 @@ def prepare_sst(base, case):
     (case / "case.json").write_text(json.dumps(info, indent=1, default=str))
 
 
-def job(name, outline, extra=None, sst_base=None, wait_for=None):
+def job(name, outline, extra=None, sst_base=None, wait_for=None, label=None):
     case = UD / name
     if (case / "checks.json").exists():
         say(f"{name}: done before, skipped")
@@ -246,7 +246,7 @@ def job(name, outline, extra=None, sst_base=None, wait_for=None):
         if case.exists():
             shutil.rmtree(case)
         if run([sys.executable, str(HERE / "build_case_v3.py"), "--case", str(case), "--planform", outline, *COMMON, *(extra or []),
-                "--label", f"E {name}: baseline, probe, 200 mL, 300 rpm"], ST, ST / "logs" / f"build_E_{name}.out"):
+                "--label", label or f"E {name}: baseline, probe, 200 mL, 300 rpm"], ST, ST / "logs" / f"build_E_{name}.out"):
             add_error(f"E_{name}", "build failed (logs/build_E_<name>.out)")
             return None
         rc = run(["nice", "-n", "10", sys.executable, str(HERE / "mesh_v3.py"), str(case), "--passes", "4"], ST, case / "mesh_v3.out")

@@ -1,0 +1,4 @@
+2026-12-08 01:18:03  queue 12-08: waiting for F 500 (driver pid 8508) to finish; nothing else runs meanwhile
+2026-12-08 11:14:39  queue 12-08: F 500: NOT usable: no stop-rule record in case.json (driver ended early); gassed N_p 1.649, holdup 2.35e-04, a 0.476 m2/m3, trapped share (excl. inlet) 11.0 %; 
+2026-12-08 11:14:44  queue 12-06: fifth core segment_m071_450rpm_tube20: free disk 34.8 GB
+2026-12-08 11:15:55  E uncertainty: segment_m071_450rpm_tube20: solving (nice 10, governed)

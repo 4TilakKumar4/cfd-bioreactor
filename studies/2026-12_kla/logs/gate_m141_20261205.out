@@ -1,1 +1,19 @@
 2026-12-05 20:59:10  v3 checks: start: 4 steady cases + 0 tracers, 4 jobs at a time
+2026-12-05 21:12:39  v3 checks: start: 4 steady cases + 0 tracers, 4 jobs at a time
+2026-12-05 21:17:41  v3 checks: ellipse_noprobe_z23.8_down: final H = 84.659 mm, liquid 249.9896 mL (-0.004 %) (rc 0)
+2026-12-05 21:17:44  v3 checks: segment_noprobe_z23.8_down: final H = 84.711 mm, liquid 249.9884 mL (-0.005 %) (rc 0)
+2026-12-05 21:18:09  v3 checks: ellipse_noprobe_z23.8_down: mesh PASS  (798710 cells)
+2026-12-05 21:18:09  v3 checks: ellipse_noprobe_z23.8_down: solving (3000 iterations)
+2026-12-05 21:18:10  v3 checks: segment_noprobe_z23.8_down: mesh PASS  (802160 cells)
+2026-12-05 21:18:10  v3 checks: segment_noprobe_z23.8_down: solving (3000 iterations)
+2026-12-05 21:18:22  v3 checks: ellipse_probe_z23.8_down: final H = 84.947 mm, liquid 249.9837 mL (-0.007 %) (rc 0)
+2026-12-05 21:18:24  v3 checks: segment_probe_z23.8_down: final H = 85.000 mm, liquid 249.9821 mL (-0.007 %) (rc 0)
+2026-12-05 21:19:01  v3 checks: ellipse_probe_z23.8_down: mesh PASS  (858053 cells)
+2026-12-05 21:19:01  v3 checks: ellipse_probe_z23.8_down: solving (3000 iterations)
+2026-12-05 21:19:04  v3 checks: segment_probe_z23.8_down: mesh PASS  (871482 cells)
+2026-12-05 21:19:04  v3 checks: segment_probe_z23.8_down: solving (3000 iterations)
+2026-12-05 22:52:09  v3 checks: ellipse_noprobe_z23.8_down: OK, N_p 1.485 (lower 0.814, upper 0.672), P_eps/P_shaft 0.75, discharge lower 59 deg, 1.66 h
+2026-12-05 22:53:26  v3 checks: segment_noprobe_z23.8_down: OK, N_p 1.781 (lower 1.010, upper 0.771), P_eps/P_shaft 0.73, discharge lower 59 deg, 1.68 h
+2026-12-05 22:59:20  v3 checks: ellipse_probe_z23.8_down: OK, N_p 1.505 (lower 0.820, upper 0.685), P_eps/P_shaft 0.75, discharge lower 57 deg, 1.78 h
+2026-12-05 23:01:05  v3 checks: segment_probe_z23.8_down: OK, N_p 1.793 (lower 1.023, upper 0.771), P_eps/P_shaft 0.73, discharge lower 60 deg, 1.81 h
+2026-12-05 23:01:05  v3 checks: all done: ellipse_noprobe_z23.8_down OK; ellipse_probe_z23.8_down OK; segment_noprobe_z23.8_down OK; segment_probe_z23.8_down OK

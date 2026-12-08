@@ -1,0 +1,2 @@
+2026-12-07 13:26:51  queue 12-06: F 500 rpm: free disk 18.1 GB
+2026-12-08 01:18:03  queue 12-07b stopped by hand (user queue change 2026-12-08); F 500 driver pid 8508 left running; queue_20261208.py takes over

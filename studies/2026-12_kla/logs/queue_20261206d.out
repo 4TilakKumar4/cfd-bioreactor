@@ -1,0 +1,18 @@
+2026-12-06 11:53:35  queue 12-06: fifth core segment_m071_300rpm_tube20: free disk 24.8 GB
+2026-12-06 11:55:13  queue 12-06: fifth core segment_m071_500rpm_tube20: free disk 24.6 GB
+2026-12-06 11:56:44  queue 12-06: fifth core segment_m071_400rpm_tube20: free disk 24.5 GB
+2026-12-06 11:58:03  queue 12-06: fifth core segment_m071_300rpm_tube20: free disk 24.5 GB
+2026-12-06 11:59:34  E uncertainty: segment_m071_300rpm_tube20: solving (nice 10, governed)
+2026-12-06 12:19:45  E uncertainty: segment_m071_300rpm_tube20: OK, N_p 1.6973, 160013 cells, 0.33 h
+2026-12-06 12:19:45  queue 12-06: one-way 300 rpm (moved outlet): free disk 22.6 GB
+2026-12-06 12:33:36  queue 12-06: fifth core segment_m071_500rpm_tube20: free disk 22.0 GB
+2026-12-06 12:33:43  queue 12-06: residualAlpha check: free disk 22.1 GB
+2026-12-06 12:35:02  E uncertainty: segment_m071_500rpm_tube20: solving (nice 10, governed)
+2026-12-06 12:55:19  E uncertainty: segment_m071_500rpm_tube20: OK, N_p 1.6088, 160013 cells, 0.33 h
+2026-12-06 12:55:19  queue 12-06: fifth core segment_m071_400rpm_tube20: free disk 21.7 GB
+2026-12-06 12:56:47  E uncertainty: segment_m071_400rpm_tube20: solving (nice 10, governed)
+2026-12-06 13:17:00  E uncertainty: segment_m071_400rpm_tube20: OK, N_p 1.6407, 160013 cells, 0.33 h
+2026-12-06 13:17:00  queue 12-06: one-way 500 rpm (moved outlet): free disk 21.3 GB
+2026-12-06 13:28:45  queue 12-06: F 300 rpm: free disk 20.8 GB
+2026-12-06 13:31:51  queue 12-06: one-way 400 rpm (moved outlet): free disk 20.6 GB
+2026-12-06 16:33:58  queue 12-06: queue 12-06d finished

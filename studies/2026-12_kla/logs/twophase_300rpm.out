@@ -1,0 +1,130 @@
+2026-12-06 05:33:36  twophase_v3: built mesh4_s071_2p: sparger 30 faces, A 4.560 mm2, U.air in 0.1033 m/s along [-0.707, -0.707, 0.0], start from cases/uncertainty/mesh4_s071/3000
+2026-12-06 06:48:36  twophase_v3: mesh4_s071_2p: Allrun to 0.2 s ended rc 0 after 1.25 h
+2026-12-06 06:48:37  twophase_v3: built mesh4_s071_2p: sparger 30 faces, A 4.560 mm2, U.air in 0.1033 m/s along [-0.707, -0.707, 0.0], start from cases/uncertainty/mesh4_s071/3000
+2026-12-06 06:48:37  twophase_v3: mesh4_s071_2p: fix attempt 1: rebuilt with maxCo 0.25 (previous run kept in mesh4_s071_2p_attempt0)
+Exception in thread Thread-1 (<lambda>):
+Traceback (most recent call last):
+  File "/opt/miniconda3/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/miniconda3/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/twophase_v3.py", line 619, in <lambda>
+    threading.Thread(target=lambda: w.wait(timeout=900), daemon=True).start()
+                                    ~~~~~~^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/subprocess.py", line 1280, in wait
+    return self._wait(timeout=timeout)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/miniconda3/lib/python3.13/subprocess.py", line 2058, in _wait
+    raise TimeoutExpired(self.args, timeout)
+subprocess.TimeoutExpired: Command '['/opt/miniconda3/bin/python3', '-u', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/watch_run.py', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/mesh4_s071_2p', '--driver-pid', '/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase/mesh4_s071_2p/.driver.pid', '--interval', '120']' timed out after 900 seconds
+2026-12-06 08:53:37  twophase_v3: mesh4_s071_2p: Allrun to 0.2 s ended rc 0 after 2.08 h
+2026-12-06 10:11:02  twophase_v3: mesh4_s071_2p: resume: 0.2 s check OK (t = 0.2)
+2026-12-06 10:16:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.214 s
+2026-12-06 10:21:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.228 s
+2026-12-06 10:26:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.243 s
+2026-12-06 10:31:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.259 s
+2026-12-06 10:36:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.276 s
+2026-12-06 10:41:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.295 s
+2026-12-06 10:46:02  twophase_v3: mesh4_s071_2p: stop rule: t = 0.312 s
+2026-12-06 10:51:03  twophase_v3: mesh4_s071_2p: stop rule: t = 0.329 s
+2026-12-06 10:56:03  twophase_v3: mesh4_s071_2p: stop rule: t = 0.345 s
+2026-12-06 11:01:03  twophase_v3: mesh4_s071_2p: stop rule: t = 0.362 s
+2026-12-06 11:06:03  twophase_v3: mesh4_s071_2p: stop rule: t = 0.377 s
+2026-12-06 11:11:03  twophase_v3: mesh4_s071_2p: Allrun to 3.0 s ended rc 0 after 1.00 h
+2026-12-06 11:35:49  twophase_v3: mesh4_s071_2p: diverged log moved to diverged_run/log.reactingTwoPhaseEulerFoam
+2026-12-06 12:15:49  twophase_v3: mesh4_s071_2p: Allrun to 0.5 s ended rc 0 after 0.67 h
+2026-12-06 13:28:46  twophase_v3: built segment_m071_300rpm_tube20_2p: sparger 28 faces, A 4.464 mm2, U.air in 0.1057 m/s along [-0.707, -0.707, 0.0], start from cases/twophase_refs/segment_m071_300rpm_tube20/3000
+2026-12-06 14:48:46  twophase_v3: segment_m071_300rpm_tube20_2p: Allrun to 0.2 s ended rc 0 after 1.33 h
+2026-12-06 14:48:46  twophase_v3: segment_m071_300rpm_tube20_2p: stopped 1 old watcher(s)
+2026-12-06 14:53:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.212 s
+2026-12-06 14:58:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.225 s
+2026-12-06 15:03:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.240 s
+2026-12-06 15:08:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.253 s
+2026-12-06 15:13:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.265 s
+2026-12-06 15:18:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.278 s
+2026-12-06 15:23:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.293 s
+2026-12-06 15:28:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.306 s
+2026-12-06 15:33:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.320 s
+2026-12-06 15:38:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.333 s
+2026-12-06 15:43:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.347 s
+2026-12-06 15:48:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.361 s
+2026-12-06 15:53:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.374 s
+2026-12-06 15:58:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.388 s
+2026-12-06 16:03:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.402 s
+2026-12-06 16:08:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.416 s
+2026-12-06 16:13:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.430 s
+2026-12-06 16:18:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.443 s
+2026-12-06 16:23:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.457 s
+2026-12-06 16:28:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.470 s
+2026-12-06 16:33:48  twophase_v3: segment_m071_300rpm_tube20_2p: Allrun to 3.0 s ended rc 0 after 1.75 h
+2026-12-07 01:44:39  twophase_v3: segment_m071_300rpm_tube20_2p: fix attempt 1 applied: blending none, continuous water
+2026-12-07 01:44:39  twophase_v3: segment_m071_300rpm_tube20_2p: diverged log moved to diverged_run/log.reactingTwoPhaseEulerFoam
+2026-12-07 01:49:40  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.412 s
+2026-12-07 01:54:40  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.425 s
+2026-12-07 01:59:40  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.438 s
+2026-12-07 02:04:40  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.451 s
+2026-12-07 02:09:40  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.465 s
+2026-12-07 02:14:40  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.478 s
+2026-12-07 02:19:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.492 s
+2026-12-07 02:24:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.505 s; holdup +81.43 %, gassed N_p -5.14 % (last two 0.25 s windows)
+2026-12-07 02:29:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.518 s; holdup +68.93 %, gassed N_p -1.00 % (last two 0.25 s windows)
+2026-12-07 02:34:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.531 s; holdup +58.16 %, gassed N_p -0.01 % (last two 0.25 s windows)
+2026-12-07 02:39:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.544 s; holdup +48.65 %, gassed N_p +0.46 % (last two 0.25 s windows)
+2026-12-07 02:44:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.557 s; holdup +41.03 %, gassed N_p +0.74 % (last two 0.25 s windows)
+2026-12-07 02:49:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.571 s; holdup +34.74 %, gassed N_p +0.92 % (last two 0.25 s windows)
+2026-12-07 02:54:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.584 s; holdup +29.83 %, gassed N_p +1.06 % (last two 0.25 s windows)
+2026-12-07 02:59:41  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.597 s; holdup +25.81 %, gassed N_p +1.26 % (last two 0.25 s windows)
+2026-12-07 03:04:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.611 s; holdup +22.38 %, gassed N_p +1.48 % (last two 0.25 s windows)
+2026-12-07 03:09:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.624 s; holdup +19.51 %, gassed N_p +1.65 % (last two 0.25 s windows)
+2026-12-07 03:14:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.638 s; holdup +17.18 %, gassed N_p +1.78 % (last two 0.25 s windows)
+2026-12-07 03:19:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.651 s; holdup +15.32 %, gassed N_p +1.85 % (last two 0.25 s windows)
+2026-12-07 03:24:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.665 s; holdup +13.91 %, gassed N_p +1.85 % (last two 0.25 s windows)
+2026-12-07 03:29:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.679 s; holdup +12.92 %, gassed N_p +1.83 % (last two 0.25 s windows)
+2026-12-07 03:34:42  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.692 s; holdup +12.23 %, gassed N_p +1.79 % (last two 0.25 s windows)
+2026-12-07 03:39:43  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.705 s; holdup +11.77 %, gassed N_p +1.76 % (last two 0.25 s windows)
+2026-12-07 03:44:43  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.719 s; holdup +11.45 %, gassed N_p +1.74 % (last two 0.25 s windows)
+2026-12-07 03:49:43  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.733 s; holdup +11.22 %, gassed N_p +1.72 % (last two 0.25 s windows)
+2026-12-07 03:54:43  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.746 s; holdup +11.04 %, gassed N_p +1.72 % (last two 0.25 s windows)
+2026-12-07 03:59:43  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.759 s; holdup +10.91 %, gassed N_p +1.72 % (last two 0.25 s windows)
+2026-12-07 04:04:43  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.773 s; holdup +10.81 %, gassed N_p +1.71 % (last two 0.25 s windows)
+2026-12-07 04:09:44  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.786 s; holdup +10.72 %, gassed N_p +1.70 % (last two 0.25 s windows)
+2026-12-07 04:14:44  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.800 s; holdup +10.67 %, gassed N_p +1.68 % (last two 0.25 s windows)
+2026-12-07 04:19:44  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.813 s; holdup +10.61 %, gassed N_p +1.67 % (last two 0.25 s windows)
+2026-12-07 04:24:44  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.827 s; holdup +10.56 %, gassed N_p +1.65 % (last two 0.25 s windows)
+2026-12-07 04:29:44  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.840 s; holdup +10.49 %, gassed N_p +1.62 % (last two 0.25 s windows)
+2026-12-07 04:34:44  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.854 s; holdup +10.42 %, gassed N_p +1.58 % (last two 0.25 s windows)
+2026-12-07 04:39:45  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.867 s; holdup +10.31 %, gassed N_p +1.52 % (last two 0.25 s windows)
+2026-12-07 04:44:45  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.881 s; holdup +10.19 %, gassed N_p +1.46 % (last two 0.25 s windows)
+2026-12-07 04:49:45  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.894 s; holdup +10.06 %, gassed N_p +1.39 % (last two 0.25 s windows)
+2026-12-07 04:54:45  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.908 s; holdup +9.92 %, gassed N_p +1.33 % (last two 0.25 s windows)
+2026-12-07 04:59:45  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.921 s; holdup +9.77 %, gassed N_p +1.27 % (last two 0.25 s windows)
+2026-12-07 05:04:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.935 s; holdup +9.61 %, gassed N_p +1.21 % (last two 0.25 s windows)
+2026-12-07 05:09:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.948 s; holdup +9.42 %, gassed N_p +1.15 % (last two 0.25 s windows)
+2026-12-07 05:14:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.962 s; holdup +9.22 %, gassed N_p +1.09 % (last two 0.25 s windows)
+2026-12-07 05:19:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.976 s; holdup +8.98 %, gassed N_p +1.02 % (last two 0.25 s windows)
+2026-12-07 05:24:46  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 0.989 s; holdup +8.72 %, gassed N_p +0.96 % (last two 0.25 s windows)
+2026-12-07 05:29:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.003 s; holdup +8.44 %, gassed N_p +0.88 % (last two 0.25 s windows)
+2026-12-07 05:34:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.017 s; holdup +8.11 %, gassed N_p +0.81 % (last two 0.25 s windows)
+2026-12-07 05:39:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.031 s; holdup +7.77 %, gassed N_p +0.73 % (last two 0.25 s windows)
+2026-12-07 05:44:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.045 s; holdup +7.41 %, gassed N_p +0.65 % (last two 0.25 s windows)
+2026-12-07 05:49:47  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.059 s; holdup +7.03 %, gassed N_p +0.56 % (last two 0.25 s windows)
+2026-12-07 05:54:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.073 s; holdup +6.65 %, gassed N_p +0.47 % (last two 0.25 s windows)
+2026-12-07 05:59:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.086 s; holdup +6.27 %, gassed N_p +0.40 % (last two 0.25 s windows)
+2026-12-07 06:04:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.100 s; holdup +5.89 %, gassed N_p +0.33 % (last two 0.25 s windows)
+2026-12-07 06:09:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.114 s; holdup +5.53 %, gassed N_p +0.29 % (last two 0.25 s windows)
+2026-12-07 06:14:48  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.128 s; holdup +5.16 %, gassed N_p +0.26 % (last two 0.25 s windows)
+2026-12-07 06:19:49  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.142 s; holdup +4.80 %, gassed N_p +0.23 % (last two 0.25 s windows)
+2026-12-07 06:24:49  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.156 s; holdup +4.43 %, gassed N_p +0.19 % (last two 0.25 s windows)
+2026-12-07 06:29:49  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.170 s; holdup +4.08 %, gassed N_p +0.16 % (last two 0.25 s windows)
+2026-12-07 06:34:49  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.184 s; holdup +3.74 %, gassed N_p +0.13 % (last two 0.25 s windows)
+2026-12-07 06:39:50  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.198 s; holdup +3.42 %, gassed N_p +0.12 % (last two 0.25 s windows)
+2026-12-07 06:44:50  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.212 s; holdup +3.12 %, gassed N_p +0.11 % (last two 0.25 s windows)
+2026-12-07 06:49:50  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.226 s; holdup +2.83 %, gassed N_p +0.10 % (last two 0.25 s windows)
+2026-12-07 06:54:50  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.240 s; holdup +2.55 %, gassed N_p +0.11 % (last two 0.25 s windows)
+2026-12-07 06:59:51  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.254 s; holdup +2.29 %, gassed N_p +0.13 % (last two 0.25 s windows)
+2026-12-07 07:04:51  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.268 s; holdup +2.04 %, gassed N_p +0.15 % (last two 0.25 s windows)
+2026-12-07 07:09:51  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule: t = 1.282 s; holdup +1.82 %, gassed N_p +0.18 % (last two 0.25 s windows)
+2026-12-07 07:09:51  twophase_v3: segment_m071_300rpm_tube20_2p: stop rule met -> stopAt writeNow
+2026-12-07 07:14:51  twophase_v3: segment_m071_300rpm_tube20_2p: Allrun to 3.0 s ended rc 0 after 5.50 h

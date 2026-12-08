@@ -1,25 +1,18 @@
 {
  "state": "running",
- "batch": "v3 power-number + mixing checks",
- "total": 4,
+ "batch": "12-08 c: S3 reference 450 rpm",
+ "total": 1,
  "done": 0,
  "failed": 0,
  "running": [
-  "ellipse_noprobe_z23.8_down",
-  "ellipse_probe_z23.8_down",
-  "segment_noprobe_z23.8_down",
-  "segment_probe_z23.8_down"
+  "segment_m071_450rpm_tube20 (single-phase, serial)"
  ],
- "next": "",
- "eta": "22:04 (1.1 h from now; estimate per steady case 65 min, tracer 45 min)",
- "expected_silence_s": 1800,
- "driver_pid": 21488,
  "cases": [
-  "ellipse_noprobe_z23.8_down: running",
-  "ellipse_probe_z23.8_down: running",
-  "segment_noprobe_z23.8_down: running",
-  "segment_probe_z23.8_down: running"
+  "segment_m071_450rpm_tube20 (single-phase, serial)"
  ],
- "updated": "2026-12-05 20:59:11",
- "updated_epoch": 1796522351.023867
+ "eta": "?",
+ "expected_silence_s": 14400,
+ "driver_pid": 26676,
+ "updated": "2026-12-08 11:14:44",
+ "updated_epoch": 1796746484.952876
 }

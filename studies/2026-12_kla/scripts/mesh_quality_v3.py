@@ -187,7 +187,10 @@ def main():
             best = min(best, dd.min())
         zb, zt = der.get("zone_lower", [np.nan, np.nan])[0], T[:, 2].max()
         r_t = np.hypot(cc[:, 0], cc[:, 1])
-        between = (cc[:, 2] > T[np.hypot(T[:, 0], T[:, 1]) < 0.016, 2].max() if (np.hypot(T[:, 0], T[:, 1]) < 0.016).any() else np.inf) & \
+        # parenthesised: with an outboard outlet (no tube points under the zone, r_out 20 mm) the bare conditional expression
+        # bound as "... else (np.inf & array)" and crashed; the cells between are then none (z > inf)
+        under = np.hypot(T[:, 0], T[:, 1]) < 0.016
+        between = (cc[:, 2] > (T[under, 2].max() if under.any() else np.inf)) & \
                   (cc[:, 2] < zb) & (r_t < 0.016) & (r_t > 0.004)
         hmed = np.median(hcell[between]) if between.any() else np.nan
         row.update(clr_tube_zone_mm=round(best * 1e3, 4), clr_tube_zone_layers=round(best / hmed, 2) if hmed == hmed else "",

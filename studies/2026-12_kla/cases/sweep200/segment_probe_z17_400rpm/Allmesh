@@ -1,0 +1,16 @@
+#!/bin/sh
+# Geometry v2 mesh: background O-grid (make_target_mesh_v3.py, run by build_case_v3.py) -> feature edges ->
+# snappyHexMesh (blades, hubs, shaft, boss, sparge tube, snapped rotor zones) -> topoSet + createBaffles (tank
+# baffles) -> checkMesh -allGeometry -allTopology. Run with: openfoam ./Allmesh
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+# Always re-mesh from scratch: runApplication skips a step whose log exists, so clear the mesh logs and the old mesh
+rm -f log.blockMesh log.surfaceFeatureExtract log.snappyHexMesh log.topoSet log.createBaffles log.checkMesh       log.writeCellCentres log.writeCellVolumes0
+rm -rf 0 constant/polyMesh constant/extendedFeatureEdgeMesh
+runApplication blockMesh || exit 1
+runApplication surfaceFeatureExtract || exit 1
+runApplication snappyHexMesh -overwrite || exit 1
+runApplication topoSet || exit 1
+runApplication createBaffles -overwrite || exit 1
+runApplication checkMesh -allGeometry -allTopology || exit 1
+rm -rf 0

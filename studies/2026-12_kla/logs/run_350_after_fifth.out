@@ -1,0 +1,5 @@
+2026-12-05 23:50:45  350 rpm add-on: waiting for the fifth-core chain to finish and for C to end (segment, 350 rpm, both heights)
+2026-12-06 05:00:46  350 rpm add-on: starting run_sweep200.py --rpms 350 --side (nice 10, governed)
+2026-12-06 08:34:33  350 rpm add-on: run_sweep200 rc 0; segment_probe_z23.8_350rpm: OK, N_p 1.835, eps_surf 0.00319 m2/s3; segment_probe_z17_350rpm: OK, N_p 1.589, eps_surf 0.00266 m2/s3 (paused 30 min)
+2026-12-06 08:34:45  s1_after_C: 350 rpm case added, steady surface eps: steady, y_h(0) 0 %: c_s 0.066, flagged 1/8, mean |err| 6 %; steady, y_h(0) 5 %: c_s 0.066, flagged 1/8, mean |err| 6 %; steady, y_h(0) 10 %: c_s 0.066, flagged 1/8, mean |err| 6 %
+2026-12-06 08:34:45  350 rpm add-on: finished

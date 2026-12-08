@@ -23,7 +23,18 @@ def alive(pid):
         return False
 
 
+def other_watchdog():
+    """pid of another live watchdog.py (one per study, 2026-12-06: three copies sent triple 'Runner silent' alerts)."""
+    import subprocess
+    out = subprocess.run(["pgrep", "-f", "watchdog.py"], capture_output=True, text=True).stdout.split()
+    return next((int(p) for p in out if int(p) != os.getpid()), None)
+
+
 def main():
+    o = other_watchdog()
+    if o:
+        print(f"another watchdog is running (pid {o}); exiting", flush=True)
+        return
     (ST / "logs" / "watchdog.pid").write_text(str(os.getpid()))
     fired_for, idle_since = None, None
     while True:

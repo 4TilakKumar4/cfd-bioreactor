@@ -1,0 +1,41 @@
+{
+ "src": "cases/uncertainty/mesh_medium",
+ "src_case": "mesh_medium",
+ "planform": "segment",
+ "probe": true,
+ "pump": "down",
+ "rpm": 300.0,
+ "omega": 31.4159,
+ "D": 0.0262,
+ "fill_mL": 199.99999999999997,
+ "H": 0.06892764990595808,
+ "sparger_area_m2": 4.478814179032112e-06,
+ "sparger_faces": 51,
+ "sparger_normal": [
+  0.5000344777966378,
+  0.5000344789946111,
+  0.7070580180092942
+ ],
+ "sparger_centre": [
+  0.005643270652975807,
+  0.005643265310109518,
+  0.013669242514084403
+ ],
+ "U_air_dir": [
+  -0.7071067803395109,
+  -0.7071067820335841,
+  0.0
+ ],
+ "U_air_in": 0.10524482544867608,
+ "Q_m3s": 1.6666666666666665e-07,
+ "Q_mL_min": 10.0,
+ "alpha_in": 0.5,
+ "rho_w": 993.3,
+ "mu_w": 0.000691,
+ "sigma": 0.07,
+ "d_b0": 0.003,
+ "T": 310.0,
+ "maxCo": 0.5,
+ "built": "2026-12-06T04:33:34",
+ "start_fields": "cases/uncertainty/mesh_medium/3000"
+}

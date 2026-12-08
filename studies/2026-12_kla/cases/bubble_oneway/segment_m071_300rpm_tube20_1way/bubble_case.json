@@ -1,0 +1,14 @@
+{
+ "src": "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_300rpm_tube20",
+ "src_time": "3000",
+ "d_b": 0.003,
+ "u_slip": 0.29846484006056034,
+ "Re_b": 1287.1134253204975,
+ "Cd": 0.44,
+ "sigma_t": 0.7,
+ "Q_mL_min": 10.0,
+ "tend": 6.0,
+ "dt": 0.0005,
+ "freeSurface_area_m2": 0.0030621652389504128,
+ "sparger_area_m2": 4.463626308223502e-06
+}

@@ -1,0 +1,22 @@
+{
+ "case": "cases/twophase/_timing/mesh4_s071_2p_timing",
+ "src": "cases/uncertainty/mesh4_s071",
+ "rc": 1,
+ "t_end_reached": 0.0300045,
+ "steps": 780,
+ "wall_total_s": 900.1021149158478,
+ "s_per_step": 0.8078663239074549,
+ "dt_settled_median": 3.56828e-05,
+ "dt_settled_min": 3.34208e-05,
+ "dt_settled_max": 3.68852e-05,
+ "wall_s_per_sim_s": 22943.71030152588,
+ "cells": 163300,
+ "hours": {
+  "stop_1s": 6.373252861534967,
+  "stop_2.25s": 14.339818938453675,
+  "stop_3s": 19.119758584604902
+ },
+ "check_problems": [
+  "last solver log did not end with 'End'"
+ ]
+}

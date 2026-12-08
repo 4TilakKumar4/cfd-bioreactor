@@ -1,0 +1,4 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/CleanFunctions"
+rm -rf processor* postProcessing dynamicCode 0 log.* [1-9]* 0.[0-9]*

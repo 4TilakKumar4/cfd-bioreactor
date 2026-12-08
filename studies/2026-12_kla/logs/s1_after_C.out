@@ -1,0 +1,4 @@
+2026-12-05 22:07:23  s1_after_C: waiting for C to end
+2026-12-06 04:17:35  s1_after_C: steady surface eps: steady, y_h(0) 0 %: c_s 0.066, flagged 1/8, mean |err| 6 %; steady, y_h(0) 5 %: c_s 0.066, flagged 1/8, mean |err| 6 %; steady, y_h(0) 10 %: c_s 0.066, flagged 1/8, mean |err| 6 %
+2026-12-06 04:17:35  s1_after_C: waiting for D to end
+2026-12-06 04:27:35  s1_after_C: finished

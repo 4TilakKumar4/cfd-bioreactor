@@ -1,0 +1,492 @@
+{
+ "segment_probe_z23.8_150rpm": {
+  "yplus_mean_area": 2.0575460384592286,
+  "yplus_min": 0.096068337,
+  "yplus_p5": 0.814092104,
+  "yplus_p95": 4.07729868,
+  "yplus_max": 8.8307932,
+  "share_area_loglaw_pct": 0.0,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_150rpm/3000",
+  "viscous_share_pct": 31.644376935013657,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -1.4530592502666667e-05,
+    "pressure": -1.09793802255e-05,
+    "viscous": -3.5512122772166667e-06
+   },
+   "impellerUpperForces": {
+    "total": -1.1011644724499999e-05,
+    "pressure": -6.480175176900001e-06,
+    "viscous": -4.531469548583334e-06
+   }
+  },
+  "case": "segment_probe_z23.8_150rpm",
+  "heights": "23.8/53.8",
+  "rpm": 150.0,
+  "Np_total": 2.094,
+  "Np_lower": 1.1912,
+  "Np_upper": 0.9027,
+  "Re": 2465.66091954023,
+  "status": "OK",
+  "P_ratio": "0.744",
+  "eps_surf": "0.00026118",
+  "Np_viscous": 0.662633253019186,
+  "Np_pressure": 1.4313667469808138
+ },
+ "segment_probe_z23.8_200rpm": {
+  "yplus_mean_area": 2.5083618978164406,
+  "yplus_min": 0.12593005,
+  "yplus_p5": 1.0212633100000001,
+  "yplus_p95": 4.88940634,
+  "yplus_max": 10.441033,
+  "share_area_loglaw_pct": 0.0,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_200rpm/3000",
+  "viscous_share_pct": 28.411178952859803,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -2.4591577272499997e-05,
+    "pressure": -1.9121928341833333e-05,
+    "viscous": -5.469648932366667e-06
+   },
+   "impellerUpperForces": {
+    "total": -1.8649866304166668e-05,
+    "pressure": -1.1834111318e-05,
+    "viscous": -6.815754984e-06
+   }
+  },
+  "case": "segment_probe_z23.8_200rpm",
+  "heights": "23.8/53.8",
+  "rpm": 200.0,
+  "Np_total": 1.994,
+  "Np_lower": 1.134,
+  "Np_upper": 0.86,
+  "Re": 3287.5478927203067,
+  "status": "OK",
+  "P_ratio": "0.734",
+  "eps_surf": "0.00060771",
+  "Np_viscous": 0.5665189083200244,
+  "Np_pressure": 1.4274810916799756
+ },
+ "segment_probe_z23.8_300rpm": {
+  "yplus_mean_area": 3.2881435085838753,
+  "yplus_min": 0.14572433,
+  "yplus_p5": 1.38888944,
+  "yplus_p95": 6.27624037,
+  "yplus_max": 13.174097,
+  "share_area_loglaw_pct": 0.0091504362513493,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_300rpm/3000",
+  "viscous_share_pct": 23.626746031893447,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -5.227280078866668e-05,
+    "pressure": -4.2401842137666665e-05,
+    "viscous": -9.8709586496e-06
+   },
+   "impellerUpperForces": {
+    "total": -3.939474248283333e-05,
+    "pressure": -2.760764349416667e-05,
+    "viscous": -1.1787098992833332e-05
+   }
+  },
+  "case": "segment_probe_z23.8_300rpm",
+  "heights": "23.8/53.8",
+  "rpm": 300.0,
+  "Np_total": 1.8787,
+  "Np_lower": 1.0713,
+  "Np_upper": 0.8074,
+  "Re": 4931.32183908046,
+  "status": "OK",
+  "P_ratio": "0.728",
+  "eps_surf": "0.0020449",
+  "Np_viscous": 0.4438756777011822,
+  "Np_pressure": 1.4348243222988177
+ },
+ "segment_probe_z23.8_400rpm": {
+  "yplus_mean_area": 3.937190088965076,
+  "yplus_min": 0.15777674,
+  "yplus_p5": 1.6938091499999999,
+  "yplus_p95": 7.45240807,
+  "yplus_max": 17.495227,
+  "share_area_loglaw_pct": 0.12890115623763446,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_400rpm/3000",
+  "viscous_share_pct": 20.203279787894523,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -8.939731753566666e-05,
+    "pressure": -7.484540599483334e-05,
+    "viscous": -1.4551911539666667e-05
+   },
+   "impellerUpperForces": {
+    "total": -6.673518518583332e-05,
+    "pressure": -4.9743210359833334e-05,
+    "viscous": -1.6991974825e-05
+   }
+  },
+  "case": "segment_probe_z23.8_400rpm",
+  "heights": "23.8/53.8",
+  "rpm": 400.0,
+  "Np_total": 1.8,
+  "Np_lower": 1.0306,
+  "Np_upper": 0.7694,
+  "Re": 6575.095785440613,
+  "status": "OK",
+  "P_ratio": "0.73",
+  "eps_surf": "0.0046852",
+  "Np_viscous": 0.3636590361821014,
+  "Np_pressure": 1.4363409638178988
+ },
+ "segment_probe_z23.8_500rpm": {
+  "yplus_mean_area": 4.525998599090185,
+  "yplus_min": 0.16340873,
+  "yplus_p5": 1.9655563,
+  "yplus_p95": 8.543149159999999,
+  "yplus_max": 22.068335,
+  "share_area_loglaw_pct": 0.6568433209338579,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_500rpm/3000",
+  "viscous_share_pct": 17.629978872217883,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -0.00013572568277666665,
+    "pressure": -0.00011632907215666667,
+    "viscous": -1.93966106405e-05
+   },
+   "impellerUpperForces": {
+    "total": -0.00010122093586333332,
+    "pressure": -7.884390769483332e-05,
+    "viscous": -2.237702816416667e-05
+   }
+  },
+  "case": "segment_probe_z23.8_500rpm",
+  "heights": "23.8/53.8",
+  "rpm": 500.0,
+  "Np_total": 1.7483,
+  "Np_lower": 1.0014,
+  "Np_upper": 0.7468,
+  "Re": 8218.869731800767,
+  "status": "OK",
+  "P_ratio": "0.734",
+  "eps_surf": "0.0091732",
+  "Np_viscous": 0.30822492062298523,
+  "Np_pressure": 1.4400750793770147
+ },
+ "segment_probe_z17_300rpm": {
+  "yplus_mean_area": 3.2184753685068603,
+  "yplus_min": 0.11020686,
+  "yplus_p5": 1.34206775,
+  "yplus_p95": 6.1645626,
+  "yplus_max": 14.130302,
+  "share_area_loglaw_pct": 0.01672412742342889,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_300rpm/3000",
+  "viscous_share_pct": 27.54564958312605,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -3.948647800816667e-05,
+    "pressure": -2.9382998784e-05,
+    "viscous": -1.0103479223333333e-05
+   },
+   "impellerUpperForces": {
+    "total": -4.0273992466e-05,
+    "pressure": -2.8406931982666665e-05,
+    "viscous": -1.1867060479333333e-05
+   }
+  },
+  "case": "segment_probe_z17_300rpm",
+  "heights": "17/47",
+  "rpm": 300.0,
+  "Np_total": 1.6347,
+  "Np_lower": 0.8093,
+  "Np_upper": 0.8254,
+  "Re": 4931.32183908046,
+  "status": "OK",
+  "P_ratio": "0.735",
+  "eps_surf": "0.0016553",
+  "Np_viscous": 0.4502887337353616,
+  "Np_pressure": 1.1844112662646384
+ },
+ "segment_probe_z23.8_650rpm": {
+  "yplus_mean_area": 5.382912980893714,
+  "yplus_min": 0.19689674,
+  "yplus_p5": 2.3204607100000003,
+  "yplus_p95": 11.7158068,
+  "yplus_max": 29.045145,
+  "share_area_loglaw_pct": 3.4892858630598527,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_650rpm/3000",
+  "viscous_share_pct": 14.790451354853172,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -0.00022332219585833332,
+    "pressure": -0.00019642712956,
+    "viscous": -2.6895066282833334e-05
+   },
+   "impellerUpperForces": {
+    "total": -0.00016636873796333334,
+    "pressure": -0.00013562675625,
+    "viscous": -3.074198171833334e-05
+   }
+  },
+  "case": "segment_probe_z23.8_650rpm",
+  "heights": "23.8/53.8",
+  "rpm": 650.0,
+  "Np_total": 1.7013,
+  "Np_lower": 0.975,
+  "Np_upper": 0.7263,
+  "Re": 10684.530651340998,
+  "status": "OK",
+  "P_ratio": "0.739",
+  "eps_surf": "0.020555",
+  "Np_viscous": 0.25162994890011703,
+  "Np_pressure": 1.449670051099883
+ },
+ "segment_probe_z17_150rpm": {
+  "yplus_mean_area": 2.066510070511222,
+  "yplus_min": 0.067797363,
+  "yplus_p5": 0.821367391,
+  "yplus_p95": 4.05500377,
+  "yplus_max": 9.6238077,
+  "share_area_loglaw_pct": 0.0,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_150rpm/3000",
+  "viscous_share_pct": 32.238014926797916,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -1.4242732893e-05,
+    "pressure": -1.0634320091500001e-05,
+    "viscous": -3.608412799783333e-06
+   },
+   "impellerUpperForces": {
+    "total": -1.1115602057666667e-05,
+    "pressure": -6.5489910512e-06,
+    "viscous": -4.5666110068e-06
+   }
+  },
+  "case": "segment_probe_z17_150rpm",
+  "heights": "17/47",
+  "rpm": 150.0,
+  "Np_total": 2.0789,
+  "Np_lower": 1.1676,
+  "Np_upper": 0.9113,
+  "Re": 2465.66091954023,
+  "status": "OK",
+  "P_ratio": "0.749",
+  "eps_surf": "0.00018817",
+  "Np_viscous": 0.6701960923132019,
+  "Np_pressure": 1.4087039076867982
+ },
+ "segment_probe_z17_500rpm": {
+  "yplus_mean_area": 4.439241914445598,
+  "yplus_min": 0.2055524,
+  "yplus_p5": 1.90048914,
+  "yplus_p95": 8.421974019999999,
+  "yplus_max": 24.591556,
+  "share_area_loglaw_pct": 0.7512673108671561,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_500rpm/3000",
+  "viscous_share_pct": 20.631134945856324,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -0.00010065900347333334,
+    "pressure": -8.118193796783333e-05,
+    "viscous": -1.9477065489333334e-05
+   },
+   "impellerUpperForces": {
+    "total": -0.00010329698321666667,
+    "pressure": -8.0695613868e-05,
+    "viscous": -2.2601369354833335e-05
+   }
+  },
+  "case": "segment_probe_z17_500rpm",
+  "heights": "17/47",
+  "rpm": 500.0,
+  "Np_total": 1.5048,
+  "Np_lower": 0.7427,
+  "Np_upper": 0.7622,
+  "Re": 8218.869731800767,
+  "status": "OK",
+  "P_ratio": "0.735",
+  "eps_surf": "0.0078921",
+  "Np_viscous": 0.31045731866524595,
+  "Np_pressure": 1.194342681334754
+ },
+ "segment_probe_z17_200rpm": {
+  "yplus_mean_area": 2.4700979648994927,
+  "yplus_min": 0.087782544,
+  "yplus_p5": 0.9994142530000001,
+  "yplus_p95": 4.792317499999999,
+  "yplus_max": 11.198264,
+  "share_area_loglaw_pct": 0.0,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_200rpm/3000",
+  "viscous_share_pct": 32.95389736032099,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -1.9146748893333332e-05,
+    "pressure": -1.3413627682833332e-05,
+    "viscous": -5.733121207633333e-06
+   },
+   "impellerUpperForces": {
+    "total": -1.9104902225666666e-05,
+    "pressure": -1.2232613583666666e-05,
+    "viscous": -6.87228864075e-06
+   }
+  },
+  "case": "segment_probe_z17_200rpm",
+  "heights": "17/47",
+  "rpm": 200.0,
+  "Np_total": 1.7639,
+  "Np_lower": 0.8829,
+  "Np_upper": 0.881,
+  "Re": 3287.5478927203067,
+  "status": "OK",
+  "P_ratio": "0.747",
+  "eps_surf": "0.00044317",
+  "Np_viscous": 0.581273795538702,
+  "Np_pressure": 1.182626204461298
+ },
+ "segment_probe_z17_400rpm": {
+  "yplus_mean_area": 3.856441005879488,
+  "yplus_min": 0.14917466,
+  "yplus_p5": 1.63766573,
+  "yplus_p95": 7.32893838,
+  "yplus_max": 19.284076,
+  "share_area_loglaw_pct": 0.19876199147156196,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_400rpm/3000",
+  "viscous_share_pct": 23.625756266545288,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -6.6625550348e-05,
+    "pressure": -5.1917344612e-05,
+    "viscous": -1.4708205738166667e-05
+   },
+   "impellerUpperForces": {
+    "total": -6.817012898550001e-05,
+    "pressure": -5.1031836068e-05,
+    "viscous": -1.7138292919e-05
+   }
+  },
+  "case": "segment_probe_z17_400rpm",
+  "heights": "17/47",
+  "rpm": 400.0,
+  "Np_total": 1.554,
+  "Np_lower": 0.7681,
+  "Np_upper": 0.7859,
+  "Re": 6575.095785440613,
+  "status": "OK",
+  "P_ratio": "0.733",
+  "eps_surf": "0.0040158",
+  "Np_viscous": 0.3671442523821138,
+  "Np_pressure": 1.1868557476178863
+ },
+ "segment_probe_z17_650rpm": {
+  "yplus_mean_area": 5.287392835769281,
+  "yplus_min": 0.28011456,
+  "yplus_p5": 2.2523682099999998,
+  "yplus_p95": 11.6933524,
+  "yplus_max": 32.64528,
+  "share_area_loglaw_pct": 3.493016644665089,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_650rpm/3000",
+  "viscous_share_pct": 17.354284455135595,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -0.00016453507531499997,
+    "pressure": -0.00013766351991333333,
+    "viscous": -2.6871555410500002e-05
+   },
+   "impellerUpperForces": {
+    "total": -0.00016923773649166668,
+    "pressure": -0.000138185408705,
+    "viscous": -3.1052327784333334e-05
+   }
+  },
+  "case": "segment_probe_z17_650rpm",
+  "heights": "17/47",
+  "rpm": 650.0,
+  "Np_total": 1.4572,
+  "Np_lower": 0.7183,
+  "Np_upper": 0.7389,
+  "Re": 10684.530651340998,
+  "status": "OK",
+  "P_ratio": "0.74",
+  "eps_surf": "0.017206",
+  "Np_viscous": 0.2528866330802359,
+  "Np_pressure": 1.204313366919764
+ },
+ "segment_probe_z23.8_350rpm": {
+  "yplus_mean_area": 3.624959534649008,
+  "yplus_min": 0.15249923,
+  "yplus_p5": 1.54722172,
+  "yplus_p95": 6.8793377399999995,
+  "yplus_max": 15.376166,
+  "share_area_loglaw_pct": 0.03872366462675471,
+  "n_faces": 64899,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z23.8_350rpm/3000",
+  "viscous_share_pct": 21.793153463406497,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -6.9575516011e-05,
+    "pressure": -5.738920089666667e-05,
+    "viscous": -1.2186315114166667e-05
+   },
+   "impellerUpperForces": {
+    "total": -5.229316543183333e-05,
+    "pressure": -3.792045177316667e-05,
+    "viscous": -1.43727136565e-05
+   }
+  },
+  "case": "segment_probe_z23.8_350rpm",
+  "heights": "23.8/53.8",
+  "rpm": 350.0,
+  "Np_total": 1.8351,
+  "Np_lower": 1.0476,
+  "Np_upper": 0.7874,
+  "Re": 5753.208812260536,
+  "status": "OK",
+  "P_ratio": "0.728",
+  "eps_surf": "0.0031899",
+  "Np_viscous": 0.3999261592069726,
+  "Np_pressure": 1.4351738407930275
+ },
+ "segment_probe_z17_350rpm": {
+  "yplus_mean_area": 3.546865406651741,
+  "yplus_min": 0.12517426,
+  "yplus_p5": 1.4949387299999999,
+  "yplus_p95": 6.764778809999999,
+  "yplus_max": 16.690553,
+  "share_area_loglaw_pct": 0.07457539026750842,
+  "n_faces": 65299,
+  "field": "studies/2026-12_kla/cases/sweep200/segment_probe_z17_350rpm/3000",
+  "viscous_share_pct": 25.452154467037936,
+  "torque": {
+   "impellerLowerForces": {
+    "total": -5.219584802183333e-05,
+    "pressure": -3.98149492385e-05,
+    "viscous": -1.2380898783333332e-05
+   },
+   "impellerUpperForces": {
+    "total": -5.3308536151e-05,
+    "pressure": -3.883629610799999e-05,
+    "viscous": -1.4472240045833333e-05
+   }
+  },
+  "case": "segment_probe_z17_350rpm",
+  "heights": "17/47",
+  "rpm": 350.0,
+  "Np_total": 1.5887,
+  "Np_lower": 0.786,
+  "Np_upper": 0.8027,
+  "Re": 5753.208812260536,
+  "status": "OK",
+  "P_ratio": "0.733",
+  "eps_surf": "0.0026595",
+  "Np_viscous": 0.40435837801783164,
+  "Np_pressure": 1.1843416219821683
+ }
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/ami_v3.py", line 443, in <module>
+    main()
+    ~~~~^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/ami_v3.py", line 439, in main
+    phase_analyse(case, info)
+    ~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/scripts/ami_v3.py", line 344, in phase_analyse
+    w0, w1 = s["Lower"]["window"]
+             ~~~~~~~~~~^^^^^^^^^^
+KeyError: 'window'

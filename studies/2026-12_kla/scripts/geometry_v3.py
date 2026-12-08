@@ -22,6 +22,9 @@ STUDY = Path(__file__).resolve().parents[1]
 REPO = STUDY.parents[1]
 CFG = yaml.safe_load((STUDY / "config" / "geometry_v3.yaml").read_text())
 Z_BASE = [0.0238, 0.0538]
+for _k, _e in (("d", "V3_PROBE_D"), ("r_axis", "V3_PROBE_R")):   # probe test overrides (user 2026-12-05), via case.json
+    if os.environ.get(_e):
+        CFG["ph_probe"][_k] = dict(CFG["ph_probe"][_k], value=float(os.environ[_e]), source=f"override {_e} (probe test)")
 if os.environ.get("V3_ZIMP"):        # impeller heights for this process and its children: "zl,zu" in m
     CFG["impeller"]["z"]["value"] = [float(x) for x in os.environ["V3_ZIMP"].split(",")]
 

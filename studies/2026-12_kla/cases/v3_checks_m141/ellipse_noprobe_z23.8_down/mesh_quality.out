@@ -1,0 +1,54 @@
+case                     ellipse_noprobe_z23.8_down
+theta                    30
+t                        0.0015
+w                        0.8016001446048353
+fill_mL                  250.0
+cells                    798710
+V_liquid_mL              249.9896
+V_err_pct                -0.004
+nonortho_max             65.287378
+nonortho_mean            10.144257
+n_gt65                   6
+n_gt70                   0
+skew_max                 4.8539665
+n_skew                   1
+aspect_max               7.1231631
+vol_min                  1.4875968e-12
+n_small_det              0
+n_concave                27960
+n_failed                 2
+failed_checks            Concave cells (using face planes) found; Max skewness = 4.8539665
+if_lower_max             0.4889
+if_lower_mean            0.0034
+if_lower_n005            436
+if_upper_max             0.2972
+if_upper_mean            0.002
+if_upper_n005            269
+if_lower_frac01          0.00806
+if_lower_n01             214
+if_upper_frac01          0.0045
+if_upper_n01             130
+if_worst_r_mm            15.99
+if_worst_z_mm            30.8
+if_worst_dist_shaft_mm   13.99
+if_worst_dist_tube_mm    19.65
+if_worst_dist_floor_mm   30.8
+H_mm                     84.659
+blade_h_min_mm           0.1142
+blade_h_med_mm           0.1953
+blade_h_p95_mm           0.212
+yplus_blades_avg         4.599
+yplus_blades_max         19.789
+yplus_walls_avg          9.098
+yplus_walls_max          27.341
+clr_tube_zone_mm         1.25
+clr_tube_zone_layers     2.42
+clr_zone_surface_mm      23.457
+clr_zone_surface_layers  22.67
+clr_probe_zone_mm        
+probe_tip_mm             
+planform                 ellipse
+probe                    False
+pump                     down
+flag                     PASS
+flag_reasons             

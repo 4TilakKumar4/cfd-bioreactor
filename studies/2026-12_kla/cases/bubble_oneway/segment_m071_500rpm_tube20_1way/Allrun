@@ -1,0 +1,5 @@
+#!/bin/sh
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?}/bin/tools/RunFunctions"
+if [ -f log.scalarTransportFoam ]; then n=1; while [ -f log.scalarTransportFoam.$n ]; do n=$((n+1)); done; mv log.scalarTransportFoam log.scalarTransportFoam.$n; fi
+runApplication scalarTransportFoam

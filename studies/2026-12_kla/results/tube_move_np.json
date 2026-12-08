@@ -1,0 +1,7 @@
+{
+ "new": 1.6972954544852947,
+ "old": 1.7071194557554654,
+ "diff_pct": -0.5754723980826104,
+ "new_case": "cases/twophase_refs/segment_m071_300rpm_tube20",
+ "old_case": "cases/uncertainty/mesh4_s071"
+}

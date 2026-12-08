@@ -30,7 +30,7 @@
  "nu": 6.96e-07,
  "rho": 993.3,
  "derived": {
-  "H": 0.08440147669190015,
+  "H": 0.08494741659334976,
   "V_frustum": 0.0002529,
   "W": 0.0118,
   "chord": 0.021001923788646685,
@@ -49,10 +49,11 @@
   "z_out": 0.013650000000000002,
   "z_bend": 0.013650000000000002,
   "tube_top": 0.015150000000000002,
-  "surface_clearance": 0.023201476691900147,
+  "surface_clearance": 0.02374741659334975,
   "gap_between_zones": 0.015199999999999995,
-  "probe_tip": 0.03798066451135507,
-  "probe_r_clear": 0.0034999999999999996
+  "probe_tip": 0.03822633746700739,
+  "probe_r_clear": 0.0034999999999999996,
+  "V_liquid_mL": 249.98368
  },
  "blade_report": {
   "stl_closed": [
@@ -98,11 +99,11 @@
   "blade_phase_deg": 0.0
  },
  "hardware_report": [
-  "shaft r 2.0 mm, z -1 .. 87.40 mm; boss cone r 6 mm, h 10 mm; hubs r 2.5 mm x 5 mm",
+  "shaft r 2.0 mm, z -1 .. 87.95 mm; boss cone r 6 mm, h 10 mm; hubs r 2.5 mm x 5 mm",
   "rotor zones r 16 mm: lower z 16.40-31.20, upper z 46.40-61.20 mm",
   "sparge outlet centre radius r_out = 8.0 mm",
   "sparge tube: outlet centre z 13.65 mm at r 8.0 mm; highest tube point under the zone footprint z 15.150 mm -> clearance 1.250 mm (need >= 1.0); radial clearance of the parts beside the zones 8.49 mm; tube r range 6.50-27.50 mm",
-  "pH probe: d 5.0 mm, axis r 22.0 mm, azimuth 135 deg, tip z 37.98 mm (0.45 H_L, H_L 84.40 mm), top z 88.40 mm; clearance to the rotor zones 3.50 mm (need >= 1.0); to the wall 6.29 mm at the tip; to the nearest baffle plane 13.06 mm",
+  "pH probe: d 5.0 mm, axis r 22.0 mm, azimuth 135 deg, tip z 38.23 mm (0.45 H_L, H_L 84.95 mm), top z 88.95 mm; clearance to the rotor zones 3.50 mm (need >= 1.0); to the wall 6.30 mm at the tip; to the nearest baffle plane 13.06 mm",
   "wrote STLs to /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/v3_checks_m141/ellipse_probe_z23.8_down/constant/triSurface"
  ]
 }

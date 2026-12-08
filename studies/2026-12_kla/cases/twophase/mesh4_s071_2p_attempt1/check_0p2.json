@@ -1,0 +1,23 @@
+{
+ "t_end": 0.2,
+ "ok": false,
+ "problems": [
+  "last solver log did not end with 'End'"
+ ],
+ "alpha_air_max": 0.6496479,
+ "Uw_max": 0.6391803,
+ "Uw_max_over_tip": 1.5531099888848947,
+ "balance": {
+  "t": 0.199782,
+  "V_gas_m3": 3.333434e-08,
+  "in_m3": 3.329676692099998e-08,
+  "out_m3": 1.093372965252194e-11,
+  "err_pct": 0.1456802360650385,
+  "q_in_mean_mL_min": 9.99993,
+  "q_out_last_mL_min": 0.07215096
+ },
+ "wall_s_per_sim_s": 36771.05635530896,
+ "Np_last": 1.7523044662664486,
+ "Np_first": 5550.19011673939,
+ "rc": 0
+}

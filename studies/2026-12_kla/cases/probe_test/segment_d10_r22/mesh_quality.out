@@ -1,0 +1,54 @@
+case                     E_segment_d10_r22
+theta                    30
+t                        0.0015
+w                        0.8016001446048353
+fill_mL                  250.0
+cells                    876162
+V_liquid_mL              249.9114
+V_err_pct                -0.035
+nonortho_max             66.078134
+nonortho_mean            10.81995
+n_gt65                   7
+n_gt70                   0
+skew_max                 4.0090886
+n_skew                   1
+aspect_max               12.17395
+vol_min                  1.282818e-12
+n_small_det              0
+n_concave                33942
+n_failed                 2
+failed_checks            Concave cells (using face planes) found; Max skewness = 4.0090886
+if_lower_max             0.4037
+if_lower_mean            0.0025
+if_lower_n005            336
+if_upper_max             0.4799
+if_upper_mean            0.0021
+if_upper_n005            271
+if_lower_frac01          0.0053
+if_lower_n01             168
+if_upper_frac01          0.00456
+if_upper_n01             128
+if_worst_r_mm            16.03
+if_worst_z_mm            46.69
+if_worst_dist_shaft_mm   14.03
+if_worst_dist_tube_mm    38.65
+if_worst_dist_floor_mm   46.69
+H_mm                     85.861
+blade_h_min_mm           0.1087
+blade_h_med_mm           0.1953
+blade_h_p95_mm           0.2121
+yplus_blades_avg         
+yplus_blades_max         
+yplus_walls_avg          
+yplus_walls_max          
+clr_tube_zone_mm         1.2376
+clr_tube_zone_layers     2.39
+clr_zone_surface_mm      24.657
+clr_zone_surface_layers  23.98
+clr_probe_zone_mm        0.9549
+probe_tip_mm             38.637
+planform                 segment
+probe                    True
+pump                     down
+flag                     FAIL
+flag_reasons             probe-zone clearance 0.955 mm < 1 mm

@@ -1,0 +1,67 @@
+rpm,q_sparge_mL_min,kla_h,reading_unc_h,note
+150,50,4.13,0.06,
+200,50,4.32,0.06,
+250,50,4.32,0.06,
+300,50,4.74,0.06,
+350,50,5.34,0.06,
+400,50,6.43,0.06,
+450,50,7.1,0.06,
+500,50,7.7,0.06,
+550,50,9.15,0.06,
+600,50,11.98,0.06,
+650,50,13.43,0.06,
+150,20,2.48,0.08,overlapping markers; from blob extents
+200,20,2.61,0.08,overlapping markers; from blob extents
+250,20,2.6,0.08,overlapping markers; from blob extents
+300,20,3.03,0.06,
+350,20,3.51,0.06,
+400,20,4.28,0.06,
+450,20,4.49,0.06,
+500,20,5.09,0.06,
+550,20,5.79,0.06,
+600,20,8.22,0.06,
+650,20,9.29,0.06,
+150,10,1.55,0.08,overlapping markers; from blob extents
+200,10,1.66,0.08,overlapping markers; from blob extents
+250,10,1.95,0.15,marker hidden; interpolated
+300,10,2.18,0.06,
+350,10,2.36,0.06,
+400,10,2.66,0.06,
+450,10,3.09,0.06,
+500,10,3.81,0.06,
+550,10,4.16,0.06,
+600,10,4.47,0.06,
+650,10,4.47,0.06,
+150,5,1.05,0.08,overlapping markers; from blob extents
+200,5,1.03,0.08,overlapping markers; from blob extents
+250,5,1.43,0.08,overlapping markers; from blob extents
+300,5,1.35,0.06,
+350,5,1.54,0.06,
+400,5,1.72,0.06,
+450,5,1.84,0.06,
+500,5,2.09,0.06,
+550,5,2.44,0.06,
+600,5,1.85,0.06,
+650,5,2.03,0.06,
+150,2.5,0.75,0.1,open marker overlapped by lines; approximate
+200,2.5,0.78,0.1,open marker overlapped by lines; approximate
+250,2.5,0.8,0.1,open marker overlapped by lines; approximate
+300,2.5,0.82,0.1,open marker overlapped by lines; approximate
+350,2.5,0.85,0.1,open marker overlapped by lines; approximate
+400,2.5,0.9,0.1,open marker overlapped by lines; approximate
+450,2.5,0.95,0.1,open marker overlapped by lines; approximate
+500,2.5,1.0,0.1,open marker overlapped by lines; approximate
+550,2.5,1.05,0.1,open marker overlapped by lines; approximate
+600,2.5,0.98,0.1,open marker overlapped by lines; approximate
+650,2.5,0.95,0.1,open marker overlapped by lines; approximate
+150,1.25,0.42,0.1,open marker overlapped by lines; approximate
+200,1.25,0.4,0.1,open marker overlapped by lines; approximate
+250,1.25,0.42,0.1,open marker overlapped by lines; approximate
+300,1.25,0.42,0.1,open marker overlapped by lines; approximate
+350,1.25,0.42,0.1,open marker overlapped by lines; approximate
+400,1.25,0.43,0.1,open marker overlapped by lines; approximate
+450,1.25,0.44,0.1,open marker overlapped by lines; approximate
+500,1.25,0.47,0.1,open marker overlapped by lines; approximate
+550,1.25,0.47,0.1,open marker overlapped by lines; approximate
+600,1.25,0.45,0.1,open marker overlapped by lines; approximate
+650,1.25,0.47,0.1,open marker overlapped by lines; approximate

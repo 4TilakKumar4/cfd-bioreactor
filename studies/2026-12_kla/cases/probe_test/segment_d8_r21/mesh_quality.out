@@ -1,0 +1,54 @@
+case                     E_segment_d8_r21
+theta                    30
+t                        0.0015
+w                        0.8016001446048353
+fill_mL                  250.0
+cells                    890237
+V_liquid_mL              249.9519
+V_err_pct                -0.019
+nonortho_max             65.83684
+nonortho_mean            10.776012
+n_gt65                   10
+n_gt70                   0
+skew_max                 3.6301171
+n_skew                   0
+aspect_max               7.7875936
+vol_min                  1.3406767e-12
+n_small_det              0
+n_concave                33804
+n_failed                 1
+failed_checks            Concave cells (using face planes) found
+if_lower_max             0.305
+if_lower_mean            0.0023
+if_lower_n005            300
+if_upper_max             0.3398
+if_upper_mean            0.002
+if_upper_n005            269
+if_lower_frac01          0.00493
+if_lower_n01             154
+if_upper_frac01          0.00388
+if_upper_n01             113
+if_worst_r_mm            16.0
+if_worst_z_mm            55.29
+if_worst_dist_shaft_mm   14.0
+if_worst_dist_tube_mm    12.56
+if_worst_dist_floor_mm   55.29
+H_mm                     85.448
+blade_h_min_mm           0.1103
+blade_h_med_mm           0.1952
+blade_h_p95_mm           0.2119
+yplus_blades_avg         
+yplus_blades_max         
+yplus_walls_avg          
+yplus_walls_max          
+clr_tube_zone_mm         1.25
+clr_tube_zone_layers     2.43
+clr_zone_surface_mm      24.244
+clr_zone_surface_layers  23.54
+clr_probe_zone_mm        0.9824
+probe_tip_mm             38.451
+planform                 segment
+probe                    True
+pump                     down
+flag                     FAIL
+flag_reasons             probe-zone clearance 0.982 mm < 1 mm

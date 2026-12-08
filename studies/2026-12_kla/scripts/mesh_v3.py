@@ -38,6 +38,9 @@ def main():
     import os
     if info.get("mesh_scale", 1.0) != 1.0:
         os.environ["V3_MESH_SCALE"] = repr(info["mesh_scale"])
+    for _k, _e in (("probe_d", "V3_PROBE_D"), ("probe_r", "V3_PROBE_R")):
+        if info.get(_k):
+            os.environ[_e] = repr(info[_k])
     if info.get("zone_r") and abs(info["zone_r"] - G.v("rotor_zones.r")) > 1e-9:
         os.environ["V3_ZONE_R"] = repr(info["zone_r"])
     if info.get("zimp"):

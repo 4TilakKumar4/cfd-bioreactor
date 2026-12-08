@@ -1,0 +1,10 @@
+{
+ "F300": "accepted with caveat (user 2026-12-07)",
+ "note": "fix attempt 1 (no blending) from 0.4 s",
+ "updated": "2026-12-08T11:15",
+ "why_held": "trapped-gas flag: 11.0 % of the gas in cells with alpha > 0.3 after settling",
+ "t_end": 1.28265,
+ "caveat": "trapped-gas share 10.4-11 % from 0.8 s (stable), limit 10 % heuristic; main = without trapped cells, whole tank = upper bound",
+ "F500": "not usable: acceptance rule (user 2026-12-08) failed: (a) free-gas holdup +4.5 % between the last two 0.25 s windows (limit 2 %); (b) trapped cells only 29 % of the continuing build-up over the last 0.5 s (limit 80 %); stopped at t = 1.92 s (writeNow). results/f500_acceptance_check.md",
+ "F500_trapped": "trapped share 11.1 % at 1.9 s (231 cells, growing; 300 rpm levelled at 10.4-11 %); holdup 2.16e-04 free / 2.45e-04 whole; a 0.432 / 0.490 m2/m3 (1.9 s, not settled)"
+}

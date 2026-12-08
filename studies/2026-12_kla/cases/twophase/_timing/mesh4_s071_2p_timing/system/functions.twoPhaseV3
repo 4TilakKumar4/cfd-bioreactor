@@ -1,0 +1,151 @@
+// Monitors (twophase_v3.py). Torque: pure-water pressure reference (as rung 4 impellerForces2p).
+impellerForces2pV3
+{
+    type            coded;
+    libs            (utilityFunctionObjects);
+    name            impellerForces2pV3;
+    executeControl  timeStep;
+    executeInterval 1;
+    writeControl    timeStep;
+    writeInterval   1;
+    codeInclude
+    #{
+        #include "fvcGrad.H"
+        #include "OFstream.H"
+        #include "OSspecific.H"
+    #};
+    codeData
+    #{
+        PtrList<OFstream> out_;
+        bool init_ = false;
+    #};
+    codeExecute
+    #{
+        const wordList imps({"impellerLower", "impellerUpper", "shaft"});
+        const scalar pRef = 100000, muW = 0.000691;
+        const vector gv(0, 0, -9.81);
+        const auto& p      = mesh().lookupObject<volScalarField>("p");
+        const auto& Uw     = mesh().lookupObject<volVectorField>("U.water");
+        const auto& nutW   = mesh().lookupObject<volScalarField>("nut.water");
+        const auto& alphaW = mesh().lookupObject<volScalarField>("alpha.water");
+        const auto& rhoW   = mesh().lookupObject<volScalarField>("thermo:rho.water");
+        const volTensorField gradU(fvc::grad(Uw));
+        const scalarField& V = mesh().V();
+        const scalar rhoWm = gSum(rhoW.primitiveField()*V)/gSum(V);
+        const Time& rt = mesh().time();
+        const scalar t = rt.timeOutputValue();
+        if (!init_)
+        {
+            init_ = true;
+            if (Pstream::master())
+            {
+                const word t0 = Time::timeName(rt.startTime().value());
+                const fileName pp = rt.globalPath()/"postProcessing";
+                out_.setSize(imps.size());
+                forAll(imps, k)
+                {
+                    const fileName d = pp/(imps[k] + "Forces")/t0;
+                    mkDir(d);
+                    out_.set(k, new OFstream(d/"moment.dat"));
+                    out_[k] << "# Moment (N m) about (0 0 0); pressure p - rho_w (g.x) - 1e5 Pa (pure-water hydrostatics removed)"
+                            << " + alpha_w mu_eff,w viscous; coded impellerForces2pV3; F_z in the last column" << nl
+                            << "# Time\ttotal_x total_y total_z\tpressure_x pressure_y pressure_z\tviscous_x viscous_y viscous_z\tFz_total" << nl;
+                    out_[k].precision(9);
+                }
+            }
+        }
+        forAll(imps, k)
+        {
+            vector mP(Zero), mV(Zero);
+            scalar fz = 0;
+            forAll(mesh().boundaryMesh(), pi)
+            {
+                const word& pn = mesh().boundaryMesh()[pi].name();
+                if (pn.substr(0, imps[k].size()) != imps[k]) continue;
+                const vectorField& Sf = mesh().Sf().boundaryField()[pi];
+                const vectorField& Cf = mesh().Cf().boundaryField()[pi];
+                const scalarField muEff(alphaW.boundaryField()[pi]*(muW + rhoW.boundaryField()[pi]*nutW.boundaryField()[pi]));
+                const vectorField nf(Sf/mag(Sf));
+                const tensorField gB(gradU.boundaryField()[pi]);
+                const tensorField gBc(gB + nf*(Uw.boundaryField()[pi].snGrad() - (nf & gB)));
+                const vectorField fv(Sf & (-muEff*devTwoSymm(gBc)));
+                const scalarField& pb = p.boundaryField()[pi];
+                forAll(Sf, fi)
+                {
+                    const vector a(Sf[fi]*(pb[fi] - rhoWm*(gv & Cf[fi]) - pRef));
+                    mP += Cf[fi] ^ a;
+                    mV += Cf[fi] ^ fv[fi];
+                    fz += a.z() + fv[fi].z();
+                }
+            }
+            reduce(mP, sumOp<vector>());
+            reduce(mV, sumOp<vector>());
+            reduce(fz, sumOp<scalar>());
+            if (Pstream::master())
+            {
+                const vector T(mP + mV);
+                out_[k] << t << tab << T.x() << ' ' << T.y() << ' ' << T.z() << tab << mP.x() << ' ' << mP.y() << ' ' << mP.z()
+                        << tab << mV.x() << ' ' << mV.y() << ' ' << mV.z() << tab << fz << nl;
+                out_[k].flush();
+            }
+        }
+    #};
+}
+tankAverage
+{
+    type            volFieldValue;
+    libs            (fieldFunctionObjects);
+    fields          (alpha.air epsilon.water k.water nut.water);
+    operation       volAverage;
+    regionType      all;
+    writeFields     false;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+gasVolume
+{
+    ${tankAverage}
+    fields          (alpha.air);
+    operation       volIntegrate;
+}
+tankMax
+{
+    ${tankAverage}
+    fields          (alpha.air);
+    operation       max;
+}
+magUwater
+{
+    type            mag;
+    libs            (fieldFunctionObjects);
+    field           U.water;
+    executeControl  timeStep;
+    writeControl    writeTime;
+}
+tankMaxU
+{
+    ${tankAverage}
+    fields          (mag(U.water));
+    operation       max;
+}
+spargerGas
+{
+    type            surfaceFieldValue;
+    libs            (fieldFunctionObjects);
+    regionType      patch;
+    name            sparger;
+    operation       sum;
+    fields          (alphaPhi.air);
+    writeFields     false;
+    surfaceFormat   null;
+    writeControl    timeStep;
+    writeInterval   10;
+    log             false;
+}
+topGas
+{
+    ${spargerGas}
+    name            freeSurface;
+    fields          (alphaPhi.air alphaPhi.water);
+}

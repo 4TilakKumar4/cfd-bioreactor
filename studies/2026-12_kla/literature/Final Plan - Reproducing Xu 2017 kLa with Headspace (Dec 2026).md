@@ -14,7 +14,7 @@ related:
   - "[[Concept - Calibrating Ambr 250 Geometry Under Uncertainty]]"
   - "[[Paper - Miranda et al 2026 Ambr 250 Mixing and Power]]"
 created: 2026-12-04
-updated: 2026-12-04 (Miranda et al. 2026: measured geometry, power and mixing; targets and blade revised)
+updated: 2026-12-05 (schedule revised: gate on mesh 1.41, two-phase on mesh 0.71, F at 400 rpm conditional)
 deadline: 2026-12-13
 ---
 
@@ -127,21 +127,39 @@ The one-way approach turns each sparged condition from ~30 hours into under an h
 
 ---
 
-## 6. Run queue and schedule (Fri 4 Dec to Sun 13 Dec)
+## 6. Run queue and schedule (revised 5 Dec)
 
-| Day | Runs (laptop, 4 cores) | Analysis and code | Done when |
+> [!note] Revised 5 Dec
+> The original schedule is kept below for reference. The power gate stopped Saturday's runs, a mesh study showed the production mesh reads about 6 % low, and the two-phase cost estimates moved the two-phase runs to the coarse mesh. The plan still ends on 13 December, with no remaining buffer.
+
+| Day | Computer (4 cores, plus the fifth core for light jobs) | Analysis and code | Status / done when |
 |---|---|---|---|
-| **Fri 4** | Finish tonight's queue (sensitivities, injection test, 17/47 mm sweep) | Digitise Xu Fig. 1a, 1b; write the ODE + simulated-measurement code; test it on synthetic coefficients. ~~Read Miranda et al. (2026)~~ (done: see [[Paper - Miranda et al 2026 Ambr 250 Mixing and Power]]); build the **full-size EE blade** (W/D 0.45, 30°) and the **pH-probe** geometry | ODE reproduces a known kLa when the headspace is held at air |
-| **Sat 5** | Steady single-phase at 200 mL, **150 to 650 rpm (6 speeds) × 2 heights** (12 runs, ~2 h), with the full-size EE blade, with and without the pH probe | **Power-number gate** (vs 1.58 and 2.12); surface coefficient extraction from near-surface ε | k_{L,s} vs rpm; gate passed or the gap stated |
-| **Sun 6** | **Lid sensitivity:** one AMI tracer re-run with the alternative top turbulence condition | **S1:** calibrate c_s on one Fig. 1b point, predict the rest | Surface model validated or rejected |
-| **Mon 7** | **Two-phase reference run** at 300 rpm, 10 mL/min, `LaheyKEpsilon`, 24/54 mm, to ~3 s (overnight, ~9 h) | Build the one-way bubble model (bubble field on frozen flow) | Code ready |
-| **Tue 8** | One-way bubble runs: 300, 400, 500 rpm at 10 mL/min; 450 rpm at 6 and 20 mL/min; × 2 heights (10 runs) | Compare one-way vs two-way at 300 rpm (holdup, a, k_La_b) | One-way validated, or its error quantified |
-| **Wed 9** | (spare: rerun anything that failed) | **S2:** calibrate d_b at 300 rpm; full simulated measurements | Predicted Table 2 values |
-| **Thu 10** | (spare) | **S3, S4;** sensitivities: heights, y_h(0), lid, d_b | Uncertainty table |
+| **Fri 4** | Geometry v3 checks (full-size blade, pH probe), 3 Dec sensitivities | ODE + simulated measurement written and tested; Miranda et al. read; full-size EE blade and probe built | ✅ Done (ODE self-test within 0.001 %). ❌ Digitising Fig. 1a, 1b still open |
+| **Sat 5** | Four-mesh study (✅: mesh 1.0 reads ~6 % low); power gate re-run on mesh 1.41; **C:** speed sweep at 200 mL, 6 speeds × 2 heights, baseline outline, with probe, mesh 1.41 (overnight) | Surface-model and S1 scripts written (tested on made-up inputs); one-way bubble model written (smoke test passed) | Gate result in `gate_v3.md`; C overnight |
+| **Sun 6** | **D:** AMI at 200 mL, 300 rpm, to settling; timing test; **F at 300 rpm** starts (mesh 0.71, 2 % stop rule). Fifth core: mesh-0.71 references, one-way test, probe tests | Surface coefficients from C (with the AMI correction); **S1:** calibrate c_s on one Fig. 1b point, predict the rest (**needs the digitised Fig. 1b**) | Surface model validated or rejected |
+| **Mon 7** | F at 300 rpm finishes; **F at 500 rpm** starts | One-way vs two-phase at 300 rpm (holdup, a, with and without the outlet cells); one-way runs at 300, 400, 500 rpm and the Fig. 1a gas rates (fifth core) | One-way validated (within 15 %) or not; if not, F at 400 rpm is queued |
+| **Tue 8** | F at 500 rpm finishes; F at 400 rpm **only if** the one-way check failed; otherwise reruns | **S2:** calibrate d_b at 300 rpm; simulated measurements at all speeds | Predicted Table 2 values |
+| **Wed 9** | Spare (reruns; deferred items if time: lid test, second outline) | One-way vs two-phase at 500 rpm (second check); S3 (Fig. 1a), S4 (exponents) | Predictions checked at two speeds |
+| **Thu 10** | Spare | Sensitivities: heights, y_h(0), d_b, mesh, probe | Uncertainty table |
 | **Fri 11 to Sat 12** | (none) | Write-up: methods, results, uncertainty | Draft report |
 | **Sun 13** | | Final report and figures | Deliverable |
 
-Two spare days absorb one failed run or one re-mesh. If the two-phase reference run fails, the fallback is to report the one-way results with the coupling check marked as open.
+**Changes from the original schedule:** the speed sweep moved to mesh 1.41 and the baseline outline only; the two-phase runs moved to mesh 0.71 with an automatic stop rule, and now cover 300 and 500 rpm (400 rpm only if the one-way model fails its check); the lid-sensitivity test is deferred; the one-way model was written two days early.
+
+<details><summary>Original schedule (4 Dec)</summary>
+
+| Day | Runs | Analysis and code |
+|---|---|---|
+| Fri 4 | Finish the 3 Dec queue | Digitise Fig. 1a, 1b; ODE code; read Miranda et al.; full-size blade and probe |
+| Sat 5 | Steady speed sweep at 200 mL, 6 speeds × 2 heights | Power gate; surface coefficients |
+| Sun 6 | Lid sensitivity AMI tracer | S1 |
+| Mon 7 | Two-phase reference at 300 rpm (overnight) | Build the one-way bubble model |
+| Tue 8 | One-way runs (10) | One-way vs two-way at 300 rpm |
+| Wed 9 | Spare | S2 |
+| Thu 10 | Spare | S3, S4, sensitivities |
+| Fri 11 to Sun 13 | | Write-up |
+
+</details>
 
 ---
 

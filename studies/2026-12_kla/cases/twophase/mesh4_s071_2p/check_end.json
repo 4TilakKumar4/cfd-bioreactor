@@ -1,0 +1,25 @@
+{
+ "t_end": 0.388099,
+ "ok": false,
+ "problems": [
+  "NaN/Inf in the solver log",
+  "FOAM FATAL in the solver log",
+  "last solver log has no 'End' line near its end",
+  "max |U.water| 56.21 m/s > 5 x tip speed 0.41"
+ ],
+ "alpha_air_max": 0.6133152,
+ "Uw_max": 56.21006,
+ "Uw_max_over_tip": 136.58181527468736,
+ "balance": {
+  "t": 0.388098,
+  "V_gas_m3": 5.770163e-08,
+  "in_m3": 6.468254721899997e-08,
+  "out_m3": 7.158871903859866e-09,
+  "err_pct": 0.275120094230956,
+  "q_in_mean_mL_min": 9.99993,
+  "q_out_last_mL_min": 4.1939532
+ },
+ "wall_s_per_sim_s": 20612.411118199685,
+ "Np_last": 202.69532952228616,
+ "Np_first": 5550.190157729867
+}

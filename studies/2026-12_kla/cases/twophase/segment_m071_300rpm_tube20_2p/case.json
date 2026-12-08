@@ -1,0 +1,62 @@
+{
+ "src": "cases/twophase_refs/segment_m071_300rpm_tube20",
+ "src_case": "segment_m071_300rpm_tube20",
+ "planform": "segment",
+ "probe": true,
+ "pump": "down",
+ "rpm": 300.0,
+ "omega": 31.4159,
+ "D": 0.0262,
+ "fill_mL": 199.99999999999997,
+ "H": 0.06893349652714839,
+ "sparger_area_m2": 4.463626308223502e-06,
+ "sparger_faces": 28,
+ "sparger_normal": [
+  0.4997199184632199,
+  0.49972006363579585,
+  0.707502552003135
+ ],
+ "sparger_centre": [
+  0.014149996524067893,
+  0.014150016992379682,
+  0.013638494592507043
+ ],
+ "U_air_dir": [
+  -0.7071066784765078,
+  -0.7071068838965725,
+  0.0
+ ],
+ "U_air_in": 0.10566938876963146,
+ "Q_m3s": 1.6666666666666665e-07,
+ "Q_mL_min": 10.0,
+ "alpha_in": 0.5,
+ "rho_w": 993.3,
+ "mu_w": 0.000691,
+ "sigma": 0.07,
+ "d_b0": 0.003,
+ "T": 310.0,
+ "maxCo": 0.5,
+ "built": "2026-12-06T13:28:45",
+ "r_out": 0.02,
+ "residualAlpha_air": 1e-06,
+ "start_fields": "cases/twophase_refs/segment_m071_300rpm_tube20/3000",
+ "fix_blend": {
+  "applied": "2026-12-07T01:44",
+  "blending": "none, continuousPhase water",
+  "restart_from": "0.4"
+ },
+ "stop_rule": {
+  "t": 1.28235,
+  "holdup_windows": [
+   0.0002225088126676602,
+   0.00022654995378787877
+  ],
+  "holdup_change_pct": 1.8161712661037166,
+  "Np_windows": [
+   1.8061152324033367,
+   1.8092844871185645
+  ],
+  "Np_change_pct": 0.17547356106457634,
+  "met": true
+ }
+}

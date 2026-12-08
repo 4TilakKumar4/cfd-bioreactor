@@ -1,0 +1,28 @@
+2026-12-05 21:29:02  queue 12-06: started (replaces queue_20261205.py; no deadline)
+2026-12-05 23:02:03  queue 12-06: fifth core segment_m071_500rpm: free disk 50.0 GB
+2026-12-05 23:02:03  queue 12-06: C: free disk 50.0 GB
+2026-12-05 23:03:26  E uncertainty: segment_m071_500rpm: solving (nice 10, governed)
+2026-12-05 23:23:38  E uncertainty: segment_m071_500rpm: OK, N_p 1.6176, 163300 cells, 0.33 h
+2026-12-05 23:23:38  queue 12-06: fifth core segment_m071_400rpm: free disk 46.6 GB
+2026-12-05 23:25:07  E uncertainty: segment_m071_400rpm: solving (nice 10, governed)
+2026-12-05 23:50:44  E uncertainty: segment_m071_400rpm: OK, N_p 1.6503, 163300 cells, 0.42 h
+2026-12-05 23:50:44  queue 12-06: one-way bubble test: free disk 47.4 GB
+2026-12-05 23:50:44  queue 12-06: one-way bubble model test on mesh4_s071 (governed)
+2026-12-06 00:10:44  queue 12-06: fifth core segment_d8_r22: free disk 46.7 GB
+2026-12-06 00:18:33  E uncertainty: segment_d8_r22: solving (nice 10, governed)
+2026-12-06 01:53:36  E uncertainty: segment_d8_r22: paused for 60 min (slows the main jobs by 19 % > 15 %)
+2026-12-06 03:38:37  E uncertainty: segment_d8_r22: paused for 60 min (slows the main jobs by 17 % > 15 %)
+2026-12-06 04:14:11  night queue: step D: free disk 29.7 GB
+2026-12-06 04:18:32  queue 12-06: timing test: free disk 30.1 GB
+2026-12-06 04:18:33  twophase_v3: built mesh4_s071_2p_timing: sparger 30 faces, A 4.560 mm2, U.air in 0.1033 m/s along [-0.707, -0.707, 0.0], start from cases/uncertainty/mesh4_s071/3000
+2026-12-06 04:33:33  twophase_v3: mesh4_s071_2p_timing: Allrun to 0.03 s ended rc 1 after 0.25 h
+2026-12-06 04:33:33  twophase_v3: timing mesh4_s071_2p_timing: {"steps": 780, "s_per_step": 0.8078663239074549, "dt_settled_median": 3.56828e-05, "wall_s_per_sim_s": 22943.71030152588}
+2026-12-06 04:33:34  twophase_v3: built mesh_medium_2p_timing: sparger 51 faces, A 4.479 mm2, U.air in 0.1052 m/s along [-0.707, -0.707, 0.0], start from cases/uncertainty/mesh_medium/3000
+2026-12-06 04:44:28  E uncertainty: segment_d8_r22: OK, N_p 1.7905, 887329 cells, 4.42 h
+2026-12-06 04:44:28  queue 12-06: fifth core segment_d10_r22: free disk 29.2 GB
+2026-12-06 04:50:28  queue 12-06: fifth core segment_d8_r21: free disk 29.8 GB
+2026-12-06 04:56:26  queue 12-06: fifth-core chain finished
+2026-12-06 05:33:34  twophase_v3: mesh_medium_2p_timing: Allrun to 0.03 s ended rc 1 after 1.00 h
+2026-12-06 05:33:34  twophase_v3: timing mesh_medium_2p_timing: {"steps": 1804, "s_per_step": 1.8728301886792453, "dt_settled_median": 1.37372e-05, "wall_s_per_sim_s": 118984.05714326007}
+2026-12-06 05:33:35  queue 12-06: F 300 rpm: free disk 29.0 GB
+2026-12-06 08:53:38  queue 12-06: finished

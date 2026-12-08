@@ -18,28 +18,28 @@ actions
         type    faceSet;
         action  new;
         source  boxToFace;
-        box     (0.0249 -0.0004 -0.001) (0.03275836 0.0004 0.08540148);
+        box     (0.0249 -0.0004 -0.001) (0.03276974 0.0004 0.08594742);
     }
     {
         name    baffleFaces;
         type    faceSet;
         action  add;
         source  boxToFace;
-        box     (-0.03275836 -0.0004 -0.001) (-0.0249 0.0004 0.08540148);
+        box     (-0.03276974 -0.0004 -0.001) (-0.0249 0.0004 0.08594742);
     }
     {
         name    baffleFaces;
         type    faceSet;
         action  add;
         source  boxToFace;
-        box     (-0.0004 0.0249 -0.001) (0.0004 0.03275836 0.08540148);
+        box     (-0.0004 0.0249 -0.001) (0.0004 0.03276974 0.08594742);
     }
     {
         name    baffleFaces;
         type    faceSet;
         action  add;
         source  boxToFace;
-        box     (-0.0004 -0.03275836 -0.001) (0.0004 -0.0249 0.08540148);
+        box     (-0.0004 -0.03276974 -0.001) (0.0004 -0.0249 0.08594742);
     }
     {
         name    baffleFacesZone;

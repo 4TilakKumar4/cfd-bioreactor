@@ -1,0 +1,5 @@
+stopAt          endTime;
+endTime         12;
+2026-12-06 04:16:31  segment_probe_z23.8_300rpm_AMI settle: t = 0.016 s; window change Lower: 0/20 revs; Upper: 0/20 revs
+2026-12-06 04:18:31  segment_probe_z23.8_300rpm_AMI settle: t = 0.017 s; window change Lower: 0/20 revs; Upper: 0/20 revs
+2026-12-06 04:18:31  segment_probe_z23.8_300rpm_AMI settle: pimpleFoam rc 132; settled False; latest written time 0 s

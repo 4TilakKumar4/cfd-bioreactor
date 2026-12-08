@@ -1,0 +1,6 @@
+Running blockMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/probe_test/segment_d8_r22
+Running surfaceFeatureExtract on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/probe_test/segment_d8_r22
+Running snappyHexMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/probe_test/segment_d8_r22
+Running topoSet on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/probe_test/segment_d8_r22
+Running createBaffles on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/probe_test/segment_d8_r22
+Running checkMesh on /Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/probe_test/segment_d8_r22

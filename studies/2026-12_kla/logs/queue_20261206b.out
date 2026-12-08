@@ -1,0 +1,11 @@
+2026-12-06 10:11:01  queue 12-06: start: F 300 resume -> one-way check (15 % rule) -> F 500 -> F 400 if needed; fifth core: 2 moved probe tests
+2026-12-06 10:11:01  queue 12-06: fifth core segment_d10_r22p1: free disk 29.8 GB
+2026-12-06 10:11:01  queue 12-06: F 300 rpm: free disk 29.8 GB
+2026-12-06 10:17:02  E uncertainty: segment_d10_r22p1: solving (nice 10, governed)
+2026-12-06 11:11:13  queue 12-06: F 500 rpm: free disk 25.7 GB
+2026-12-06 11:24:59  queue 12-06: F 400 rpm: free disk 23.5 GB
+2026-12-06 12:12:02  E uncertainty: segment_d10_r22p1: OK, N_p 1.8064, 876016 cells, 1.90 h
+2026-12-06 12:12:02  queue 12-06: fifth core segment_d8_r21p1: free disk 24.1 GB
+2026-12-06 12:17:58  E uncertainty: segment_d8_r21p1: solving (nice 10, governed)
+2026-12-06 13:18:00  E uncertainty: segment_d8_r21p1: paused for 60 min (slows the main jobs by 29 % > 15 %)
+2026-12-06 15:14:24  E uncertainty: segment_d8_r21p1: OK, N_p 1.7834, 890680 cells, 2.93 h

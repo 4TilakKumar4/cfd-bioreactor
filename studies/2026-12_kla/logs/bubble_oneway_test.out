@@ -1,0 +1,36 @@
+2026-12-05 23:50:45  bubble_oneway: set up mesh4_s071_1way: u_slip 0.2985 m/s (Re 1287, C_D 0.440), 494257 internal faces, sparger 4.560 mm2
+2026-12-06 00:02:39  bubble_oneway: mesh4_s071_1way: run rc 0 after 11.9 min
+{
+ "case": "mesh4_s071_1way",
+ "src": "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/uncertainty/mesh4_s071",
+ "d_b": 0.003,
+ "u_slip": 0.29846484006056034,
+ "t_end": 6.0,
+ "holdup": 0.00044588958647499995,
+ "holdup_end": 0.000445890508,
+ "alpha_max": 16.901254,
+ "alpha_min_note": "upwind + implicit Euler: alpha >= 0 by construction",
+ "holdup_change_last_two_halves_pct": 0.0002945957866540283,
+ "gas_in_m3": 9.99166668665e-07,
+ "gas_out_m3": 9.107879950772424e-07,
+ "gas_tank_m3": 8.91703328e-08,
+ "q_in_mL_min": 10.00000002,
+ "q_out_end_mL_min": 9.99999174,
+ "balance_err_pct": 0.07923194768898768,
+ "a_tank_m2_m3": 0.8917788736971246,
+ "alpha_negative_cells": 0,
+ "alpha_gt1_cells": 55,
+ "gas_share_in_alpha_gt1_cells_pct": 13.584395404590484,
+ "holdup_excl_gt1": 0.00038531805267975184,
+ "a_tank_excl_gt1_m2_m3": 0.7706361053595037,
+ "fields_used": [
+  "5",
+  "5.25",
+  "5.5",
+  "5.75",
+  "6"
+ ],
+ "fatal_or_nan": false,
+ "wall_s": null
+}
+/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/results/bubble_oneway_test.md

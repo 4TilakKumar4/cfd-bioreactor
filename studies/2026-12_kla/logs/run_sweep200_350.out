@@ -1,0 +1,10 @@
+2026-12-06 05:00:46  v3 checks: start: 2 steady cases + 0 tracers, 1 jobs at a time
+2026-12-06 05:06:03  v3 checks: segment_probe_z23.8_350rpm: final H = 68.905 mm, liquid 199.9862 mL (-0.007 %) (rc 0)
+2026-12-06 05:06:32  v3 checks: segment_probe_z23.8_350rpm: mesh PASS  (800706 cells)
+2026-12-06 05:06:32  v3 checks: segment_probe_z23.8_350rpm: solving (3000 iterations)
+2026-12-06 06:49:13  v3 checks: segment_probe_z23.8_350rpm: OK, N_p 1.835 (lower 1.048, upper 0.787), P_eps/P_shaft 0.73, discharge lower 62 deg, 1.81 h
+2026-12-06 06:53:50  v3 checks: segment_probe_z17_350rpm: final H = 68.920 mm, liquid 199.9860 mL (-0.007 %) (rc 0)
+2026-12-06 06:54:19  v3 checks: segment_probe_z17_350rpm: mesh PASS  (805636 cells)
+2026-12-06 06:54:19  v3 checks: segment_probe_z17_350rpm: solving (3000 iterations)
+2026-12-06 08:34:29  v3 checks: segment_probe_z17_350rpm: OK, N_p 1.589 (lower 0.786, upper 0.803), P_eps/P_shaft 0.73, discharge lower 42 deg, 1.75 h
+2026-12-06 08:34:29  v3 checks: all done: segment_probe_z23.8_350rpm OK; segment_probe_z17_350rpm OK

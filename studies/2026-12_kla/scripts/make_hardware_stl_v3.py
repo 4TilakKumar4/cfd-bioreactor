@@ -172,10 +172,14 @@ def main():
         print(f"sparge outlet centre radius r_out = {cfg['sparge_tube']['r_out']['value']*1e3:.1f} mm")
         write_stl(out / "sparge.stl", [("tube", tw), ("outlet", to)])
         r = np.hypot(pts[:, 0], pts[:, 1])
-        zmax_under = pts[r <= d["zone_r"] + 1e-9, 2].max()
+        under = r <= d["zone_r"] + 1e-9
+        # 2026-12-06: with the outlet moved outward (r_out 20 mm) no tube point lies under the zone footprint
+        zmax_under = pts[under, 2].max() if under.any() else float("-inf")
         clear_z = d["zone_lower"][0] - zmax_under
-        # radial clearance of the vertical run to the zones' cylinder
-        clear_r = r.min() if False else (np.min(r[pts[:, 2] > d["zone_lower"][0]]) - d["zone_r"])
+        # radial clearance to the zones' cylinder: the vertical run beside the zones, and (outlet outboard) the whole tube
+        clear_r = np.min(r[pts[:, 2] > d["zone_lower"][0]]) - d["zone_r"]
+        if not under.any():
+            clear_r = min(clear_r, r.min() - d["zone_r"])
         print(f"sparge tube: outlet centre z {d['z_out']*1e3:.2f} mm at r {cfg['sparge_tube']['r_out']['value']*1e3:.1f} mm; "
               f"highest tube point under the zone footprint z {zmax_under*1e3:.3f} mm -> clearance {clear_z*1e3:.3f} mm "
               f"(need >= {cfg['sparge_tube']['clearance_to_zone']['value']*1e3:.1f}); radial clearance of the parts beside "

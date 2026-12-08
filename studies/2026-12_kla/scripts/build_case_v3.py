@@ -195,6 +195,8 @@ def main():
     ap.add_argument("--case", required=True)
     ap.add_argument("--planform", choices=["ellipse", "segment"], required=True)
     ap.add_argument("--probe", action="store_true", help="add the pH probe (config ph_probe)")
+    ap.add_argument("--probe-d", type=float, help="probe diameter, m (overrides config; probe test 2026-12-05)")
+    ap.add_argument("--probe-r", type=float, help="probe axis radius, m (overrides config; probe test 2026-12-05)")
     ap.add_argument("--pump", choices=["down", "up"], default="down", help="up = reverse rotation (same blades)")
     ap.add_argument("--rpm", type=float, default=G.v("impeller.rpm"), help="speed (positive), rpm")
     ap.add_argument("--iterations", type=int, default=3000)
@@ -215,6 +217,13 @@ def main():
     check_r3e_initial()
     if a.zimp:
         G.set_zimp(a.zimp)                                   # here and (V3_ZIMP) in the STL / blockMesh subprocesses
+    if a.probe_d:
+        os.environ["V3_PROBE_D"] = repr(a.probe_d)
+    if a.probe_r:
+        os.environ["V3_PROBE_R"] = repr(a.probe_r)
+    for _k, _x in (("d", a.probe_d), ("r_axis", a.probe_r)):      # this process imported geometry_v3 before the env was set
+        if _x:
+            G.CFG["ph_probe"][_k] = dict(G.CFG["ph_probe"][_k], value=_x, source="override (probe test)")
     if a.mesh_scale != 1.0:
         os.environ["V3_MESH_SCALE"] = repr(a.mesh_scale)     # make_target_mesh_v3.py (here and in mesh_v3.py via case.json)
     if a.zone_r:
@@ -350,7 +359,7 @@ runApplication postProcess -latestTime -func writeCellVolumes
         (case / f).chmod(0o755)
     info = dict(label=a.label, blades="ear_v3", planform=a.planform, probe=a.probe, pump=a.pump, D=G.v("impeller.D"),
                 W=G.v("blades.W"), alpha=G.v("blades.alpha_deg"), hardware=list(hw), r_out=a.r_out or G.v("sparge_tube.r_out"),
-                mesh_scale=a.mesh_scale, zone_r=d["zone_r"],
+                mesh_scale=a.mesh_scale, zone_r=d["zone_r"], probe_d=a.probe_d, probe_r=a.probe_r,
                 zimp=list(G.v("impeller.z")), fill_mL=fill * 1e6, single_impeller=False, theta=G.v("blades.alpha_deg"),
                 t=G.v("blades.t"), w=G.chord() / G.v("impeller.D"), rpm=abs(a.rpm), omega=omega, nu=nu, rho=rho,
                 derived={k: v for k, v in d.items()}, blade_report=rep, hardware_report=out.strip().splitlines())

@@ -1,0 +1,54 @@
+case                     segment_noprobe_z23.8_down
+theta                    30
+t                        0.0015
+w                        0.8016001446048353
+fill_mL                  250.0
+cells                    802160
+V_liquid_mL              249.9884
+V_err_pct                -0.005
+nonortho_max             65.327313
+nonortho_mean            10.2362
+n_gt65                   5
+n_gt70                   0
+skew_max                 3.875409
+n_skew                   0
+aspect_max               7.0237725
+vol_min                  9.9605261e-13
+n_small_det              0
+n_concave                28512
+n_failed                 1
+failed_checks            Concave cells (using face planes) found
+if_lower_max             0.3999
+if_lower_mean            0.0027
+if_lower_n005            354
+if_upper_max             0.3463
+if_upper_mean            0.0026
+if_upper_n005            327
+if_lower_frac01          0.00558
+if_lower_n01             171
+if_upper_frac01          0.00605
+if_upper_n01             167
+if_worst_r_mm            16.04
+if_worst_z_mm            23.98
+if_worst_dist_shaft_mm   14.04
+if_worst_dist_tube_mm    17.9
+if_worst_dist_floor_mm   23.98
+H_mm                     84.711
+blade_h_min_mm           0.0999
+blade_h_med_mm           0.1954
+blade_h_p95_mm           0.2122
+yplus_blades_avg         4.712
+yplus_blades_max         21.424
+yplus_walls_avg          9.525
+yplus_walls_max          27.767
+clr_tube_zone_mm         1.25
+clr_tube_zone_layers     2.42
+clr_zone_surface_mm      23.506
+clr_zone_surface_layers  23.01
+clr_probe_zone_mm        
+probe_tip_mm             
+planform                 segment
+probe                    False
+pump                     down
+flag                     PASS
+flag_reasons             
