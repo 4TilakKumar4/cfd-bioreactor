@@ -20,3 +20,10 @@
 2026-12-06 13:18:00  segment_d8_r21p1: > 15 %: E stays paused for 60 min
 2026-12-06 14:28:00  segment_d8_r21p1: main rate with E 71.0, without 80.4 'Time' lines/min -> slowdown +11.7 %
 2026-12-06 15:03:02  segment_d8_r21p1: main rate with E 68.8, without 79.0 'Time' lines/min -> slowdown +12.9 %
+2026-12-09 01:54:54  segment_m071_450rpm_tube20: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-09 02:41:26  sst_m141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-09 02:46:23  zones_m141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-09 03:16:28  sst_m141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-09 03:21:24  zones_m141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-09 04:12:07  sst_m141: no comparable main jobs (on 0, off 0 logs); E runs
+2026-12-09 04:47:09  sst_m141: no comparable main jobs (on 0, off 0 logs); E runs

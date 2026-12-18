@@ -1,0 +1,37 @@
+2026-12-09 02:01:36  bubble_oneway: set up segment_m071_450rpm_tube20_q20_1way: u_slip 0.2985 m/s (Re 1287, C_D 0.440), 484264 internal faces, sparger 4.464 mm2
+2026-12-09 02:10:16  bubble_oneway: segment_m071_450rpm_tube20_q20_1way: run rc 0 after 8.7 min
+{
+ "case": "segment_m071_450rpm_tube20_q20_1way",
+ "src": "/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/twophase_refs/segment_m071_450rpm_tube20",
+ "d_b": 0.003,
+ "u_slip": 0.29846484006056034,
+ "Q_mL_min": 20.0,
+ "t_end": 6.0,
+ "holdup": 0.000365167056135,
+ "holdup_end": 0.000365173856,
+ "alpha_max": 2.80006097,
+ "alpha_min_note": "upwind + implicit Euler: alpha >= 0 by construction",
+ "holdup_change_last_two_halves_pct": 0.0023998427585381066,
+ "gas_in_m3": 1.9983333313349997e-06,
+ "gas_out_m3": 1.9268878432447173e-06,
+ "gas_tank_m3": 7.30288222e-08,
+ "q_in_mL_min": 19.99999998,
+ "q_out_end_mL_min": 19.99991244,
+ "balance_err_pct": 0.07923273284241586,
+ "a_tank_m2_m3": 0.7303327934016391,
+ "alpha_negative_cells": 0,
+ "alpha_gt1_cells": 26,
+ "gas_share_in_alpha_gt1_cells_pct": 2.6365517456543404,
+ "holdup_excl_gt1": 0.000355538595694061,
+ "a_tank_excl_gt1_m2_m3": 0.711077191388122,
+ "fields_used": [
+  "5",
+  "5.25",
+  "5.5",
+  "5.75",
+  "6"
+ ],
+ "fatal_or_nan": false,
+ "wall_s": null
+}
+/Users/saros/research/cfd-bioreactor/studies/2026-12_kla/cases/bubble_oneway/segment_m071_450rpm_tube20_q20_1way/report.md

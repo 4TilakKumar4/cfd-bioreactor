@@ -2,3 +2,13 @@
 2026-12-08 11:14:39  queue 12-08: F 500: NOT usable: no stop-rule record in case.json (driver ended early); gassed N_p 1.649, holdup 2.35e-04, a 0.476 m2/m3, trapped share (excl. inlet) 11.0 %; 
 2026-12-08 11:14:44  queue 12-06: fifth core segment_m071_450rpm_tube20: free disk 34.8 GB
 2026-12-08 11:15:55  E uncertainty: segment_m071_450rpm_tube20: solving (nice 10, governed)
+2026-12-09 02:01:35  E uncertainty: segment_m071_450rpm_tube20: OK, N_p 1.6228, 160013 cells, 14.76 h
+2026-12-09 02:01:35  queue 12-06: one-way 450 rpm 6 mL/min: free disk 42.7 GB2026-12-09 02:01:35  queue 12-06: one-way 450 rpm 20 mL/min: free disk 42.7 GB
+
+2026-12-09 02:16:25  queue 12-06: d: SST and zones at mesh 1.41: free disk 41.9 GB
+2026-12-09 02:16:25  E uncertainty: sst_m141: solving (nice 10, governed)
+2026-12-09 02:21:22  E uncertainty: zones_m141: solving (nice 10, governed)
+2026-12-09 03:46:56  E uncertainty: zones_m141: OK, N_p 1.8849, 865246 cells, 1.41 h
+2026-12-09 05:10:31  E uncertainty: sst_m141: FAILED-CHECKS, N_p 1.9028, 800706 cells, 2.88 h
+2026-12-09 05:10:31  queue 12-08: queue 12-08 finished (main steps): F 500: no stop-rule record in case.json (driver ended early); gassed N_p 1.649, holdup 2.35e-04, a 0.476 m2/m3, trapped share (excl. inlet) 11.0 % | not run: F 500 not usable | S3: Table 2 | S2 fixed d_b: 6 mL/min 1.67 (-2.2σ), 20 mL/min 3.65 (-3.0σ), ratio 2.19; Table 2 | S2b break-up, cap 4 mm: 6 mL/min 1.81 (-1.5σ), 20 mL/min 4.12 (-1.5σ), ratio 2.27; Fig. 1a | S2 fixed d_b: 6 mL/min 1.76 (-1.8σ), 20 mL/min 4.12 (-1.5σ), ratio 2.34; Fig. 1a | S2b break-up, cap 4 mm: 6 mL/min 1.97 (-0.7σ), 20 mL/min 4.82 (+0.7σ), ratio 2.45 | SST/zones m1.41: sst_m141: N_p 1.903 (+1.3 % vs k-ε base), FAILED-CHECKS; zones_m141: N_p 1.885 (+0.3 % vs k-ε base), OK | rounded hub: skipped: no worst-cell or kink flag; nearest wall of the pocket cells: impellerUpper_blades 174, impellerUpper_hub 2; 170 beside the hub, 6 above or below it; gas 99 % under the blades. The trap is at the blade roots, not at the hub ends, so a rounded hub would not test it
+2026-12-09 05:10:31  queue 12-08: queue 12-08 finished

@@ -1,0 +1,21 @@
+--- 2026-12-09 02:16:25
+# S3: gas-rate predictions at 450 rpm (6 and 20 mL/min)
+
+Generated 2026-12-09 02:16 by `scripts/s3_gas_rate.py` (results/s3_gas_rate.json). Model results against measurements not used in any calibration (a test, not a validation). Measured: Xu et al. (2017) Fig. 1a duplicates at 450 rpm, 2.12 ± 0.16 h⁻¹ (6 mL/min) and 4.60 ± 0.15 h⁻¹ (20 mL/min) (KLA_PLAN_V2.md). Calibration unchanged from S2 / S2b (300 rpm, 10 mL/min; Table 2 2.0 h⁻¹, separately Fig. 1a 2.18 h⁻¹). S2 (fixed d_b) and S2b (break-up, 4 mm cap) on equal footing.
+
+σ_total = √(u² + (0.06 kLa)²) with u the duplicate spread; flag when |median − measured| > 2σ. Monte Carlo 500 draws (S2 seed), trapped-gas uncertainty 11.6 % on a (F 300). kLa_s at 450 rpm: S1 table, log-log interpolated (400 and 500 rpm sweep values). Simulated measurement with each run's own sparge rate, no headspace flow.
+
+## Predictions (y_h(0) = 5 % of air), median [95 %]
+
+| calibration | model | 6 mL/min (meas. 2.12 ± 0.16) | miss | 20 mL/min (meas. 4.60 ± 0.15) | miss | ratio 20/6 (meas. 2.17 ± 0.26) |
+|---|---|---|---|---|---|---|
+| Table 2 | S2 fixed d_b | 1.67 [1.56–1.79] | -21 %, -2.2σ **FLAG** | 3.65 [3.05–4.32] | -21 %, -3.0σ **FLAG** | 2.19 [1.92–2.45] |
+| Table 2 | S2b break-up, cap 4 mm | 1.81 [1.63–2.03] | -15 %, -1.5σ | 4.12 [3.32–5.16] | -10 %, -1.5σ | 2.27 [2.03–2.57] |
+| Fig. 1a | S2 fixed d_b | 1.76 [1.63–1.90] | -17 %, -1.8σ | 4.12 [3.43–4.90] | -10 %, -1.5σ | 2.34 [2.08–2.63] |
+| Fig. 1a | S2b break-up, cap 4 mm | 1.97 [1.72–2.23] | -7 %, -0.7σ | 4.82 [3.66–6.00] | +5 %, +0.7σ | 2.45 [2.12–2.73] |
+
+## All y_h(0) (Table 2 calibration)
+
+| model | y_h(0) % | 6 mL/min | 20 mL/min | kLa_b / kLa_s at 6 | kLa_b / kLa_s at 20 |
+|---|---|---|---|---|---|
+| S2 fixed d_b | 0 | 1.67 (-2.2σ) | 3.67 (-3.0σ) | 0.77 / 2.00 | 2.30 / 2.00 |

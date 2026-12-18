@@ -23,6 +23,7 @@ Usage: nohup python3 -u scripts/queue_20261208.py >> logs/queue_20261208.out 2>&
 """
 import argparse
 import json
+import re
 import os
 import subprocess
 import sys
@@ -80,6 +81,40 @@ def alive(pid):
         return False
 
 
+def early_reason(case, fatal, label="F500"):
+    """Why a run ended without its stop-rule record (user 2026-12-09: the final message must state the reason, not a generic
+    'ended early'). In order: FOAM FATAL (first error line), a decision recorded in results/f_status_s2.json (e.g. the
+    acceptance check), a stop reason in case.json, writeNow / endTime in the controlDict, else the last time in the log."""
+    log = case / "log.reactingTwoPhaseEulerFoam"
+    tail = b""
+    if log.exists():
+        with open(log, "rb") as fh:
+            fh.seek(max(0, log.stat().st_size - 2_000_000))
+            tail = fh.read()
+    t_last = None
+    for m in re.finditer(rb"\nTime = ([0-9.eE+-]+)", tail):
+        t_last = m.group(1).decode()
+    at = f" at t = {float(t_last):.3g} s" if t_last else ""
+    if fatal:
+        i = tail.find(b"FOAM FATAL")
+        first = tail[i:i + 400].decode(errors="replace").split("\n")
+        detail = next((ln.strip() for ln in first[1:] if ln.strip()), "")
+        return f"solver crashed{at}: FOAM FATAL ({detail[:120]})"
+    fs = ST / "results" / "f_status_s2.json"
+    if fs.exists():
+        v = str(json.loads(fs.read_text()).get(label, ""))
+        if v.startswith("not usable"):
+            return v[len("not usable: "):] if v.startswith("not usable: ") else v
+    js = json.loads((case / "case.json").read_text()) if (case / "case.json").exists() else {}
+    for k in ("stop_reason", "stopped", "stop"):
+        if js.get(k):
+            return f"{js[k]}{at}"
+    cd = case / "system" / "controlDict"
+    if cd.exists() and re.search(r"^stopAt\s+writeNow;", cd.read_text(), re.M):
+        return f"stopped by hand (stopAt writeNow){at}; no reason recorded"
+    return f"run ended without a stop-rule record{at}; reason not recorded (see the log and STATUS.md)"
+
+
 # ---------------------------------------------------------------- F 500
 def wait_f500(pid):
     say(f"waiting for F 500 (driver pid {pid}) to finish; nothing else runs meanwhile")
@@ -94,7 +129,7 @@ def wait_f500(pid):
             fh.seek(max(0, log.stat().st_size - 2_000_000))
             fatal = b"FOAM FATAL" in fh.read()
     if not js.get("stop_rule"):
-        ok, why, tnote = False, "no stop-rule record in case.json (driver ended early)", ""
+        ok, why, tnote = False, early_reason(F5, fatal), ""
     else:
         ok, why, tnote = QB.usable(F5, 1 if fatal else 0)
     summ = Q7.summary(F5) if F5.exists() else ""
@@ -313,7 +348,7 @@ def main():
         if f_ok:
             step_a()
         else:
-            R["a"] = dict(ratio_pass=None, ratio=["not run: F 500 not usable"])
+            R["a"] = dict(ratio_pass=None, ratio=[f"(a) not run: F 500 not usable ({R['F500']['why']})"])
         b_ok = step_b()
         step_c()
         step_d()

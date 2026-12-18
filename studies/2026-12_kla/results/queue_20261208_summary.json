@@ -1,0 +1,32 @@
+{
+ "F500": {
+  "ok": false,
+  "why": "acceptance rule (user 2026-12-08) failed: (a) free-gas holdup +4.5 % between the last two 0.25 s windows (limit 2 %); (b) trapped cells only 29 % of the continuing build-up over the last 0.5 s (limit 80 %); stopped at t = 1.92 s (writeNow). results/f500_acceptance_check.md",
+  "summary": "gassed N_p 1.649, holdup 2.35e-04, a 0.476 m2/m3, trapped share (excl. inlet) 11.0 %",
+  "trapped_pct": 11.027200926134824
+ },
+ "a": {
+  "ratio_pass": null,
+  "ratio": [
+   "(a) not run: F 500 not usable (acceptance rule (user 2026-12-08) failed: (a) free-gas holdup +4.5 % between the last two 0.25 s windows (limit 2 %); (b) trapped cells only 29 % of the continuing build-up over the last 0.5 s (limit 80 %); stopped at t = 1.92 s (writeNow). results/f500_acceptance_check.md)"
+  ]
+ },
+ "b": {
+  "rc": 0
+ },
+ "c": {
+  "ref": "N_p 1.623 (OK, 160013 cells)",
+  "result": [
+   "Table 2 | S2 fixed d_b: 6 mL/min 1.67 (-2.2\u03c3), 20 mL/min 3.65 (-3.0\u03c3), ratio 2.19",
+   "Table 2 | S2b break-up, cap 4 mm: 6 mL/min 1.81 (-1.5\u03c3), 20 mL/min 4.12 (-1.5\u03c3), ratio 2.27",
+   "Fig. 1a | S2 fixed d_b: 6 mL/min 1.76 (-1.8\u03c3), 20 mL/min 4.12 (-1.5\u03c3), ratio 2.34",
+   "Fig. 1a | S2b break-up, cap 4 mm: 6 mL/min 1.97 (-0.7\u03c3), 20 mL/min 4.82 (+0.7\u03c3), ratio 2.45"
+  ]
+ },
+ "d": [
+  "sst_m141: N_p 1.903 (+1.3 % vs k-\u03b5 base), FAILED-CHECKS",
+  "zones_m141: N_p 1.885 (+0.3 % vs k-\u03b5 base), OK"
+ ],
+ "e": "skipped: no worst-cell or kink flag; nearest wall of the pocket cells: impellerUpper_blades 174, impellerUpper_hub 2; 170 beside the hub, 6 above or below it; gas 99 % under the blades. The trap is at the blade roots, not at the hub ends, so a rounded hub would not test it",
+ "corrected_2026-12-09": "F500.why and a.ratio rewritten by scripts/queue_20261208.py early_reason() (user 2026-12-09); was: 'no stop-rule record in case.json (driver ended early)'"
+}

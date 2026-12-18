@@ -51,6 +51,10 @@ Status: **open**, **resolved**, or **superseded** (with the time of the entry or
 | segment_m071_500rpm_tube20_2p | 2026-12-08 11:13 | 3 s run: rc 0; max /U.water/ 22.37 m/s > 5 x tip speed 0.69 | (to diagnose) | - | analysed up to the last time | pending: an error is not an attempt; counted when a fix is applied | open |
 | segment_m071_500rpm_tube20_2p | 2026-12-08 11:14 | F 500 not usable: no stop-rule record in case.json (driver ended early) | (to diagnose) | - | held; waiting for the user (no automatic fix); queue carries on | pending: an error is not an attempt; counted when a fix is applied | open |
 | segment_m071_500rpm_tube20_2p | 2026-12-08 11:15 | F 500 not usable: acceptance rule (user 2026-12-08) failed: (a) free-gas holdup +4.5 % between the last two 0.25 s windows (limit 2 %); (b) trapped cells only 29 % of the continuing build-up over the last 0.5 s (limit 80 %); stopped at t = 1.92 s (writeNow). results/f500_acceptance_check.md | free gas not settled (not only the pocket) | - | stopped; 500 rpm two-phase not usable (user rule); queue carries on | pending: an error is not an attempt; counted when a fix is applied | resolved |
+| E_sst_m141 | 2026-12-09 03:47 | not converged: torque_upper 2.03 %, mean_eps 0.68 % | slow convergence | attempt 1: restart 3000 -> 6000 | running | yes (attempt 1) | open |
+| E_sst_m141 | 2026-12-09 05:10 | after attempt 1: FAILED-CHECKS | slow convergence | attempt 1 done | FAILED-CHECKS | yes (attempt 1) | open |
+| E_sst_m141 | 2026-12-09 09:29 | after attempt 1: FAILED-CHECKS (not converged) | slow convergence (steady SST oscillates) | attempt 2 (user 2026-12-09, the last): continue 6000 -> 10000, relaxation U 0.7 -> 0.5, k/omega 0.7 -> 0.5, 2 h cap | running | yes (attempt 2) | open |
+| E_sst_m141 | 2026-12-09 11:17 | after attempt 2: FAILED-CHECKS (not converged: torque_upper 1.13 %, mean_magU 2.05 %, mean_eps 1.95 %) | steady SST oscillates | attempt 2 done; reported as last-2000-iteration mean with min-max amplitude | indicative (steady SST does not converge to 0.5%; averaged): N_p 1.916 | yes (attempt 2, the last) | resolved |
 
 ## (b) Fix-attempt counters (per case; at most 2, then FAILED)
 
@@ -73,6 +77,7 @@ Status: **open**, **resolved**, or **superseded** (with the time of the entry or
 | ra_check | 0 | open error 2026-12-06 13:28: see (a) |
 | segment_m071_300rpm_tube20_2p | 1 | open error 2026-12-06 16:33: see (a); open error 2026-12-07 01:38: see (a); open error 2026-12-07 01:51: see (a); open error 2026-12-07 07:15: see (a); open error 2026-12-07 13:26: see (a) |
 | segment_m071_500rpm_tube20_2p | 0 | open error 2026-12-08 11:13: see (a); open error 2026-12-08 11:14: see (a); open error 2026-12-08 11:15: see (a) |
+| E_sst_m141 | 2 | open error 2026-12-09 03:47: see (a); open error 2026-12-09 05:10: see (a); open error 2026-12-09 09:29: see (a); open error 2026-12-09 11:17: see (a) |
 
 
 ## (c) Prevention and rule changes

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Geometry v2 case: mesh (if needed), solve (simpleFoam, serial), cell volumes, y+ at the end. Run: openfoam ./Allrun
+cd "${0%/*}" || exit 1
+. "${WM_PROJECT_DIR:?OpenFOAM not sourced - run via the 'openfoam' launcher}/bin/tools/RunFunctions"
+[ -f constant/polyMesh/faces ] || ./Allmesh || exit 1
+rm -rf 0 && cp -r 0.orig 0
+runApplication $(getApplication)
+runApplication postProcess -latestTime -func writeCellVolumes

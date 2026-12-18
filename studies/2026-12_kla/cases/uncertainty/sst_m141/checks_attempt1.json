@@ -1,0 +1,61 @@
+{
+ "case": "E_sst_m141",
+ "theta": 30,
+ "t": 0.0015,
+ "w": 0.8016001446048353,
+ "rho": 993.3,
+ "rpm": 300.0,
+ "planform": "segment",
+ "probe": true,
+ "pump": "down",
+ "zimp": [
+  0.0238,
+  0.0538
+ ],
+ "D": 0.0262,
+ "mesh_flag": "PASS",
+ "Fz_lower_N": 0.007369870236825,
+ "Fz_upper_N": 0.0024034245344083335,
+ "mean_magU": 0.06743643692916666,
+ "mean_eps": 0.006265132589583333,
+ "convergence_pct": {
+  "torque_lower": 0.8380682035781902,
+  "torque_upper": 2.6045559220580183,
+  "mean_magU": 0.6434346529589616,
+  "mean_eps": 1.1627455087624794
+ },
+ "iterations": 6000,
+ "Np_lower": 1.093643166177148,
+ "Np_upper": 0.8091620394918528,
+ "Np_total": 1.9028052056690008,
+ "P_shaft_W": 0.0029166964695967325,
+ "single_impeller": false,
+ "P_eps_W": 0.0012566872127871584,
+ "P_ratio": 0.4308597846525011,
+ "latest_time": "6000",
+ "M_shaft_Nm": -1.4452675646666666e-07,
+ "Np_shaft": 0.0029621102828106902,
+ "V_err_pct": -0.007,
+ "yplus_blades_avg": "3.669",
+ "yplus_blades_max": "13.738",
+ "yplus_walls_avg": "6.354",
+ "yplus_walls_max": "17.189",
+ "cells": "800706",
+ "M_streamfunction": 0.8401329553020825,
+ "M_disc_v2": 0.8433414939761932,
+ "disc_Fl": {
+  "18": 0.16025351070405486,
+  "30": 0.4078694702484394,
+  "39": 0.41423050361931635,
+  "48": 0.4911776624037542,
+  "60": 0.3261470219563298
+ },
+ "discharge_angle_lower_deg": 66.3432333141105,
+ "discharge_angle_upper_deg": 8.841591798345872,
+ "wall_time_h": null,
+ "status": "FAILED-CHECKS",
+ "fails": [
+  "not converged: torque_lower 0.84 %, torque_upper 2.60 %, mean_magU 0.64 %, mean_eps 1.16 %"
+ ],
+ "marks": []
+}

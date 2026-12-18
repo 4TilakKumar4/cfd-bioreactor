@@ -359,6 +359,9 @@ def main():
     else:
         L += [(f"F 500 (500 rpm two-phase): {fs['F500']}" if str(fs.get('F500', '')).startswith('not usable') else
                f"Pending: F 500 is {fs.get('F500', 'not started')}; added here when it settles."), ""]
+        if str(fs.get('F500', '')).startswith('not usable'):
+            from f500_lower_bound import lower_bound_lines
+            L += lower_bound_lines("###")
     L += ["## Notes", "",
           "- The exponent −0.4 is the Hinze scaling for break-up in isotropic turbulence (d_max ∝ (σ/ρ)^0.6 ε^−0.4); C lumps "
           "surface tension, density and the ratio of mean to maximum size, and is fitted. The cap stands for the detachment "

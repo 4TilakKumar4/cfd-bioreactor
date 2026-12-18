@@ -1,0 +1,43 @@
+case                         E_segment_m071_450rpm_tube20
+theta                        30
+t                            0.0015
+w                            0.8016001446048353
+rho                          993.3
+rpm                          450.0
+planform                     segment
+probe                        True
+pump                         down
+zimp                         [0.0238, 0.0538]
+D                            0.0262
+mesh_flag                    PASS
+Fz_lower_N                   0.015095666503666666
+Fz_upper_N                   0.0041846428949666665
+mean_magU                    0.08978253138666668
+mean_eps                     0.022496107283333334
+convergence_pct              {'torque_lower': np.float64(6.938417233269015e-05), 'torque_upper': np.float64(0.00016276862695890969), 'mean_magU': np.float64(4.110672962841798e-05), 'mean_eps': np.float64(0.00016805865037452435)}
+iterations                   3000
+Np_lower                     0.9434027469465714
+Np_upper                     0.6793809635482433
+Np_total                     1.6227837104948146
+P_shaft_W                    0.00839520531587272
+single_impeller              False
+P_eps_W                      0.004468711409212633
+P_ratio                      0.5322932842111306
+latest_time                  3000
+M_shaft_Nm                   -1.9671910953333334e-07
+Np_shaft                     0.0017919133266231886
+V_err_pct                    -0.008
+yplus_blades_avg             8.053
+yplus_blades_max             36.8
+yplus_walls_avg              19.023
+yplus_walls_max              46.266
+cells                        160013
+M_streamfunction             0.8916232696094827
+M_disc_v2                    0.9812498790873793
+disc_Fl                      {'18': np.float64(0.17083783143373518), '30': np.float64(0.44681307297509826), '39': np.float64(0.41664464755337544), '48': np.float64(0.42460606256673344), '60': np.float64(0.2964934800797462)}
+discharge_angle_lower_deg    60.011017863701284
+discharge_angle_upper_deg    5.539082217142719
+wall_time_h                  14.75611111111111
+status                       OK
+fails                        []
+marks                        []

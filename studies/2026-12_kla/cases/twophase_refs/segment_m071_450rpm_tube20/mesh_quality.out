@@ -37,10 +37,10 @@ H_mm                     68.933
 blade_h_min_mm           0.1924
 blade_h_med_mm           0.3752
 blade_h_p95_mm           0.4175
-yplus_blades_avg         
-yplus_blades_max         
-yplus_walls_avg          
-yplus_walls_max          
+yplus_blades_avg         8.053
+yplus_blades_max         36.8
+yplus_walls_avg          19.023
+yplus_walls_max          46.266
 clr_tube_zone_mm         2.9829
 clr_tube_zone_layers     
 clr_zone_surface_mm      7.727

@@ -928,3 +928,39 @@
 2026-12-08 11:15:55  E uncertainty: segment_m071_450rpm_tube20: solving (nice 10, governed)
 2026-12-08 11:16:55  ntfy low: [kla] Started: segment_m071_450rpm_tube20 | run started (simpleFoam)
 2026-12-08 11:18:19  ntfy default: [kla] Queue paused | F 500: stopped, NOT usable (acceptance rule failed)
+2026-12-09 02:01:35  ntfy low: [kla] E: segment_m071_450rpm_tube20 done | N_p 1.623 (lower 0.943, upper 0.679); OK; 160013 cells; 14.8 h (0.0 h paused by the governor)
+2026-12-09 02:01:35  E uncertainty: segment_m071_450rpm_tube20: OK, N_p 1.6228, 160013 cells, 14.76 h
+2026-12-09 02:01:35  ntfy low: [kla] S3 reference 450 rpm done | N_p 1.623 (OK, 160013 cells)
+2026-12-09 02:01:35  queue 12-06: one-way 450 rpm 6 mL/min: free disk 42.7 GB
+2026-12-09 02:01:35  queue 12-06: one-way 450 rpm 20 mL/min: free disk 42.7 GB
+2026-12-09 02:01:36  bubble_oneway: set up segment_m071_450rpm_tube20_q6_1way: u_slip 0.2985 m/s (Re 1287, C_D 0.440), 484264 internal faces, sparger 4.464 mm2
+2026-12-09 02:01:36  bubble_oneway: set up segment_m071_450rpm_tube20_q20_1way: u_slip 0.2985 m/s (Re 1287, C_D 0.440), 484264 internal faces, sparger 4.464 mm2
+2026-12-09 02:02:07  ntfy low: [kla] Solver finished: segment_m071_450rpm_tube20 | finished: N_p total 1.623, P_eps/P_shaft 0.53, checks OK
+2026-12-09 02:03:37  ntfy low: [kla] Started: segment_m071_450rpm_tube20_q6_1way | run started (scalarTransportFoam)
+2026-12-09 02:03:37  ntfy low: [kla] Started: segment_m071_450rpm_tube20_q20_1way | run started (scalarTransportFoam)
+2026-12-09 02:10:16  bubble_oneway: segment_m071_450rpm_tube20_q20_1way: run rc 0 after 8.7 min
+2026-12-09 02:10:28  bubble_oneway: segment_m071_450rpm_tube20_q6_1way: run rc 0 after 8.9 min
+2026-12-09 02:15:26  ntfy low: [kla] One-way 450 rpm 20 mL/min done | holdup 3.65e-04, a 0.73 m2/m3, gas balance +0.08 %, inflow 20.00 mL/min
+2026-12-09 02:15:36  ntfy low: [kla] One-way 450 rpm 6 mL/min done | holdup 1.14e-04, a 0.228 m2/m3, gas balance +0.08 %, inflow 6.00 mL/min
+2026-12-09 02:15:48  ntfy low: [kla] Solver finished: segment_m071_450rpm_tube20_q6_1way | finished at t = 6 s; no results file (expected for this case)
+2026-12-09 02:15:48  ntfy low: [kla] Solver finished: segment_m071_450rpm_tube20_q20_1way | finished at t = 6 s; no results file (expected for this case)
+2026-12-09 02:16:25  ntfy default: [kla] S3 gas-rate predictions | measured 2.12 (6) / 4.60 (20 mL/min), ratio 2.17
+2026-12-09 02:16:25  queue 12-06: d: SST and zones at mesh 1.41: free disk 41.9 GB
+2026-12-09 02:16:25  E uncertainty: sst_m141: solving (nice 10, governed)
+2026-12-09 02:17:26  ntfy low: [kla] Started: sst_m141 | run started (simpleFoam)
+2026-12-09 02:21:22  E uncertainty: zones_m141: solving (nice 10, governed)
+2026-12-09 02:22:22  ntfy low: [kla] Started: zones_m141 | run started (simpleFoam)
+2026-12-09 03:46:42  ntfy low: [kla] Solver finished: zones_m141 | finished at t = 3000 s; no results file (expected for this case)
+2026-12-09 03:46:46  ntfy low: [kla] Solver finished: sst_m141 | finished at t = 3000 s; no results file (expected for this case)
+2026-12-09 03:46:56  ntfy low: [kla] E: zones_m141 done | N_p 1.885 (lower 1.055, upper 0.830); OK; 865246 cells; 1.4 h (0.0 h paused by the governor)
+2026-12-09 03:46:56  E uncertainty: zones_m141: OK, N_p 1.8849, 865246 cells, 1.41 h
+2026-12-09 05:10:31  ntfy low: [kla] E: sst_m141 done | N_p 1.903 (lower 1.094, upper 0.809); FAILED-CHECKS; 800706 cells; 2.9 h (0.0 h paused by the governor)
+2026-12-09 05:10:31  E uncertainty: sst_m141: FAILED-CHECKS, N_p 1.9028, 800706 cells, 2.88 h
+2026-12-09 05:10:31  ntfy default: [kla] SST and zones at mesh 1.41 done | sst_m141: N_p 1.903 (+1.3 % vs k-ε base), FAILED-CHECKS
+2026-12-09 05:10:31  ntfy high: [kla] Queue 12-08 finished | F 500: no stop-rule record in case.json (driver ended early); gassed N_p 1.649, holdup 2.35e-04, a 0.476 m2/m3, trapped share (excl. inlet) 11.0 %
+2026-12-09 05:10:31  queue 12-08: queue 12-08 finished (main steps): F 500: no stop-rule record in case.json (driver ended early); gassed N_p 1.649, holdup 2.35e-04, a 0.476 m2/m3, trapped share (excl. inlet) 11.0 % | not run: F 500 not usable | S3: Table 2 | S2 fixed d_b: 6 mL/min 1.67 (-2.2σ), 20 mL/min 3.65 (-3.0σ), ratio 2.19; Table 2 | S2b break-up, cap 4 mm: 6 mL/min 1.81 (-1.5σ), 20 mL/min 4.12 (-1.5σ), ratio 2.27; Fig. 1a | S2 fixed d_b: 6 mL/min 1.76 (-1.8σ), 20 mL/min 4.12 (-1.5σ), ratio 2.34; Fig. 1a | S2b break-up, cap 4 mm: 6 mL/min 1.97 (-0.7σ), 20 mL/min 4.82 (+0.7σ), ratio 2.45 | SST/zones m1.41: sst_m141: N_p 1.903 (+1.3 % vs k-ε base), FAILED-CHECKS; zones_m141: N_p 1.885 (+0.3 % vs k-ε base), OK | rounded hub: skipped: no worst-cell or kink flag; nearest wall of the pocket cells: impellerUpper_blades 174, impellerUpper_hub 2; 170 beside the hub, 6 above or below it; gas 99 % under the blades. The trap is at the blade roots, not at the hub ends, so a rounded hub would not test it
+2026-12-09 05:10:31  queue 12-08: queue 12-08 finished
+2026-12-09 09:29:11  ntfy low: [kla] [kla] SST attempt 2 started | sst_m141 from 6000 to 10000
+2026-12-09 09:29:11  SST attempt 2: started (6000 -> 10000, relax U 0.5, k/omega 0.5, cap 2.0 h)
+2026-12-09 11:17:02  ntfy low: [kla] [kla] SST attempt 2 done | N_p 1.916 ± 3.8 % (+2.0 % vs k-eps 1.879)
+2026-12-09 11:17:02  SST attempt 2: done: FAILED-CHECKS, N_p 1.9164

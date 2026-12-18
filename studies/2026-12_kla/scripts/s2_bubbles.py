@@ -390,6 +390,9 @@ def main():
         else:
             L += [(f"F 500 (500 rpm two-phase): {fs['F500']}" if str(fs.get('F500', '')).startswith('not usable') else
                    f"Pending: F 500 is {fs.get('F500', 'not started')}."), ""]
+            if str(fs.get('F500', '')).startswith('not usable'):
+                from f500_lower_bound import lower_bound_lines
+                L += lower_bound_lines("####")
     elif chk_valid:
         L += [f"One-way vs two-phase at 300 rpm (moved outlet, F settled): **{chk['rule']['summary']}** "
               "(`results/bubble_oneway_compare.md`: holdup and a by height, with and without trapped and inlet cells; 15 % rule).", ""]

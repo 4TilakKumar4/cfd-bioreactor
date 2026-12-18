@@ -1,0 +1,75 @@
+{
+ "time": "2026-12-05 23:02",
+ "mesh": "background scale 1.41",
+ "outlines": {
+  "ellipse": {
+   "noprobe": {
+    "Np": 1.485383706063737,
+    "Np_lower": 0.8136762615337594,
+    "Np_upper": 0.6717074445299777,
+    "status": "OK",
+    "cells": "798710",
+    "trusted": true,
+    "P_ratio": 0.7463924104250106,
+    "err_pct": -5.988373033940708,
+    "Np_mesh10": 1.414188493309541,
+    "Np_mesh10_scaled": 1.507518606402676
+   },
+   "probe": {
+    "Np": 1.5052004914340729,
+    "Np_lower": 0.8199989896224757,
+    "Np_upper": 0.685201501811597,
+    "status": "OK",
+    "cells": "858053",
+    "trusted": true,
+    "P_ratio": 0.7477811271106541,
+    "err_pct": -28.99997681914751,
+    "Np_mesh10": 1.4342063704318035,
+    "Np_mesh10_scaled": 1.5288575738495622
+   },
+   "complete": true,
+   "max_abs_err": 28.99997681914751,
+   "mean_abs_err": 17.494174926544108,
+   "passes": false,
+   "within20": false,
+   "probe_effect": 0.013341189410815746
+  },
+  "segment": {
+   "noprobe": {
+    "Np": 1.7809444960116312,
+    "Np_lower": 1.01033455940086,
+    "Np_upper": 0.7706099366107714,
+    "status": "OK",
+    "cells": "802160",
+    "trusted": true,
+    "P_ratio": 0.7254717432559031,
+    "err_pct": 12.718006076685517,
+    "Np_mesh10": 1.6771803617570946,
+    "Np_mesh10_scaled": 1.7878667614703703
+   },
+   "probe": {
+    "Np": 1.7930412263845423,
+    "Np_lower": 1.0225209022138444,
+    "Np_upper": 0.7705203241706979,
+    "status": "OK",
+    "cells": "871482",
+    "trusted": true,
+    "P_ratio": 0.7287358814798943,
+    "err_pct": -15.422583661106493,
+    "Np_mesh10": 1.6862843217419536,
+    "Np_mesh10_scaled": 1.7975715420806282
+   },
+   "complete": true,
+   "max_abs_err": 15.422583661106493,
+   "mean_abs_err": 14.070294868896006,
+   "passes": false,
+   "within20": true,
+   "probe_effect": 0.006792311832289677
+  }
+ },
+ "rule": "pass: |err| <= 10 % vs 1.58 (no probe) and vs 2.12 (probe); stop if the better outline is beyond 20 %",
+ "chosen": "segment",
+ "decision": "CONTINUE, FLAGGED: no outline within 10 %; the better one is within 20 %",
+ "stop": false,
+ "flag": "power gate (mesh 1.41): best outline 'segment' is 15.4 % off (between 10 and 20 %)"
+}

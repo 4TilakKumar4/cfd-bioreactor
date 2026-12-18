@@ -1,6 +1,6 @@
 # S2b: turbulence-dependent bubble size (break-up scaling) on the one-way fields
 
-Generated 2026-12-08T11:17 by `scripts/s2b_breakup.py` (`results/s2b_breakup.json`). No new runs. Model results compared with Xu et al. (2017): one point is fitted (C at 300 rpm), the others are predictions (a test, not a validation).
+Generated 2026-12-09T11:56 by `scripts/s2b_breakup.py` (`results/s2b_breakup.json`). No new runs. Model results compared with Xu et al. (2017): one point is fitted (C at 300 rpm), the others are predictions (a test, not a validation).
 
 **Framing (user 2026-12-07):** S2 (fixed bubble size, the baseline) and S2b (break-up model, 4 mm cap) are reported on equal footing; the 3 mm cap is a sensitivity note only (a third of its draws cannot match the 300 rpm calibration point). Xu et al.'s own correlation is given as a third comparison. Neither model brings 500 rpm within 2 σ of Table 2; S2b narrows the miss.
 
@@ -140,6 +140,43 @@ Data rise of the bubble part from 350 to 500 rpm: +130 % (headspace only +22 %, 
 **Hypothesis tested:** at higher speed the impellers capture and recirculate bubbles, raising the holdup more (or lowering it less) than the one-way model, which has a fixed slip and no momentum coupling, can show. If F's holdup ratio 500/300 is clearly above the one-way ratio, the one-way model under-predicts the speed trend of the bubble part, for S2 and S2b alike (both use the one-way α).
 
 F 500 (500 rpm two-phase): not usable: acceptance rule (user 2026-12-08) failed: (a) free-gas holdup +4.5 % between the last two 0.25 s windows (limit 2 %); (b) trapped cells only 29 % of the continuing build-up over the last 0.5 s (limit 80 %); stopped at t = 1.92 s (writeNow). results/f500_acceptance_check.md
+
+### F 500 at 1.92 s as a lower bound (user 2026-12-09)
+
+Generated 2026-12-09T09:33 by `scripts/f500_lower_bound.py` (results/f500_lower_bound.json). F 500 (`studies/2026-12_kla/cases/twophase/segment_m071_500rpm_tube20_2p`) was stopped at t = 1.92 s before it settled (results/f500_acceptance_check.md: the free-gas holdup was still rising, about 15 % per second), so its values at 1.92 s (one saved time, not a window mean) are a **lower bound** of the settled values, and the F ratio 500/300 below is a lower bound too. F 300: its averaging window 0.78–1.28 s (results/bubble_oneway_compare.json). One-way: d_b fixed 3 mm, fields of the last 1 s; F: d from d.air. 10 mL/min, mesh 0.71, same source flows. Excluded at 500 rpm: 4 one-way outlet, 24 inlet and 240 trapped cells (300 rpm: 194 trapped; each speed's own cells). Model vs model only.
+
+| region | quantity | F 500 (≥, 1.92 s) | one-way 500 | F 300 | one-way 300 | F 500/300 (≥) | one-way 500/300 | one-way/F at 500 (≤) |
+|---|---|---|---|---|---|---|---|---|
+| whole tank | holdup | 2.459e-04 | 1.810e-04 | 2.245e-04 | 2.040e-04 | 1.095 | 0.887 | 0.736 |
+| whole tank | a (m²/m³) | 0.492 | 0.362 | 0.449 | 0.408 | 1.095 | 0.887 | 0.735 |
+| without outlet, inlet and trapped cells | holdup | 2.169e-04 | 1.735e-04 | 2.018e-04 | 1.908e-04 | 1.075 | 0.909 | 0.800 |
+| without outlet, inlet and trapped cells | a (m²/m³) | 0.434 | 0.347 | 0.404 | 0.382 | 1.075 | 0.909 | 0.799 |
+
+Reading: without the excluded cells the one-way holdup ratio 500/300 is 0.91, F's is at least 1.07 (whole tank 0.89 vs ≥ 1.10). Since F was still rising, F's settled ratio would be higher still, so the one-way ratio is at most 0.85× F's: the one-way model predicts a FALL in holdup from 300 to 500 rpm (-9 %) where F shows a rise of at least +7 %. At 500 rpm the one-way holdup is at most 0.80× F's without the excluded cells (0.74× whole tank): outside the 15 % rule even against this lower bound.
+
+Lower bound only: F 500 is not usable as a settled value (user acceptance rule 2026-12-08, failed). No 500 rpm two-phase value is used in any calibration or prediction.
+
+
+### What-if: 500 rpm prediction with F 500's holdup lower bound (lower bound, not calibrated)
+
+Generated 2026-12-09 11:56 by `scripts/f500_whatif.py` (results/f500_whatif.json).
+
+**Lower-bound what-if from an unsettled run: NOT a calibrated prediction.** F 500 was stopped at 1.92 s before its holdup settled, and failed the acceptance rule; nothing here enters any calibration.
+
+Holdup ratio F 500 (1.92 s, lower bound) / one-way 500 rpm: **R ≥ 1.25** (x ≥ 0.25) on free gas (outlet, inlet and trapped cells excluded on both sides; main), R ≥ 1.36 over the whole tank (includes F's trapped gas, which is not free; reference only). Source: results/f500_lower_bound.json.
+
+Applied to the bubble part kLa_b at 500 rpm only (kLa_b ∝ holdup at the same k_L and bubble size); kLa_s, the 300 rpm calibration and y_h(0) = 5 % unchanged; apparent kLa recomputed with the same DO-probe model. The 95 % range is the S2 / S2b range scaled by the nominal ratio (approximate; the Monte Carlo was not re-run).
+
+| calibration, model | measured (h⁻¹) | as reported: median [95 %] | what-if, R ≥ 1.25 (free gas): ≥ median [95 %] | vs measured | what-if, R ≥ 1.36 (whole tank) |
+|---|---|---|---|---|---|
+| Table 2, S2 fixed d_b | 3.70 | 2.44 [2.17–2.72] | ≥ 2.60 [2.32–2.90] (+7 %) | -30 %, -4.9 σ | ≥ 2.67 (-28 %, -4.6 σ) |
+| Table 2, S2b break-up, cap 4 mm | 3.70 | 2.78 [2.33–3.35] | ≥ 3.04 [2.54–3.65] (+9 %) | -18 %, -3.0 σ | ≥ 3.15 (-15 %, -2.5 σ) |
+| Fig. 1a, S2 fixed d_b | 3.81 | 2.63 [2.31–2.96] | ≥ 2.85 [2.50–3.20] (+8 %) | -25 %, -4.1 σ | ≥ 2.94 (-23 %, -3.7 σ) |
+| Fig. 1a, S2b break-up, cap 4 mm | 3.81 | 3.15 [2.52–3.81] | ≥ 3.52 [2.81–4.25] (+12 %) | -8 %, -1.2 σ | ≥ 3.69 (-3 %, -0.5 σ) |
+
+Reading: if F's settled free-gas holdup is at least its 1.92 s value, the one-way under-estimate of the 500 rpm holdup would raise the 500 rpm prediction by at least 7 % (S2) and 9 % (S2b) against Table 2. On this lower bound alone S2 stays 30 % and S2b 18 % below Table 2 (Fig. 1a: see the table). The gap would close further only if F's holdup keeps rising, which this run cannot show. Model vs model; how far the settled holdup lies above the 1.92 s value is unknown.
+
+**F 400 deliberately not run (user 2026-12-09).** The queue rule (start F 400 when the 500 rpm check fails) was overridden on purpose: S2b already matches 400 rpm (+0.1 σ), F 400 would probably not settle in the time left (F 500 did not), and a 400 rpm run would not test the 500 rpm gap.
 
 ## Notes
 

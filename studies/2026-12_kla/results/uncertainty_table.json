@@ -1,0 +1,122 @@
+{
+ "generated": "2026-12-09T11:56",
+ "rows": [
+  {
+   "src": "Mesh",
+   "np": "kLa flow fields (mesh 0.71) vs mesh 1.41: -9.7 / -8.8 / -8.0 %; mesh 0.71 vs the extrapolated 1.906 at 300 rpm -10.4 %; mesh 1.41 itself about 1\u20131.5 %",
+   "np_how": "shown (4-mesh study at 300 rpm, `results/meshstudy4_report.md`; speed sweep at mesh 1.41, `results/speed_sweep_200mL.md`)",
+   "kla": "mean \u03b5 at mesh 0.71 is -42 % vs mesh 2.0 (300 rpm) \u2192 k_L -13 % if k_L \u221d \u03b5^\u00bc (bubble and surface parts alike; S2b's d_b \u221d \u03b5^\u22120.4 as well)",
+   "kla_how": "estimated from \u03b5 (no kLa run on another mesh): untested",
+   "absorbed": "kLa: a uniform offset yes (d_b / C and c_s are fitted at 300 rpm); a speed-dependent part no (untested). N_p: no (nothing is calibrated on N_p)"
+  },
+  {
+   "src": "Impeller heights (17/47 vs 23.8/53.8 mm)",
+   "np": "17/47 vs 23.8/53.8: -13.0 / -13.7 / -13.9 %",
+   "np_how": "shown (speed sweep, both height sets, mesh 1.41, `results/speed_sweep_200mL.md`)",
+   "kla": "not computed (no one-way runs at 17/47 mm)",
+   "kla_how": "untested",
+   "absorbed": "kLa: partly (the level through the 300 rpm fit; the change in the speed trend not). N_p: no"
+  },
+  {
+   "src": "Headspace start y_h(0) (0 / 5 / 10 % of air)",
+   "np": "\u2013",
+   "np_how": "\u2013",
+   "kla": "largest change vs 5 %: \u00b10.5 / \u00b10.8 / \u00b10.8 % (both models, both calibrations)",
+   "kla_how": "shown (`results/s2_bubbles.md`, `s2b_breakup.md`, per y_h(0))",
+   "absorbed": "yes, nearly (the effect is about the same at every speed)"
+  },
+  {
+   "src": "Bubble-size cap (S2b: 3 vs 4 mm)",
+   "np": "\u2013",
+   "np_how": "\u2013",
+   "kla": "3 mm vs 4 mm, Table 2 / Fig. 1a: 300 rpm +2.2 / +0.6 %; 400 rpm -0.2 / -2.2 %; 500 rpm -2.7 / -3.2 % (S2 has no cap)",
+   "kla_how": "shown (`results/s2b_breakup.md`); 3 mm drops more draws, so its values are biased high",
+   "absorbed": "partly: C is refitted at 300 rpm; the 400 / 500 rpm change remains"
+  },
+  {
+   "src": "Trapped gas (F 300 pocket)",
+   "np": "\u2013",
+   "np_how": "\u2013",
+   "kla": "a \u00b111.6 % (F 300, 0.8\u20131.28 s) \u00d7 bubble share 37\u201354 % \u2192 kLa about \u00b14\u20136 %; at 500 rpm the pocket was still growing (F 500, 11.1 % of the gas at 1.92 s)",
+   "kla_how": "shown at 300 rpm (in the Monte Carlo); 500 rpm untested (F 500 not usable)",
+   "absorbed": "at 300 rpm yes (calibration point); at 500 rpm no"
+  },
+  {
+   "src": "Turbulence model (k-\u03c9 SST, indicative)",
+   "np": "300 rpm, mesh 1.41: +2.0 % (mean of the last 2000 iterations, \u00b1 3.8 % half min-max; attempt 2, `results/uncertainty_v3.md`); 400 / 500 rpm untested",
+   "np_how": "shown, indicative (steady SST does not converge to 0.5 %)",
+   "kla": "mean \u03b5 -39 % vs k-\u03b5 \u2192 k_L -12 % if k_L \u221d \u03b5^\u00bc (P_\u03b5/P_shaft 0.43 vs 0.73: the \u03b5 levels are not like for like)",
+   "kla_how": "estimated from \u03b5: untested",
+   "absorbed": "kLa: a uniform offset yes, a speed-dependent part no. N_p: no"
+  },
+  {
+   "src": "Rotor-zone size (r 16 \u2192 18.25 mm, 1.39 D)",
+   "np": "300 rpm, mesh 1.41: +0.3 % (1.5 D blocked by the probe clearance rule)",
+   "np_how": "shown (`results/uncertainty_v3.md`, Mesh 1.41)",
+   "kla": "mean \u03b5 +0.5 % \u2192 k_L +0.13 %",
+   "kla_how": "estimated from \u03b5",
+   "absorbed": "negligible either way"
+  },
+  {
+   "src": "pH probe",
+   "np": "model +0.1 to +1.4 % (\u00d88\u201310 mm, several positions) vs measured +34 % (Miranda et al. 2026, 250 mL, 441 rpm): not captured",
+   "np_how": "shown (model, `results/probe_test_v3.md`) / literature (measured)",
+   "kla": "the probe is in every kLa flow field; its real effect on the flow (implied by the +34 % in power) is not reproduced",
+   "kla_how": "untested",
+   "absorbed": "kLa: partly (a uniform effect through the 300 rpm fit). N_p: no \u2014 the largest open gap in N_p"
+  },
+  {
+   "src": "Data scatter (Xu et al. 2017)",
+   "np": "\u2013",
+   "np_how": "\u2013",
+   "kla": "6 % of kLa (in \u03c3_total with the reading error; Xu's stated reproducibility \u00b110 %)",
+   "kla_how": "assumed (6 %, as S1: \u03c3_total = \u221a(reading\u00b2 + (0.06 kLa)\u00b2)); carried in the Monte Carlo",
+   "absorbed": "no: it is the spread of the 95 % intervals (half-width up to 20 % at 300\u2013500 rpm)"
+  },
+  {
+   "src": "Calibration: Table 2 vs Fig. 1a",
+   "np": "\u2013",
+   "np_how": "\u2013",
+   "kla": "9 % at 300 rpm (2.18 vs 2.00 h\u207b\u00b9); predictions Fig. 1a vs Table 2: 400 rpm S2 +8.3 %, S2b +11.6 %; 500 rpm S2 +7.9 %, S2b +13.2 %",
+   "kla_how": "shown (`results/s2_bubbles.md`, `s2b_breakup.md`): both calibrations reported",
+   "absorbed": "no: it is the choice of target; reported as two sets"
+  },
+  {
+   "src": "Gas holdup at 500 rpm: one-way vs two-phase (F 500, unsettled)",
+   "np": "\u2013",
+   "np_how": "\u2013",
+   "kla": "what-if, lower bound: holdup F 500 (1.92 s) / one-way \u2265 1.25 (free gas); kLa_b \u00d7 that ratio raises the 500 rpm prediction by \u2265 Table 2 S2 +7 %, Table 2 S2b +9 %, Fig. 1a S2 +8 %, Fig. 1a S2b +12 % (Table 2 S2 \u2265 2.60, S2b \u2265 3.04 h\u207b\u00b9 vs 3.70)",
+   "kla_how": "what-if from an unsettled run (`results/f500_whatif.md`): a lower bound, not a calibrated prediction; F 500 failed the acceptance rule; F 400 deliberately not run (user 2026-12-09)",
+   "absorbed": "no: the 300 rpm calibration is on F 300 / one-way 300, which agree; the 500 rpm difference is speed-dependent"
+  }
+ ],
+ "sst_source": "attempt 2",
+ "np_mesh071": {
+  "300": 1.6972954544852947,
+  "400": 1.6407272039030942,
+  "500": 1.6088153452160963
+ },
+ "np_sweep141": {
+  "150": 2.094,
+  "200": 1.994,
+  "300": 1.879,
+  "350": 1.835,
+  "400": 1.8,
+  "500": 1.748,
+  "650": 1.701
+ },
+ "np_sweep17": {
+  "150": 2.079,
+  "200": 1.764,
+  "300": 1.635,
+  "350": 1.589,
+  "400": 1.554,
+  "500": 1.505,
+  "650": 1.457
+ },
+ "eps": {
+  "m071": 0.006857888868833333,
+  "m141": 0.010549954266666665,
+  "m200": 0.01186852589
+ }
+}

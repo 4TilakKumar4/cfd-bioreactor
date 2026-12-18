@@ -1,18 +1,13 @@
 {
- "state": "running",
- "batch": "12-08 c: S3 reference 450 rpm",
+ "state": "finished",
+ "batch": "SST attempt 2",
  "total": 1,
- "done": 0,
+ "done": 1,
  "failed": 0,
- "running": [
-  "segment_m071_450rpm_tube20 (single-phase, serial)"
- ],
- "cases": [
-  "segment_m071_450rpm_tube20 (single-phase, serial)"
- ],
- "eta": "?",
- "expected_silence_s": 14400,
- "driver_pid": 26676,
- "updated": "2026-12-08 11:14:44",
- "updated_epoch": 1796746484.952876
+ "running": [],
+ "cases": [],
+ "eta": "-",
+ "driver_pid": null,
+ "updated": "2026-12-09 11:17:02",
+ "updated_epoch": 1796833022.4965
 }

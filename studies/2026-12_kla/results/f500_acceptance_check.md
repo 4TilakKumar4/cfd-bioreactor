@@ -45,3 +45,10 @@ Inlet face cells hold 2.2e-6 (about 1 % of the gas) at every time. Trapped share
 
 No 500 rpm two-phase comparison: the holdup ratio 500/300, F vs one-way, stays open (the one-way trend is untested by two-phase at
 500 rpm). F 300 (accepted with caveat) is unchanged.
+
+## F 400: deliberately not run (user 2026-12-09)
+
+The queue rule (start F 400 when the 500 rpm check fails) was overridden on purpose: S2b already matches 400 rpm (+0.1 σ against
+Table 2, `results/s2b_breakup.md`), F 400 would probably not settle in the time left (F 500 did not), and a 400 rpm run would not
+test the 500 rpm gap. F 500's last fields are used only as a lower bound (`results/f500_lower_bound.md`) and in a lower-bound
+what-if for the 500 rpm kLa (`results/f500_whatif.md`; not a calibrated prediction).
